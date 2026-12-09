@@ -402,11 +402,11 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Marca del Archivo</label>
-              <input type="text" id="importBrandInput" value="CHALLENGER" placeholder="Ej: CHALLENGER, LG, HACEB..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold uppercase focus:ring-2 focus:ring-sky-500 focus:outline-none">
+              <input type="text" id="importBrandInput" value="" oninput="syncPendingBrandAndCategory()" placeholder="Ej: SUZUKI, CHALLENGER, LG, HACEB..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold uppercase focus:ring-2 focus:ring-sky-500 focus:outline-none">
             </div>
             <div>
               <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Categoría por Defecto</label>
-              <select id="importCategorySelect" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-sky-500 focus:outline-none">
+              <select id="importCategorySelect" onchange="syncPendingBrandAndCategory()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-sky-500 focus:outline-none">
                 <option value="Televisores">Televisores</option>
                 <option value="Neveras y Congeladores">Neveras y Congeladores</option>
                 <option value="Lavadoras">Lavadoras</option>
@@ -461,8 +461,10 @@
               <table class="w-full text-xs text-left">
                 <thead class="bg-slate-100 font-bold text-slate-600 sticky top-0">
                   <tr>
-                    <th class="px-3 py-2 w-48">Col 1 · Ref Exacta PDF</th>
+                    <th class="px-3 py-2 w-40">Col 1 · Ref Exacta PDF</th>
                     <th class="px-3 py-2">Col 2 · Detalle</th>
+                    <th class="px-3 py-2 w-28">Marca</th>
+                    <th class="px-3 py-2 w-32">Categoría</th>
                     <th class="px-3 py-2 text-right">Col 3 · Contado</th>
                     <th class="px-3 py-2 text-right">Col 4 · Promoción</th>
                   </tr>
@@ -577,6 +579,59 @@
         </div>
 
         <!-- TAB 4: RESPALDO Y REINICIO -->
+        <div id="adminTabManage" class="hidden space-y-4">
+          <!-- Configuración Sincronización en la Nube (Firebase) -->
+          <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-bold text-sky-950 flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                  </svg>
+                  Sincronización Automática en la Nube (Firebase)
+                </h4>
+                <p class="text-xs text-sky-800 mt-0.5">
+                  Conectado en vivo (<code class="bg-white/80 px-1.5 py-0.5 rounded font-mono text-[11px]">ceveco_public/catalog</code>) para compartir listas y logo entre todos los dispositivos.
+                </p>
+              </div>
+              <span id="cloudModalStatus" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">
+                Conectado
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-sky-900 mb-1">API Key de Firebase</label>
+                <input type="text" id="fbApiKey" placeholder="AIzaSy..." class="w-full px-3 py-2 bg-white border border-sky-300 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-sky-900 mb-1">Project ID de Firebase</label>
+                <input type="text" id="fbProjectId" placeholder="cotizador-ceveco" class="w-full px-3 py-2 bg-white border border-sky-300 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500">
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+              <button type="button" onclick="saveFirebaseConfigFromUI()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition">
+                Reconectar / Forzar Sincronización
+              </button>
+            </div>
+          </div>
+
+          <!-- Eliminar Archivo PDF o Marca Completa -->
+          <div class="p-4 rounded-xl bg-rose-50/80 border border-rose-200 space-y-3">
+            <div>
+              <h4 class="text-sm font-bold text-rose-900 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                Eliminar Archivo / Lista Completa
+              </h4>
+              <p class="text-xs text-rose-700 mt-0.5">Selecciona un archivo PDF cargado o una marca completa para eliminar todos sus productos del catálogo.</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <select id="deleteTargetSelect" onchange="resetDeleteConfirmation()" class="flex-1 px-3 py-2 bg-white border border-rose-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                <!-- Se llena dinámicamente con los archivos y marcas -->
               </select>
               <button id="deleteFileBtn" type="button" onclick="handleDeleteFileClick()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition shrink-0 flex items-center justify-center gap-1.5">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1728,13 +1783,20 @@
 
       currentUploadedFileName = file.name;
 
+      const brandInput = document.getElementById('importBrandInput');
+      const catSelect = document.getElementById('importCategorySelect');
       const upperName = file.name.toUpperCase();
-      const knownBrands = ['CHALLENGER', 'COMODISIMOS', 'KALLEY', 'EINHELL', 'HACEB', 'HONDA', 'HYUNDAI', 'INDUCOL', 'INVAL', 'LG', 'SAMSUNG', 'WHIRLPOOL', 'MABE', 'YAMAHA', 'BAJAJ', 'AKT'];
-      for (const b of knownBrands) {
-        if (upperName.includes(b)) {
-          document.getElementById('importBrandInput').value = b;
-          break;
+      const knownBrands = ['SUZUKI', 'CHALLENGER', 'COMODISIMOS', 'KALLEY', 'EINHELL', 'HACEB', 'HONDA', 'HYUNDAI', 'INDUCOL', 'INVAL', 'LG', 'SAMSUNG', 'WHIRLPOOL', 'MABE', 'YAMAHA', 'BAJAJ', 'AKT', 'HERO', 'VICTORY', 'TVS', 'KAWASAKI', 'AUTECO'];
+      if (!brandInput.value.trim()) {
+        for (const b of knownBrands) {
+          if (upperName.includes(b)) {
+            brandInput.value = b;
+            break;
+          }
         }
+      }
+      if (['SUZUKI', 'HONDA', 'YAMAHA', 'BAJAJ', 'AKT', 'HERO', 'VICTORY', 'TVS', 'KAWASAKI', 'AUTECO'].includes(brandInput.value.trim().toUpperCase())) {
+        catSelect.value = 'Motos';
       }
 
       if (file.name.toLowerCase().endsWith('.pdf')) {
@@ -1910,12 +1972,20 @@
 
         let detectedCat = defaultCategory;
         const dUp = detalle.toUpperCase();
-        if (dUp.includes('TELEVISOR') || dUp.includes('TV ') || dUp.includes('QLED') || dUp.includes('PROYECTOR')) detectedCat = 'Televisores';
-        else if (dUp.includes('NEVERA') || dUp.includes('CONGELADOR') || dUp.includes('NEVECON') || dUp.includes('MINIBAR') || dUp.includes('VITRINA')) detectedCat = 'Neveras y Congeladores';
-        else if (dUp.includes('LAVADORA') || dUp.includes('SECADORA')) detectedCat = 'Lavadoras';
-        else if (dUp.includes('ESTUFA') || dUp.includes('CAMPANA') || dUp.includes('CUBIERTA') || dUp.includes('CALENTADOR') || dUp.includes('MICROONDAS') || dUp.includes('AIRE')) detectedCat = 'Estufas y Hogar';
-        else if (dUp.includes('MOTOCICLETA') || dUp.includes('HONDA') || dUp.includes('SCOOTER')) detectedCat = 'Motos';
-        else if (dUp.includes('COLCHON') || dUp.includes('COLCHÓN') || dUp.includes('ARMARIO') || dUp.includes('CAMA')) detectedCat = 'Colchones y Muebles';
+        const motoBrands = ['SUZUKI', 'HONDA', 'YAMAHA', 'BAJAJ', 'AKT', 'HERO', 'VICTORY', 'TVS', 'KAWASAKI', 'AUTECO'];
+        if (defaultCategory === 'Motos' || motoBrands.includes(brand) || dUp.includes('MOTOCICLETA') || dUp.includes('SCOOTER') || dUp.includes('VSTROM') || dUp.includes('V-STROM') || dUp.includes('GIXXER') || dUp.includes('GSX')) {
+          detectedCat = 'Motos';
+        } else if (dUp.includes('TELEVISOR') || dUp.includes('TV ') || dUp.includes('QLED') || dUp.includes('PROYECTOR')) {
+          detectedCat = 'Televisores';
+        } else if (dUp.includes('NEVERA') || dUp.includes('CONGELADOR') || dUp.includes('NEVECON') || dUp.includes('MINIBAR') || dUp.includes('VITRINA')) {
+          detectedCat = 'Neveras y Congeladores';
+        } else if (dUp.includes('LAVADORA') || dUp.includes('SECADORA')) {
+          detectedCat = 'Lavadoras';
+        } else if (dUp.includes('ESTUFA') || dUp.includes('CAMPANA') || dUp.includes('CUBIERTA') || dUp.includes('CALENTADOR') || dUp.includes('MICROONDAS') || dUp.includes('AIRE')) {
+          detectedCat = 'Estufas y Hogar';
+        } else if (dUp.includes('COLCHON') || dUp.includes('COLCHÓN') || dUp.includes('ARMARIO') || dUp.includes('CAMA')) {
+          detectedCat = 'Colchones y Muebles';
+        }
 
         parsedItems.push({
           id: `imp-${Date.now()}-${parsedItems.length}`,
@@ -1932,7 +2002,6 @@
       pendingImportList = parsedItems;
       const previewSection = document.getElementById('previewSection');
       const previewCount = document.getElementById('previewCount');
-      const previewBody = document.getElementById('previewTableBody');
 
       if (parsedItems.length === 0) {
         previewSection.classList.add('hidden');
@@ -1941,7 +2010,16 @@
       }
 
       previewCount.textContent = parsedItems.length;
-      previewBody.innerHTML = parsedItems.map((item, idx) => `
+      renderPreviewTable();
+
+      previewSection.classList.remove('hidden');
+      showToast(`${parsedItems.length} productos detectados listos para guardar`, 'success');
+    }
+
+    function renderPreviewTable() {
+      const previewBody = document.getElementById('previewTableBody');
+      if (!previewBody) return;
+      previewBody.innerHTML = pendingImportList.map((item, idx) => `
         <tr>
           <td class="px-2 py-1.5">
             <input type="text" value="${escapeHtml(item.ref)}" onchange="updatePendingItem(${idx}, 'ref', this.value)" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded font-mono font-bold text-slate-800 text-xs">
@@ -1949,13 +2027,28 @@
           <td class="px-2 py-1.5">
             <input type="text" value="${escapeHtml(item.detalle)}" onchange="updatePendingItem(${idx}, 'detalle', this.value)" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded text-slate-700 text-xs">
           </td>
+          <td class="px-2 py-1.5">
+            <input type="text" value="${escapeHtml(item.marca)}" onchange="updatePendingItem(${idx}, 'marca', this.value.toUpperCase())" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded font-bold uppercase text-slate-800 text-xs">
+          </td>
+          <td class="px-2 py-1.5">
+            <input type="text" value="${escapeHtml(item.categoria)}" onchange="updatePendingItem(${idx}, 'categoria', this.value)" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded text-slate-700 text-xs">
+          </td>
           <td class="px-2 py-1.5 text-right font-semibold">${formatCOP(item.contado)}</td>
           <td class="px-2 py-1.5 text-right font-bold text-emerald-700">${formatCOP(item.promocion)}</td>
         </tr>
       `).join('');
+    }
 
-      previewSection.classList.remove('hidden');
-      showToast(`${parsedItems.length} productos detectados listos para guardar`, 'success');
+    function syncPendingBrandAndCategory() {
+      if (pendingImportList.length === 0) return;
+      const brandVal = (document.getElementById('importBrandInput').value || '').trim().toUpperCase();
+      const catVal = document.getElementById('importCategorySelect').value;
+      pendingImportList = pendingImportList.map(item => ({
+        ...item,
+        marca: brandVal || item.marca,
+        categoria: catVal || item.categoria
+      }));
+      renderPreviewTable();
     }
 
     function updatePendingItem(index, field, value) {
@@ -1968,13 +2061,20 @@
       if (pendingImportList.length === 0) return;
 
       const brand = (document.getElementById('importBrandInput').value || 'GENERAL').trim().toUpperCase();
+      const defaultCat = document.getElementById('importCategorySelect').value;
       const replaceBrand = document.getElementById('replaceBrandCheckbox').checked;
 
-      if (replaceBrand) {
+      if (replaceBrand && brand) {
         products = products.filter(p => p.marca.toUpperCase() !== brand);
       }
 
-      for (const newItem of pendingImportList) {
+      for (const rawItem of pendingImportList) {
+        const finalBrand = (brand && brand !== 'GENERAL') ? brand : (rawItem.marca || 'GENERAL').toUpperCase();
+        const newItem = {
+          ...rawItem,
+          marca: finalBrand,
+          categoria: rawItem.categoria || defaultCat
+        };
         const existingIdx = products.findIndex(
           p => p.marca.toUpperCase() === newItem.marca.toUpperCase() && p.ref.toUpperCase() === newItem.ref.toUpperCase()
         );
@@ -1988,7 +2088,7 @@
       saveProducts();
       populateFilters();
       populateDeleteTargets();
-      selectedBrand = brand;
+      selectedBrand = brand || 'TODAS';
       populateFilters();
       renderProducts();
 
