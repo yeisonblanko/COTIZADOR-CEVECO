@@ -12,84 +12,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- PDF.js para lectura directa de archivos PDF en el navegador -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- Firebase SDK (Compat) para sincronización en la nube en tiempo real -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script>
-    if (window.pdfjsLib) {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    }
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            ceveco: {
-              dark: '#0B192C',
-              navy: '#102A43',
-              blue: '#0284C7',
-              cyan: '#06B6D4',
-              emerald: '#059669'
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    /* Barra de desplazamiento limpia para filtros horizontales en móvil */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    /* Estilo personalizado para el slider de cuotas */
-    input[type=range]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      height: 22px;
-      width: 22px;
-      border-radius: 50%;
-      background: #0284C7;
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.45);
-      cursor: pointer;
-      margin-top: -7px;
-      transition: transform 0.15s ease;
-    }
-    input[type=range]::-webkit-slider-thumb:hover {
-      transform: scale(1.12);
-    }
-    input[type=range]::-webkit-slider-runnable-track {
-      width: 100%;
-      height: 8px;
-      cursor: pointer;
-      background: #E2E8F0;
-      border-radius: 999px;
-    }
-  </style>
-</head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sky-500 selection:text-white">
-
-  <!-- Toast / Notificación Flotante -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- HEADER CORPORATIVO -->
-  <header class="bg-gradient-to-r from-ceveco-dark via-ceveco-navy to-sky-900 text-white shadow-lg sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <!-- Logo y Título -->
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-400 to-cyan-500 flex items-center justify-center shadow-md shadow-cyan-500/20 shrink-0">
-            <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-            </svg>
-          </div>
-          <div>
+// ... existing code ... -->
             <div class="flex items-center gap-2">
               <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">CEVECO</h1>
               <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-cyan-400/20 text-cyan-300 border border-cyan-400/30 rounded-full">
                 Cotizador Pro
+              </span>
+              <span id="cloudStatusBadge" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">
+                Modo Local
               </span>
             </div>
             <p class="text-xs text-slate-300">Simulador de Crédito & Precios Especiales de Contado</p>
@@ -507,6 +441,74 @@
 
         <!-- TAB 3: RESPALDO Y REINICIO -->
         <div id="adminTabManage" class="hidden space-y-4">
+          <!-- Configuración Sincronización en la Nube (Firebase) -->
+          <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-bold text-sky-950 flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                  </svg>
+                  Sincronización en la Nube (Tiempo Real para Todos)
+                </h4>
+                <p class="text-xs text-sky-800 mt-0.5">
+                  Conecta tu proyecto gratuito de <strong>Firebase Firestore</strong> para que al subir o eliminar un PDF aquí, los precios se actualicen automáticamente en los celulares de todos los asesores.
+                </p>
+              </div>
+              <span id="cloudModalStatus" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">
+                Sin configurar
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-sky-900 mb-1">API Key de Firebase</label>
+                <input type="text" id="fbApiKey" placeholder="AIzaSy..." class="w-full px-3 py-2 bg-white border border-sky-300 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-sky-900 mb-1">Project ID de Firebase</label>
+                <input type="text" id="fbProjectId" placeholder="cotizador-ceveco-12345" class="w-full px-3 py-2 bg-white border border-sky-300 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500">
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span class="text-[11px] text-sky-700">Una vez conectado, puedes descargar el HTML configurado para subirlo a GitHub/Vercel.</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="saveFirebaseConfigFromUI()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition">
+                  Conectar y Sincronizar Nube
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Eliminar Archivo PDF o Marca Completa -->
+          <div class="p-4 rounded-xl bg-rose-50/80 border border-rose-200 space-y-3">
+            <div>
+              <h4 class="text-sm font-bold text-rose-900 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                Eliminar Archivo / Lista Completa
+              </h4>
+              <p class="text-xs text-rose-700 mt-0.5">Selecciona un archivo PDF cargado o una marca completa para eliminar todos sus productos del catálogo.</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <select id="deleteTargetSelect" onchange="resetDeleteConfirmation()" class="flex-1 px-3 py-2 bg-white border border-rose-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                <!-- Se llena dinámicamente con los archivos y marcas -->
+              </select>
+              <button id="deleteFileBtn" type="button" onclick="handleDeleteFileClick()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition shrink-0 flex items-center justify-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span id="deleteFileBtnLabel">Eliminar Archivo Completo</span>
+              </button>
+            </div>
+            <p id="deleteConfirmHint" class="hidden text-[11px] font-semibold text-rose-800 bg-rose-100 px-3 py-1.5 rounded-lg">
+              Haz clic nuevamente en "Confirmar Eliminación" para borrar permanentemente estos productos.
+            </p>
+          </div>
+
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h4 class="text-sm font-bold text-slate-800">Exportar Base de Datos Actual (CSV)</h4>
@@ -520,7 +522,7 @@
           <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h4 class="text-sm font-bold text-amber-900">Restaurar Catálogo Inicial CEVECO</h4>
-              <p class="text-xs text-amber-700">Vuelve a cargar los 43 productos originales de tus listas PDF precargadas.</p>
+              <p class="text-xs text-amber-700">Vuelve a cargar los productos originales de tus listas PDF precargadas.</p>
             </div>
             <button onclick="restoreDefaultCatalog()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0">
               Restaurar Originales
@@ -777,962 +779,20 @@
     let sortBy = 'DEFAULT';
     let viewMode = 'cards'; // 'cards' | 'table'
     let pendingImportList = [];
+    let currentUploadedFileName = '';
+    let deleteConfirmArmed = false;
+
+    // =========================================================================
+    // CONFIGURACIÓN DE SINCRONIZACIÓN EN LA NUBE (FIREBASE FIRESTORE)
+    // =========================================================================
+    // Pega aquí tu apiKey y projectId de Firebase para que Vercel los traiga fijos para todos los usuarios:
+    const DEFAULT_CLOUD_CONFIG = {
+      apiKey: 'AIzaSyBBLq5XtPuJX_nHRLHqMrmiARdbXs484Ls',
+      projectId: 'cotizador-ceveco'
+    };
+    let firestoreDb = null;
+    let isCloudConnected = false;
 
     // =========================================================================
     // 4. UTILIDADES FINANCIERAS Y DE FORMATO
-    // =========================================================================
-    function formatCOP(value) {
-      const rounded = Math.round(Number(value) || 0);
-      return '$' + rounded.toLocaleString('es-CO');
-    }
-
-    /**
-     * Calcula la financiación exacta según las reglas del usuario:
-     * - Cuota inicial: 20% del precio de contado (columna 3)
-     * - Saldo a financiar: 80% restante
-     * - Cuota mensual: (Saldo * Factor) / 1000
-     */
-    function calculateFinancing(contadoPrice, months) {
-      const factor = FINANCING_FACTORS[months] || FINANCING_FACTORS[12];
-      const downPayment = contadoPrice * 0.20;
-      const financedBalance = contadoPrice - downPayment;
-      const monthlyInstallment = (financedBalance * factor) / 1000;
-      return {
-        downPayment: Math.round(downPayment),
-        financedBalance: Math.round(financedBalance),
-        monthlyInstallment: Math.round(monthlyInstallment),
-        factor,
-        months
-      };
-    }
-
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      const bgClass = type === 'success' ? 'bg-slate-900 border-emerald-500 text-white' : 'bg-rose-900 border-rose-400 text-white';
-      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border-l-4 shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 ${bgClass}`;
-      toast.innerHTML = `
-        <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-emerald-400' : 'bg-rose-400'}"></span>
-        <span>${message}</span>
-      `;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(8px)';
-        setTimeout(() => toast.remove(), 300);
-      }, 3200);
-    }
-
-    // =========================================================================
-    // 5. PERSISTENCIA EN NAVEGADOR (LOCALSTORAGE)
-    // =========================================================================
-    function loadProducts() {
-      try {
-        const saved = localStorage.getItem('ceveco_cotizador_products_v2');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            products = parsed;
-            return;
-          }
-        }
-      } catch (e) {
-        console.warn('No se pudo leer almacenamiento local:', e);
-      }
-      products = [...DEFAULT_PRODUCTS];
-      saveProducts();
-    }
-
-    function saveProducts() {
-      try {
-        localStorage.setItem('ceveco_cotizador_products_v2', JSON.stringify(products));
-      } catch (e) {
-        console.warn('Error guardando productos:', e);
-      }
-    }
-
-    // =========================================================================
-    // 6. FILTROS, OPCIONES DINÁMICAS Y RENDERIZADO
-    // =========================================================================
-    function normalizeSearchText(str) {
-      return (str || '')
-        .toString()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase()
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function getFilteredProducts() {
-      const rawQuery = normalizeSearchText(searchQuery);
-      const compactQuery = rawQuery.replace(/[\s\-_."'/]+/g, '');
-      const tokens = rawQuery ? rawQuery.split(' ') : [];
-
-      const filtered = products.filter(p => {
-        const matchesBrand = selectedBrand === 'TODAS' || (p.marca || '').toUpperCase() === selectedBrand;
-        const matchesCategory = selectedCategory === 'TODAS' || p.categoria === selectedCategory;
-
-        if (!rawQuery) return matchesBrand && matchesCategory;
-
-        const normRef = normalizeSearchText(p.ref);
-        const compactRef = normRef.replace(/[\s\-_."'/]+/g, '');
-        const normFull = normalizeSearchText(`${p.ref} ${p.detalle} ${p.marca} ${p.categoria}`);
-
-        // Coincidencia exacta o parcial en la referencia (con o sin espacios/guiones) o por palabras clave
-        const matchesRefExactOrPartial =
-          normRef.includes(rawQuery) ||
-          (compactQuery.length >= 2 && compactRef.includes(compactQuery));
-        const matchesAllTokens = tokens.every(t => normFull.includes(t));
-
-        return matchesBrand && matchesCategory && (matchesRefExactOrPartial || matchesAllTokens);
-      });
-
-      if (sortBy === 'PRICE_ASC') {
-        return [...filtered].sort((a, b) => (a.promocion || 0) - (b.promocion || 0));
-      }
-      if (sortBy === 'PRICE_DESC') {
-        return [...filtered].sort((a, b) => (b.promocion || 0) - (a.promocion || 0));
-      }
-      if (sortBy === 'REF_ASC') {
-        return [...filtered].sort((a, b) => (a.ref || '').localeCompare(b.ref || '', 'es', { sensitivity: 'base' }));
-      }
-      return filtered;
-    }
-
-    function renderBrandChips() {
-      const container = document.getElementById('brandChipsContainer');
-      if (!container) return;
-
-      const brandsSet = new Set(products.map(p => (p.marca || '').trim().toUpperCase()).filter(Boolean));
-      const brands = ['TODAS', ...Array.from(brandsSet).sort((a, b) => a.localeCompare(b, 'es'))];
-
-      container.innerHTML = brands.map(brand => {
-        const isActive = selectedBrand === brand;
-        const label = brand === 'TODAS' ? 'Todas las Marcas' : brand;
-        const count = brand === 'TODAS'
-          ? products.length
-          : products.filter(p => (p.marca || '').toUpperCase() === brand).length;
-
-        const activeClasses = 'bg-ceveco-dark text-white border-ceveco-dark shadow-sm';
-        const inactiveClasses = 'bg-white text-slate-700 border-slate-200 hover:border-sky-400 hover:text-sky-700';
-
-        return `
-          <button 
-            onclick="setBrandFilter('${brand.replace(/'/g, "\\'")}')" 
-            class="shrink-0 px-3.5 py-1.5 rounded-full border text-xs font-bold transition flex items-center gap-1.5 ${isActive ? activeClasses : inactiveClasses}">
-            <span>${label}</span>
-            <span class="px-1.5 py-0.2 rounded-full text-[10px] ${isActive ? 'bg-sky-500 text-white' : 'bg-slate-100 text-slate-600'}">${count}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function renderCategoryOptions() {
-      const select = document.getElementById('categorySelect');
-      if (!select) return;
-
-      const categories = Array.from(new Set(products.map(p => p.categoria).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'es'));
-      const currentValue = select.value || 'TODAS';
-
-      select.innerHTML = '<option value="TODAS">Todas las Categorías</option>' +
-        categories.map(cat => `<option value="${cat}">${cat}</option>`).join('');
-
-      select.value = categories.includes(currentValue) ? currentValue : 'TODAS';
-      selectedCategory = select.value;
-    }
-
-    function setViewMode(mode) {
-      viewMode = mode;
-      const cardsBtn = document.getElementById('viewCardsBtn');
-      const tableBtn = document.getElementById('viewTableBtn');
-
-      if (mode === 'cards') {
-        cardsBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-ceveco-dark text-white transition';
-        tableBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
-      } else {
-        tableBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-ceveco-dark text-white transition';
-        cardsBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
-      }
-      renderProducts();
-    }
-
-    function renderProducts() {
-      const grid = document.getElementById('productsGrid');
-      const tableWrapper = document.getElementById('productsTableWrapper');
-      const tableBody = document.getElementById('productsTableBody');
-      const emptyState = document.getElementById('emptyState');
-      const counter = document.getElementById('resultsCounter');
-      const filtered = getFilteredProducts();
-
-      counter.textContent = `Mostrando ${filtered.length} producto${filtered.length === 1 ? '' : 's'}`;
-      document.querySelectorAll('.table-months-label').forEach(el => el.textContent = selectedMonths);
-
-      if (filtered.length === 0) {
-        grid.innerHTML = '';
-        grid.classList.add('hidden');
-        tableWrapper.classList.add('hidden');
-        emptyState.classList.remove('hidden');
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-
-      if (viewMode === 'table') {
-        grid.classList.add('hidden');
-        tableWrapper.classList.remove('hidden');
-
-        tableBody.innerHTML = filtered.map(product => {
-          const fin = calculateFinancing(product.contado, selectedMonths);
-          return `
-            <tr class="hover:bg-sky-50/50 transition">
-              <td class="px-4 py-3.5 align-top">
-                <span class="inline-block font-mono font-extrabold text-xs text-sky-800 bg-sky-50 border border-sky-200 px-2 py-1 rounded-lg">
-                  ${product.ref}
-                </span>
-                <div class="mt-1 flex items-center gap-1 flex-wrap">
-                  <span class="text-[10px] font-extrabold uppercase text-slate-500">${product.marca}</span>
-                  <span class="text-[10px] text-slate-400">• ${product.categoria}</span>
-                </div>
-              </td>
-              <td class="px-4 py-3.5 align-top text-slate-700 font-medium leading-snug">
-                ${product.detalle}
-              </td>
-              <td class="px-4 py-3.5 align-top text-right">
-                <div class="text-xs text-slate-500">Contado base: <strong class="text-slate-800">${formatCOP(product.contado)}</strong></div>
-                <div class="text-[11px] text-sky-700 font-semibold mt-0.5">Inicial 20%: ${formatCOP(fin.downPayment)}</div>
-                <div class="text-sm font-extrabold text-slate-900 mt-0.5">${selectedMonths} cuotas de ${formatCOP(fin.monthlyInstallment)}</div>
-              </td>
-              <td class="px-4 py-3.5 align-top text-right">
-                <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase">Especial Contado</span>
-                <div class="text-base font-extrabold text-emerald-700 mt-0.5">${formatCOP(product.promocion)}</div>
-              </td>
-              <td class="px-4 py-3.5 align-top text-center">
-                <div class="flex flex-col gap-1.5">
-                  <button onclick="openDetailModal('${product.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">
-                    3-18 Cuotas
-                  </button>
-                  <button onclick="shareProductQuote('${product.id}', ${selectedMonths})" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">
-                    WhatsApp
-                  </button>
-                </div>
-              </td>
-            </tr>
-          `;
-        }).join('');
-        return;
-      }
-
-      tableWrapper.classList.add('hidden');
-      grid.classList.remove('hidden');
-
-      grid.innerHTML = filtered.map(product => {
-        const fin = calculateFinancing(product.contado, selectedMonths);
-        const savings = Math.max(0, product.contado - product.promocion);
-
-        return `
-          <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-sky-300 transition-all flex flex-col justify-between overflow-hidden group">
-            <!-- Parte Superior: Etiquetas y Descripción -->
-            <div class="p-5 pb-4">
-              <div class="flex items-center justify-between gap-2 mb-2.5">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-2.5 py-0.5 rounded-md bg-ceveco-dark text-white text-[10px] font-extrabold uppercase tracking-wider">
-                    ${product.marca}
-                  </span>
-                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold">
-                    ${product.categoria}
-                  </span>
-                </div>
-                <span class="text-[11px] font-mono font-bold text-sky-700 bg-sky-50 border border-sky-200/80 px-2 py-0.5 rounded-md">
-                  REF: ${product.ref}
-                </span>
-              </div>
-
-              <h3 class="text-sm sm:text-[15px] font-bold text-slate-800 leading-snug line-clamp-3 min-h-[3.6rem]" title="${product.detalle}">
-                ${product.detalle}
-              </h3>
-            </div>
-
-            <!-- Parte Media: Precios Contado y Financiación -->
-            <div class="px-5 pb-4 space-y-3">
-              <!-- Bloque Precio Especial de Contado (Columna 4) -->
-              <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200/80 flex items-center justify-between">
-                <div>
-                  <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">
-                    Precio Especial de Contado
-                  </span>
-                  <span class="text-xl font-extrabold text-emerald-700 tracking-tight">
-                    ${formatCOP(product.promocion)}
-                  </span>
-                </div>
-                ${savings > 0 ? `
-                  <div class="text-right">
-                    <span class="block text-[10px] text-slate-400 line-through">${formatCOP(product.contado)}</span>
-                    <span class="inline-block px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">
-                      Ahorra ${formatCOP(savings)}
-                    </span>
-                  </div>
-                ` : ''}
-              </div>
-
-              <!-- Bloque Simulación Crédito (Columna 3 como base) -->
-              <div class="p-3.5 rounded-xl bg-gradient-to-br from-slate-900 to-ceveco-navy text-white">
-                <div class="flex items-center justify-between text-xs pb-2 mb-2 border-b border-white/10">
-                  <span class="text-slate-300">Cuota Inicial (20%):</span>
-                  <span class="font-bold text-cyan-300 text-sm">${formatCOP(fin.downPayment)}</span>
-                </div>
-                <div class="flex items-baseline justify-between">
-                  <div>
-                    <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
-                      Financiación a ${selectedMonths} meses
-                    </span>
-                    <span class="text-xs text-slate-300">Cuotas mensuales de:</span>
-                  </div>
-                  <div class="text-right">
-                    <span class="text-xl font-extrabold text-white tracking-tight">${formatCOP(fin.monthlyInstallment)}</span>
-                    <span class="block text-[10px] text-slate-400">Base: ${formatCOP(product.contado)}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Parte Inferior: Botones de Acción -->
-            <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center gap-2">
-              <button 
-                onclick="openDetailModal('${product.id}')" 
-                class="flex-1 py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold transition flex items-center justify-center gap-1.5">
-                <svg class="w-3.5 h-3.5 text-sky-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
-                <span>Ver 3 a 18 cuotas</span>
-              </button>
-
-              <button 
-                onclick="shareProductQuote('${product.id}', ${selectedMonths})" 
-                class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
-                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-                </svg>
-                <span>Cotizar WhatsApp</span>
-              </button>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    // =========================================================================
-    // 7. INTERACCIONES DEL SIMULADOR Y FILTROS
-    // =========================================================================
-    function setMonths(months) {
-      selectedMonths = Math.min(18, Math.max(3, parseInt(months, 10) || 12));
-      const slider = document.getElementById('monthsSlider');
-      if (slider) slider.value = selectedMonths;
-
-      const monthsDisplay = document.getElementById('selectedMonthsDisplay');
-      if (monthsDisplay) monthsDisplay.textContent = `${selectedMonths} meses`;
-
-      const factorDisplay = document.getElementById('selectedFactorDisplay');
-      if (factorDisplay) factorDisplay.textContent = FINANCING_FACTORS[selectedMonths];
-
-      document.querySelectorAll('.month-quick-btn').forEach(btn => {
-        const m = parseInt(btn.getAttribute('data-month-btn'), 10);
-        if (m === selectedMonths) {
-          btn.className = 'month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-white shadow transition';
-        } else {
-          btn.className = 'month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition';
-        }
-      });
-
-      renderProducts();
-    }
-
-    function setBrandFilter(brand) {
-      selectedBrand = brand;
-      renderBrandChips();
-      renderProducts();
-    }
-
-    function clearSearch() {
-      searchQuery = '';
-      document.getElementById('searchInput').value = '';
-      document.getElementById('clearSearchBtn').classList.add('hidden');
-      renderProducts();
-    }
-
-    function resetAllFilters() {
-      selectedBrand = 'TODAS';
-      selectedCategory = 'TODAS';
-      searchQuery = '';
-      sortBy = 'DEFAULT';
-      document.getElementById('searchInput').value = '';
-      document.getElementById('clearSearchBtn').classList.add('hidden');
-      document.getElementById('categorySelect').value = 'TODAS';
-      document.getElementById('sortSelect').value = 'DEFAULT';
-      renderBrandChips();
-      renderProducts();
-    }
-
-    // =========================================================================
-    // 8. MODAL DE DETALLE (TABLA COMPLETA 3 A 18 CUOTAS) Y WHATSAPP
-    // =========================================================================
-    function openDetailModal(productId) {
-      const product = products.find(p => p.id === productId);
-      if (!product) return;
-
-      document.getElementById('modalBrandBadge').textContent = product.marca;
-      document.getElementById('modalRefBadge').textContent = `REF: ${product.ref}`;
-      document.getElementById('modalProductTitle').textContent = product.detalle;
-      document.getElementById('modalPromoPrice').textContent = formatCOP(product.promocion);
-      document.getElementById('modalBasePrice').textContent = formatCOP(product.contado);
-
-      const baseFin = calculateFinancing(product.contado, selectedMonths);
-      document.getElementById('modalDownPayment').textContent = formatCOP(baseFin.downPayment);
-      document.getElementById('modalFinancedBalance').textContent = `Saldo a financiar (80%): ${formatCOP(baseFin.financedBalance)}`;
-
-      const tbody = document.getElementById('modalInstallmentsTable');
-      let rowsHtml = '';
-      for (let m = 3; m <= 18; m++) {
-        const fin = calculateFinancing(product.contado, m);
-        const isCurrent = m === selectedMonths;
-        rowsHtml += `
-          <tr class="${isCurrent ? 'bg-sky-50/90 font-semibold' : 'hover:bg-slate-50'}">
-            <td class="px-4 py-2.5 text-slate-800">
-              ${m} cuotas ${isCurrent ? '<span class="ml-1.5 px-1.5 py-0.5 text-[10px] rounded bg-sky-600 text-white">Seleccionado</span>' : ''}
-            </td>
-            <td class="px-4 py-2.5 text-slate-500 font-mono text-xs">${fin.factor}</td>
-            <td class="px-4 py-2.5 text-right font-bold text-slate-900">${formatCOP(fin.monthlyInstallment)}</td>
-            <td class="px-4 py-2.5 text-right">
-              <button onclick="shareProductQuote('${product.id}', ${m})" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">
-                Cotizar
-              </button>
-            </td>
-          </tr>
-        `;
-      }
-      tbody.innerHTML = rowsHtml;
-      document.getElementById('detailModal').classList.remove('hidden');
-    }
-
-    function closeDetailModal() {
-      document.getElementById('detailModal').classList.add('hidden');
-    }
-
-    function shareProductQuote(productId, months) {
-      const product = products.find(p => p.id === productId);
-      if (!product) return;
-      const fin = calculateFinancing(product.contado, months);
-
-      const text = [
-        `*COTIZACIÓN CEVECO*`,
-        `• *Marca:* ${product.marca}`,
-        `• *Referencia:* ${product.ref}`,
-        `• *Producto:* ${product.detalle}`,
-        ``,
-        `✅ *Precio Especial de Contado:* ${formatCOP(product.promocion)}`,
-        `💳 *Plan de Financiación (${months} meses):*`,
-        `   - Cuota Inicial (20%): *${formatCOP(fin.downPayment)}*`,
-        `   - ${months} cuotas mensuales de: *${formatCOP(fin.monthlyInstallment)}*`
-      ].join('\n');
-
-      // Copiar al portapapeles usando método compatible con iframes
-      const tempTextArea = document.createElement('textarea');
-      tempTextArea.value = text;
-      document.body.appendChild(tempTextArea);
-      tempTextArea.select();
-      try {
-        document.execCommand('copy');
-        showToast('Cotización copiada al portapapeles. Abriendo WhatsApp...');
-      } catch (err) {
-        showToast('Abriendo WhatsApp con la cotización...');
-      }
-      document.body.removeChild(tempTextArea);
-
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-    }
-
-    // =========================================================================
-    // 9. LECTOR DE PDF (PDF.JS) E IMPORTADOR DE TABLAS
-    // =========================================================================
-    function openAdminModal() {
-      document.getElementById('adminModal').classList.remove('hidden');
-    }
-
-    function closeAdminModal() {
-      document.getElementById('adminModal').classList.add('hidden');
-    }
-
-    function switchAdminTab(tabName) {
-      ['upload', 'manual', 'manage'].forEach(t => {
-        const panel = document.getElementById(`adminTab${t.charAt(0).toUpperCase() + t.slice(1)}`);
-        const btn = document.getElementById(`tabBtn${t.charAt(0).toUpperCase() + t.slice(1)}`);
-        if (t === tabName) {
-          panel.classList.remove('hidden');
-          btn.className = 'py-3 border-b-2 border-sky-600 text-sky-700';
-        } else {
-          panel.classList.add('hidden');
-          btn.className = 'py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-700';
-        }
-      });
-    }
-
-    function cleanPriceNumber(str) {
-      if (!str) return 0;
-      // Elimina puntos de miles, comas o símbolos de moneda
-      const digits = String(str).replace(/[^0-9]/g, '');
-      return parseInt(digits, 10) || 0;
-    }
-
-    async function handleFileUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      // Detectar marca por nombre de archivo si es posible
-      const upperName = file.name.toUpperCase();
-      const knownBrands = ['CHALLENGER', 'LG', 'HACEB', 'KALLEY', 'CORBETA', 'HYUNDAI', 'HONDA', 'COMODISIMOS', 'INVAL', 'INDUCOL', 'EINHELL'];
-      const detectedBrand = knownBrands.find(b => upperName.includes(b));
-      if (detectedBrand) {
-        document.getElementById('importBrandInput').value = detectedBrand === 'CORBETA' ? 'KALLEY' : detectedBrand;
-      }
-
-      if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
-        if (!window.pdfjsLib) {
-          showToast('El lector de PDF aún está cargando. Intenta de nuevo en un segundo.', 'error');
-          return;
-        }
-        showToast('Leyendo archivo PDF...');
-        try {
-          const arrayBuffer = await file.arrayBuffer();
-          const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-          let extractedLines = [];
-
-          for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-            const page = await pdf.getPage(pageNum);
-            const textContent = await page.getTextContent();
-
-            // Agrupar elementos por coordenada Y (filas visuales) y detectar separación real de columnas por eje X
-            const rowsMap = {};
-            textContent.items.forEach(item => {
-              const cleanStr = item.str.replace(/\s+/g, ' ').trim();
-              if (!cleanStr) return;
-              const y = Math.round(item.transform[5] / 6) * 6;
-              if (!rowsMap[y]) rowsMap[y] = [];
-              rowsMap[y].push({
-                x: item.transform[4],
-                width: item.width || 0,
-                text: cleanStr
-              });
-            });
-
-            // Ordenar filas de arriba hacia abajo
-            const sortedYs = Object.keys(rowsMap).map(Number).sort((a, b) => b - a);
-
-            // Detectar dónde empieza la Columna 2 (Detalle) según la posición X predominante en el PDF
-            const priceRegex = /^\$?\s*\d{1,3}(?:[.,]\d{3}){1,2}$/;
-            const xCandidates = [];
-            sortedYs.forEach(y => {
-              const items = rowsMap[y].sort((a, b) => a.x - b.x);
-              if (items.length >= 3 && !priceRegex.test(items[0].text) && !priceRegex.test(items[1].text)) {
-                xCandidates.push(Math.round(items[1].x / 5) * 5);
-              }
-            });
-
-            let col2StartX = null;
-            if (xCandidates.length > 0) {
-              const freq = {};
-              let bestX = xCandidates[0];
-              let maxCount = 0;
-              xCandidates.forEach(x => {
-                freq[x] = (freq[x] || 0) + 1;
-                if (freq[x] > maxCount) {
-                  maxCount = freq[x];
-                  bestX = x;
-                }
-              });
-              if (maxCount >= 2) col2StartX = bestX - 8;
-            }
-
-            // Reconstruir filas respetando exactamente la Columna 1 del PDF (incluso si la Ref ocupa 2 líneas en Columna 1)
-            let pendingCol1Buffer = [];
-            let lastRowWithPrices = null;
-
-            sortedYs.forEach(y => {
-              const lineItems = rowsMap[y].sort((a, b) => a.x - b.x);
-              if (lineItems.length === 0) return;
-
-              const fullLineText = lineItems.map(i => i.text).join(' ');
-              if (/^(CEVECO|REF\.?|REFERENCIA|CONTADO|PROMOCI[OÓ]N|PROMO|LISTA DE PRECIOS|SUJETA A CAMBIOS)/i.test(fullLineText)) {
-                return;
-              }
-
-              const rowPrices = lineItems.filter(i => priceRegex.test(i.text));
-
-              if (rowPrices.length >= 2) {
-                const firstPriceX = rowPrices[rowPrices.length - 2].x;
-                const nonPriceItems = lineItems.filter(i => i.x < firstPriceX - 4);
-
-                let col1Items = [];
-                let col2Items = [];
-
-                if (col2StartX !== null && nonPriceItems.some(i => i.x >= col2StartX)) {
-                  col1Items = nonPriceItems.filter(i => i.x < col2StartX);
-                  col2Items = nonPriceItems.filter(i => i.x >= col2StartX);
-                } else if (nonPriceItems.length >= 2) {
-                  // Separar por el mayor salto horizontal entre elementos de la fila
-                  let maxGap = 0;
-                  let splitIndex = 1;
-                  for (let i = 0; i < nonPriceItems.length - 1; i++) {
-                    const endCurrent = nonPriceItems[i].x + nonPriceItems[i].width;
-                    const gap = nonPriceItems[i + 1].x - endCurrent;
-                    if (gap > maxGap) {
-                      maxGap = gap;
-                      splitIndex = i + 1;
-                    }
-                  }
-                  col1Items = nonPriceItems.slice(0, splitIndex);
-                  col2Items = nonPriceItems.slice(splitIndex);
-                } else {
-                  col1Items = nonPriceItems;
-                }
-
-                // Unir fragmentos previos de Columna 1 si la referencia venía partida en renglones superiores
-                const exactCol1 = [...pendingCol1Buffer, ...col1Items.map(i => i.text)]
-                  .join(' ')
-                  .replace(/\s+/g, ' ')
-                  .trim();
-                pendingCol1Buffer = [];
-
-                const exactCol2 = col2Items.map(i => i.text).join(' ').replace(/\s+/g, ' ').trim();
-                const contadoStr = rowPrices[rowPrices.length - 2].text;
-                const promoStr = rowPrices[rowPrices.length - 1].text;
-
-                const rowObj = {
-                  col1: exactCol1,
-                  col2: exactCol2,
-                  contado: contadoStr,
-                  promo: promoStr
-                };
-                extractedLines.push(rowObj);
-                lastRowWithPrices = rowObj;
-              } else if (rowPrices.length === 0) {
-                // Línea de continuación (sin precios): puede ser continuación de Columna 1 o de Columna 2
-                const col1Cont = col2StartX !== null
-                  ? lineItems.filter(i => i.x < col2StartX).map(i => i.text).join(' ').trim()
-                  : '';
-                const col2Cont = col2StartX !== null
-                  ? lineItems.filter(i => i.x >= col2StartX).map(i => i.text).join(' ').trim()
-                  : lineItems.map(i => i.text).join(' ').trim();
-
-                if (col1Cont && !col2Cont) {
-                  // Si hay texto solo en Columna 1 debajo del producto anterior y es código/EAN corto, anexarlo a la Ref exacta
-                  if (lastRowWithPrices && /^(77\d{10,12}|[A-Z0-9\-\/]{2,18})$/i.test(col1Cont)) {
-                    lastRowWithPrices.col1 = `${lastRowWithPrices.col1} ${col1Cont}`.trim();
-                  } else {
-                    pendingCol1Buffer.push(col1Cont);
-                  }
-                } else {
-                  if (col1Cont && lastRowWithPrices) {
-                    lastRowWithPrices.col1 = `${lastRowWithPrices.col1} ${col1Cont}`.trim();
-                  }
-                  if (col2Cont && lastRowWithPrices) {
-                    lastRowWithPrices.col2 = `${lastRowWithPrices.col2} ${col2Cont}`.trim();
-                  }
-                }
-              }
-            });
-          }
-
-          document.getElementById('rawImportText').value = extractedLines
-            .map(r => `${r.col1} | ${r.col2} | ${r.contado} | ${r.promo}`)
-            .join('\n');
-          parseRawTextToPreview();
-        } catch (err) {
-          console.error(err);
-          showToast('Error al procesar el PDF. Puedes copiar y pegar el texto en el recuadro.', 'error');
-        }
-      } else {
-        // Archivo CSV o TXT
-        const text = await file.text();
-        document.getElementById('rawImportText').value = text;
-        parseRawTextToPreview();
-      }
-    }
-
-    function parseRawTextToPreview() {
-      const raw = document.getElementById('rawImportText').value;
-      if (!raw.trim()) {
-        showToast('Pega o carga un archivo con datos primero.', 'error');
-        return;
-      }
-
-      const brand = (document.getElementById('importBrandInput').value || 'GENERAL').trim().toUpperCase();
-      const category = document.getElementById('importCategorySelect').value;
-      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const parsedItems = [];
-
-      // Expresión regular para detectar precios en formato colombiano (ej. 610.000 o 1.890.000 o 1,890,000)
-      const priceRegex = /\b\d{1,3}(?:[.,]\d{3}){1,2}\b/g;
-
-      lines.forEach((line, idx) => {
-        // Ignorar encabezados comunes
-        if (/^(REF|REFERENCIA|CONTADO|PROMOCION|PROMO|CEVECO|LISTA DE PRECIOS)/i.test(line)) return;
-
-        // Si viene estructurado en columnas separadas por '|' o tabulación (Col 1 | Col 2 | Col 3 | Col 4)
-        if (line.includes('|') || line.includes('\t')) {
-          const cols = line.split(/\||\t/).map(c => c.replace(/\s+/g, ' ').trim());
-          if (cols.length >= 3) {
-            const exactRef = cols[0];
-            const promoCol = cleanPriceNumber(cols[cols.length - 1]);
-            const contadoCol = cleanPriceNumber(cols[cols.length - 2]);
-            const detailCol = cols.slice(1, cols.length - 2).join(' ').trim();
-
-            if (exactRef && contadoCol >= 50000 && promoCol >= 40000) {
-              parsedItems.push({
-                id: `imp-${Date.now()}-${idx}`,
-                ref: exactRef, // Copia exacta de la Columna 1 sin alterar ni recortar
-                detalle: detailCol || `${brand} Ref. ${exactRef}`,
-                marca: brand,
-                categoria: category,
-                contado: contadoCol,
-                promocion: promoCol
-              });
-              return;
-            }
-          }
-        }
-
-        // Respaldo para texto plano sin separadores de columna
-        const pricesFound = line.match(priceRegex);
-        if (pricesFound && pricesFound.length >= 2) {
-          const contado = cleanPriceNumber(pricesFound[pricesFound.length - 2]);
-          const promocion = cleanPriceNumber(pricesFound[pricesFound.length - 1]);
-
-          if (contado >= 50000 && promocion >= 40000) {
-            const firstPriceIdx = line.indexOf(pricesFound[pricesFound.length - 2]);
-            const leftPart = line.substring(0, firstPriceIdx).replace(/\s+/g, ' ').trim();
-            const parts = leftPart.split(' ');
-            let ref = parts[0] || `ITEM-${idx + 1}`;
-            let detalle = parts.slice(1).join(' ');
-
-            if (parts.length > 2 && parts[1].length <= 6 && /^[A-Z0-9-]+$/i.test(parts[1])) {
-              ref = `${parts[0]} ${parts[1]}`;
-              detalle = parts.slice(2).join(' ');
-            }
-
-            if (!detalle) detalle = `${brand} Ref. ${ref}`;
-
-            parsedItems.push({
-              id: `imp-${Date.now()}-${idx}`,
-              ref: ref.trim(),
-              detalle: detalle.trim(),
-              marca: brand,
-              categoria: category,
-              contado,
-              promocion
-            });
-          }
-        }
-      });
-
-      pendingImportList = parsedItems;
-      const previewSection = document.getElementById('previewSection');
-      const previewBody = document.getElementById('previewTableBody');
-      const previewCount = document.getElementById('previewCount');
-
-      if (parsedItems.length === 0) {
-        previewSection.classList.add('hidden');
-        showToast('No se detectaron filas con 2 precios válidos. Revisa el formato (Ref | Detalle | Contado | Promoción).', 'error');
-        return;
-      }
-
-      previewCount.textContent = parsedItems.length;
-      previewBody.innerHTML = parsedItems.map((item, i) => `
-        <tr>
-          <td class="px-2 py-1.5">
-            <input 
-              type="text" 
-              value="${item.ref.replace(/"/g, '&quot;')}" 
-              onchange="pendingImportList[${i}].ref = this.value.trim()" 
-              class="w-full px-2 py-1 bg-sky-50/70 border border-sky-200 rounded font-mono font-bold text-sky-800 focus:outline-none focus:ring-1 focus:ring-sky-500"
-            />
-          </td>
-          <td class="px-2 py-1.5">
-            <input 
-              type="text" 
-              value="${item.detalle.replace(/"/g, '&quot;')}" 
-              onchange="pendingImportList[${i}].detalle = this.value.trim()" 
-              class="w-full px-2 py-1 bg-white border border-slate-200 rounded text-slate-700 focus:outline-none focus:ring-1 focus:ring-sky-500"
-            />
-          </td>
-          <td class="px-3 py-2 text-right font-semibold">${formatCOP(item.contado)}</td>
-          <td class="px-3 py-2 text-right font-bold text-emerald-700">${formatCOP(item.promocion)}</td>
-        </tr>
-      `).join('');
-
-      previewSection.classList.remove('hidden');
-      showToast(`Se detectaron ${parsedItems.length} productos con su referencia exacta de Columna 1.`);
-    }
-
-    function confirmImportProducts() {
-      if (pendingImportList.length === 0) return;
-      const brand = (document.getElementById('importBrandInput').value || 'GENERAL').trim().toUpperCase();
-      const replaceBrand = document.getElementById('replaceBrandCheckbox').checked;
-
-      if (replaceBrand) {
-        products = products.filter(p => (p.marca || '').toUpperCase() !== brand);
-      }
-
-      // Actualizar si ya existe la misma referencia en la misma marca, o agregar nuevo
-      pendingImportList.forEach(newItem => {
-        const existingIndex = products.findIndex(
-          p => p.ref.toLowerCase() === newItem.ref.toLowerCase() && p.marca.toUpperCase() === newItem.marca.toUpperCase()
-        );
-        if (existingIndex >= 0) {
-          products[existingIndex] = { ...products[existingIndex], ...newItem };
-        } else {
-          products.unshift(newItem);
-        }
-      });
-
-      saveProducts();
-      renderBrandChips();
-      renderCategoryOptions();
-      renderProducts();
-
-      pendingImportList = [];
-      document.getElementById('previewSection').classList.add('hidden');
-      document.getElementById('rawImportText').value = '';
-      closeAdminModal();
-      showToast(`¡Catálogo actualizado con éxito para ${brand}!`);
-    }
-
-    function handleManualAdd(event) {
-      event.preventDefault();
-      const ref = document.getElementById('manRef').value.trim();
-      const marca = document.getElementById('manBrand').value.trim().toUpperCase();
-      const detalle = document.getElementById('manDetail').value.trim();
-      const categoria = document.getElementById('manCategory').value;
-      const contado = parseInt(document.getElementById('manContado').value, 10);
-      const promocion = parseInt(document.getElementById('manPromo').value, 10);
-
-      if (!ref || !marca || !detalle || !contado || !promocion) return;
-
-      const newProduct = {
-        id: `man-${Date.now()}`,
-        ref,
-        marca,
-        detalle,
-        categoria,
-        contado,
-        promocion
-      };
-
-      const existingIdx = products.findIndex(
-        p => p.ref.toLowerCase() === ref.toLowerCase() && p.marca.toUpperCase() === marca
-      );
-      if (existingIdx >= 0) {
-        products[existingIdx] = newProduct;
-      } else {
-        products.unshift(newProduct);
-      }
-
-      saveProducts();
-      renderBrandChips();
-      renderCategoryOptions();
-      renderProducts();
-      document.getElementById('manualProductForm').reset();
-      closeAdminModal();
-      showToast(`Producto ${ref} guardado correctamente.`);
-    }
-
-    function exportCatalogCSV() {
-      const headers = ['REF', 'MARCA', 'CATEGORIA', 'DETALLE', 'CONTADO_BASE', 'PROMOCION_ESPECIAL'];
-      const rows = products.map(p => [
-        `"${(p.ref || '').replace(/"/g, '""')}"`,
-        `"${(p.marca || '').replace(/"/g, '""')}"`,
-        `"${(p.categoria || '').replace(/"/g, '""')}"`,
-        `"${(p.detalle || '').replace(/"/g, '""')}"`,
-        p.contado,
-        p.promocion
-      ].join(','));
-
-      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `Catalogo_CEVECO_${new Date().toISOString().slice(0, 10)}.csv`;
-      link.click();
-      URL.revokeObjectURL(url);
-      showToast('Archivo CSV descargado.');
-    }
-
-    function restoreDefaultCatalog() {
-      products = [...DEFAULT_PRODUCTS];
-      saveProducts();
-      resetAllFilters();
-      closeAdminModal();
-      showToast('Catálogo original CEVECO restaurado.');
-    }
-
-    // =========================================================================
-    // 10. MODAL COMPARTIR ENLACE
-    // =========================================================================
-    function openShareModal() {
-      document.getElementById('shareUrlInput').value = window.location.href;
-      document.getElementById('shareModal').classList.remove('hidden');
-    }
-
-    function closeShareModal() {
-      document.getElementById('shareModal').classList.add('hidden');
-    }
-
-    function copyShareUrl() {
-      const input = document.getElementById('shareUrlInput');
-      input.select();
-      try {
-        document.execCommand('copy');
-        showToast('Enlace copiado al portapapeles.');
-      } catch (e) {
-        showToast('Selecciona y copia el enlace manualmente.', 'error');
-      }
-    }
-
-    // =========================================================================
-    // 11. INICIALIZACIÓN DE EVENTOS
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      loadProducts();
-      renderBrandChips();
-      renderCategoryOptions();
-      setMonths(12);
-
-      const searchInput = document.getElementById('searchInput');
-      const clearBtn = document.getElementById('clearSearchBtn');
-      searchInput.addEventListener('input', (e) => {
-        searchQuery = e.target.value;
-        clearBtn.classList.toggle('hidden', !searchQuery);
-        renderProducts();
-      });
-
-      document.getElementById('categorySelect').addEventListener('change', (e) => {
-        selectedCategory = e.target.value;
-        renderProducts();
-      });
-
-      document.getElementById('sortSelect').addEventListener('change', (e) => {
-        sortBy = e.target.value;
-        renderProducts();
-      });
-
-      const monthsSlider = document.getElementById('monthsSlider');
-      if (monthsSlider) {
-        monthsSlider.addEventListener('input', (e) => {
-          setMonths(e.target.value);
-        });
-      }
-    });
-  </script>
-</body>
-</html>
+// ... existing code ... -->
