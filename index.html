@@ -85,14 +85,21 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <!-- Identidad / Logo -->
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-cyan-600 flex items-center justify-center shadow-md shadow-sky-500/20 shrink-0">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <div id="headerLogoContainer" onclick="openAdminModal('branding')" title="Haz clic para cambiar el logo" class="cursor-pointer group relative w-11 h-11 rounded-xl bg-gradient-to-br from-sky-400 to-cyan-600 flex items-center justify-center shadow-md shadow-sky-500/20 shrink-0 overflow-hidden border border-white/15">
+            <img id="headerLogoImg" src="" alt="Logo CEVECO" class="hidden w-full h-full object-contain bg-white p-1" />
+            <svg id="headerLogoFallback" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
             </svg>
+            <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">CEVECO</h1>
+              <h1 id="headerCompanyName" class="text-lg sm:text-xl font-extrabold tracking-tight text-white">CEVECO</h1>
               <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-cyan-400/20 text-cyan-300 border border-cyan-400/30 rounded-full">
                 Cotizador Pro
               </span>
@@ -372,15 +379,18 @@
       </div>
 
       <!-- Pestañas del Administrador -->
-      <div class="border-b border-slate-200 px-6 bg-slate-50 flex gap-4 text-sm font-semibold">
+      <div class="border-b border-slate-200 px-6 bg-slate-50 flex flex-wrap gap-4 text-sm font-semibold">
         <button onclick="switchAdminTab('upload')" id="tabBtnUpload" class="py-3 border-b-2 border-sky-600 text-sky-700">
           1. Importar PDF / Texto
         </button>
         <button onclick="switchAdminTab('manual')" id="tabBtnManual" class="py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-700">
-          2. Agregar Producto Manual
+          2. Agregar Producto
+        </button>
+        <button onclick="switchAdminTab('branding')" id="tabBtnBranding" class="py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-700">
+          3. Logo y Marca
         </button>
         <button onclick="switchAdminTab('manage')" id="tabBtnManage" class="py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-700">
-          3. Respaldo y Nube
+          4. Respaldo y Nube
         </button>
       </div>
 
@@ -513,60 +523,60 @@
           </form>
         </div>
 
-        <!-- TAB 3: RESPALDO Y REINICIO -->
-        <div id="adminTabManage" class="hidden space-y-4">
-          <!-- Configuración Sincronización en la Nube (Firebase) -->
-          <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 space-y-3">
-            <div class="flex items-start justify-between gap-2">
+        <!-- TAB 3: LOGO Y MARCA EMPRESARIAL -->
+        <div id="adminTabBranding" class="hidden space-y-5">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h4 class="text-sm font-bold text-sky-950 flex items-center gap-1.5">
-                  <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                <h4 class="text-sm font-bold text-slate-900">Logo Personalizado de la Empresa</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Sube una imagen (PNG, JPG, SVG o WebP) o pega la URL de tu logo. Se sincronizará en la nube con todos los celulares.</p>
+              </div>
+              <div class="flex items-center gap-3 bg-ceveco-dark px-4 py-2.5 rounded-xl text-white shrink-0">
+                <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center overflow-hidden">
+                  <img id="previewBrandLogoImg" src="" alt="Vista previa logo" class="hidden w-full h-full object-contain bg-white p-1" />
+                  <span id="previewBrandLogoEmpty" class="text-[10px] font-bold text-slate-300">LOGO</span>
+                </div>
+                <div>
+                  <span id="previewBrandNameText" class="block text-sm font-extrabold">CEVECO</span>
+                  <span class="block text-[10px] text-cyan-300 font-semibold">Inicial 20%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nombre en Cabecera</label>
+                <input type="text" id="brandNameInput" value="CEVECO" placeholder="Ej: CEVECO RIOSUCIO" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold focus:ring-2 focus:ring-sky-500 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Subir Imagen de Logo</label>
+                <input type="file" id="logoFileInput" accept="image/*" class="hidden" onchange="handleLogoFileUpload(event)" />
+                <label for="logoFileInput" class="w-full px-3.5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold cursor-pointer flex items-center justify-center gap-2 transition shadow-sm">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
-                  Sincronización en la Nube (Firebase Firestore)
-                </h4>
-                <p class="text-xs text-sky-800 mt-0.5">
-                  Conectado al proyecto <strong>cotizador-ceveco</strong>. Cada archivo que subas o elimines se sincroniza automáticamente con todos los celulares.
-                </p>
-              </div>
-              <span id="cloudModalStatus" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">
-                Conectado
-              </span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-[11px] font-bold uppercase text-sky-900 mb-1">API Key de Firebase</label>
-                <input type="text" id="fbApiKey" placeholder="AIzaSy..." class="w-full px-3 py-2 bg-white border border-sky-300 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500">
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold uppercase text-sky-900 mb-1">Project ID de Firebase</label>
-                <input type="text" id="fbProjectId" placeholder="cotizador-ceveco" class="w-full px-3 py-2 bg-white border border-sky-300 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500">
+                  <span>Seleccionar Archivo de Logo</span>
+                </label>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
-              <button type="button" onclick="saveFirebaseConfigFromUI()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition">
-                Reconectar / Forzar Sincronización
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">O pega el enlace (URL) directo del logo</label>
+              <input type="url" id="logoUrlInput" placeholder="https://ejemplo.com/mi-logo.png" oninput="previewLogoFromUrl(this.value)" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-mono focus:ring-2 focus:ring-sky-500 focus:outline-none">
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+              <button type="button" onclick="clearCustomLogo()" class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold transition">
+                Quitar Logo (Usar Ícono)
+              </button>
+              <button type="button" onclick="saveBrandingSettings()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow transition">
+                Guardar Logo y Publicar
               </button>
             </div>
           </div>
+        </div>
 
-          <!-- Eliminar Archivo PDF o Marca Completa -->
-          <div class="p-4 rounded-xl bg-rose-50/80 border border-rose-200 space-y-3">
-            <div>
-              <h4 class="text-sm font-bold text-rose-900 flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                </svg>
-                Eliminar Archivo / Lista Completa
-              </h4>
-              <p class="text-xs text-rose-700 mt-0.5">Selecciona un archivo PDF cargado o una marca completa para eliminar todos sus productos del catálogo.</p>
-            </div>
-
-            <div class="flex flex-col sm:flex-row gap-2">
-              <select id="deleteTargetSelect" onchange="resetDeleteConfirmation()" class="flex-1 px-3 py-2 bg-white border border-rose-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500">
-                <!-- Se llena dinámicamente con los archivos y marcas -->
+        <!-- TAB 4: RESPALDO Y REINICIO -->
               </select>
               <button id="deleteFileBtn" type="button" onclick="handleDeleteFileClick()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition shrink-0 flex items-center justify-center gap-1.5">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -852,6 +862,7 @@
     let pendingImportList = [];
     let currentUploadedFileName = '';
     let deleteConfirmArmed = false;
+    let customDownPayments = {}; // Mapa { [productId]: montoInicialPersonalizado }
 
     const DEFAULT_CLOUD_CONFIG = {
       apiKey: 'AIzaSyBBLq5XtPuJX_nHRLHqMrmiARdbXs484Ls',
@@ -861,7 +872,7 @@
     let isCloudConnected = false;
 
     // =========================================================================
-    // 4. UTILIDADES FINANCIERAS Y DE FORMATO
+    // 4. UTILIDADES FINANCIERAS Y DE FORMATO (CUOTA INICIAL 20% EDITABLE)
     // =========================================================================
     function formatCOP(value) {
       return new Intl.NumberFormat('es-CO', {
@@ -872,48 +883,204 @@
     }
 
     /**
-     * Calcula la financiación exacta sobre el Precio Contado (Columna 3):
-     * - Inicial = 20% del precio contado
-     * - Saldo a financiar = 80% del precio contado
-     * - Cuota mensual = (Saldo / 1000) * factor[meses]
+     * Redondea cualquier valor al siguiente millar superior (ej: 231.400 -> 232.000).
      */
-    function calculateFinancing(contadoPrice, months) {
+    function roundUpToNextThousand(value) {
+      if (value <= 0) return 0;
+      return Math.ceil(value / 1000) * 1000;
+    }
+
+    /**
+     * Calcula la financiación exacta sobre el Precio Base Contado (Columna 3):
+     * - Si el usuario no ha editado la inicial, usa el 20% establecido.
+     * - Si editó la inicial, usa ese monto y calcula el saldo restante.
+     * - Cuota mensual = ((Saldo / 1000) * factor[meses]) aproximada al siguiente millar.
+     */
+    function calculateFinancing(contadoPrice, months, customInitial = null) {
       const factor = FINANCING_FACTORS[months] || FINANCING_FACTORS[12];
-      const downPayment = Math.round(contadoPrice * 0.20);
-      const financedBalance = contadoPrice - downPayment;
-      const monthlyInstallment = Math.round((financedBalance / 1000) * factor);
+      const defaultDownPayment = Math.round(contadoPrice * 0.20);
+      const hasCustom = customInitial !== null && !isNaN(customInitial) && customInitial >= 0;
+      const downPayment = hasCustom ? Math.min(Math.round(customInitial), contadoPrice) : defaultDownPayment;
+      const financedBalance = Math.max(0, contadoPrice - downPayment);
+      const rawInstallment = (financedBalance / 1000) * factor;
+      const monthlyInstallment = roundUpToNextThousand(rawInstallment);
       return {
         months,
         factor,
+        defaultDownPayment,
         downPayment,
+        isCustomDownPayment: hasCustom && downPayment !== defaultDownPayment,
         financedBalance,
         monthlyInstallment
       };
     }
 
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      const colors = {
-        success: 'bg-emerald-600 text-white',
-        error: 'bg-rose-600 text-white',
-        info: 'bg-slate-900 text-white'
-      };
-      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
-      toast.innerHTML = `<span>${message}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(10px)';
-        setTimeout(() => toast.remove(), 300);
-      }, 3200);
+    function updateCustomDownPayment(productId, rawValue, rerender = true) {
+      const cleaned = String(rawValue || '').replace(/[^0-9]/g, '');
+      if (cleaned === '') {
+        delete customDownPayments[productId];
+      } else {
+        customDownPayments[productId] = parseInt(cleaned, 10);
+      }
+      if (rerender) {
+        renderProducts();
+      }
+    }
+
+    function resetCustomDownPayment(productId, rerender = true) {
+      delete customDownPayments[productId];
+      if (rerender) {
+        renderProducts();
+      }
     }
 
     // =========================================================================
     // 5. PERSISTENCIA EN LA NUBE (FIREBASE FIRESTORE) + RESPALDO LOCAL
     // =========================================================================
     const STORAGE_KEY = 'ceveco_cotizador_catalog_v2';
+    const BRANDING_KEY = 'ceveco_branding_20_v1';
     const CLOUD_CFG_KEY = 'ceveco_firebase_cfg_v1';
+
+    let brandingConfig = {
+      companyName: 'CEVECO',
+      logoData: ''
+    };
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        error: 'bg-rose-600 text-white border-rose-500',
+        info: 'bg-slate-900 text-white border-slate-700'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function applyBrandingUI() {
+      const name = brandingConfig.companyName || 'CEVECO';
+      const logo = brandingConfig.logoData || '';
+
+      const headerTitle = document.getElementById('headerCompanyName');
+      const headerImg = document.getElementById('headerLogoImg');
+      const headerFallback = document.getElementById('headerLogoFallback');
+      const headerContainer = document.getElementById('headerLogoContainer');
+
+      if (headerTitle) headerTitle.textContent = name;
+      if (logo && headerImg && headerFallback) {
+        headerImg.src = logo;
+        headerImg.classList.remove('hidden');
+        headerFallback.classList.add('hidden');
+        headerContainer.classList.remove('bg-gradient-to-br', 'from-sky-400', 'to-cyan-600');
+        headerContainer.classList.add('bg-white');
+      } else if (headerImg && headerFallback) {
+        headerImg.classList.add('hidden');
+        headerFallback.classList.remove('hidden');
+        headerContainer.classList.add('bg-gradient-to-br', 'from-sky-400', 'to-cyan-600');
+        headerContainer.classList.remove('bg-white');
+      }
+
+      const nameInput = document.getElementById('brandNameInput');
+      const urlInput = document.getElementById('logoUrlInput');
+      const prevImg = document.getElementById('previewBrandLogoImg');
+      const prevEmpty = document.getElementById('previewBrandLogoEmpty');
+      const prevName = document.getElementById('previewBrandNameText');
+
+      if (nameInput) nameInput.value = name;
+      if (urlInput) urlInput.value = logo.startsWith('http') ? logo : '';
+      if (prevName) prevName.textContent = name;
+      if (logo && prevImg && prevEmpty) {
+        prevImg.src = logo;
+        prevImg.classList.remove('hidden');
+        prevEmpty.classList.add('hidden');
+      } else if (prevImg && prevEmpty) {
+        prevImg.classList.add('hidden');
+        prevEmpty.classList.remove('hidden');
+      }
+    }
+
+    function loadBranding() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(BRANDING_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          brandingConfig = {
+            companyName: saved.companyName || 'CEVECO',
+            logoData: saved.logoData || ''
+          };
+        }
+      } catch (e) {}
+      applyBrandingUI();
+    }
+
+    function handleLogoFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const maxDim = 320;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressedDataUrl = canvas.toDataURL('image/png', 0.9);
+          brandingConfig.logoData = compressedDataUrl;
+          applyBrandingUI();
+          showToast('Logo cargado. Haz clic en "Guardar Logo y Publicar"', 'info');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewLogoFromUrl(url) {
+      const trimmed = url.trim();
+      brandingConfig.logoData = trimmed;
+      applyBrandingUI();
+    }
+
+    function clearCustomLogo() {
+      brandingConfig.logoData = '';
+      const fileInput = document.getElementById('logoFileInput');
+      const urlInput = document.getElementById('logoUrlInput');
+      if (fileInput) fileInput.value = '';
+      if (urlInput) urlInput.value = '';
+      applyBrandingUI();
+    }
+
+    function saveBrandingSettings() {
+      const nameVal = (document.getElementById('brandNameInput').value || 'CEVECO').trim();
+      brandingConfig.companyName = nameVal;
+      localStorage.setItem(BRANDING_KEY, JSON.stringify(brandingConfig));
+      applyBrandingUI();
+      if (firestoreDb) {
+        pushProductsToCloud(products, false);
+      } else {
+        showToast('Logo y nombre guardados localmente', 'success');
+      }
+    }
 
     function getActiveCloudConfig() {
       try {
@@ -973,6 +1140,14 @@
             updateCloudStatusUI(true, 'Nube en Vivo');
             if (docSnap.exists) {
               const data = docSnap.data();
+              if (data && data.branding) {
+                brandingConfig = {
+                  companyName: data.branding.companyName || 'CEVECO',
+                  logoData: data.branding.logoData || ''
+                };
+                localStorage.setItem(BRANDING_KEY, JSON.stringify(brandingConfig));
+                applyBrandingUI();
+              }
               if (data && Array.isArray(data.products) && data.products.length > 0) {
                 products = data.products;
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
@@ -981,7 +1156,6 @@
                 populateDeleteTargets();
               }
             } else {
-              // Primera vez: inicializa la nube con el catálogo actual
               pushProductsToCloud(products, true);
             }
           },
@@ -1001,10 +1175,11 @@
       try {
         await firestoreDb.collection('ceveco_public').doc('catalog').set({
           products: list,
+          branding: brandingConfig,
           updatedAt: Date.now()
         });
         if (!silent) {
-          showToast('Catálogo sincronizado en la nube para todos los celulares', 'success');
+          showToast('Catálogo y logo sincronizados en la nube para todos los celulares', 'success');
         }
         return true;
       } catch (e) {
@@ -1171,7 +1346,8 @@
         grid.classList.add('hidden');
         tableWrapper.classList.remove('hidden');
         tableBody.innerHTML = filtered.map(product => {
-          const fin = calculateFinancing(product.contado, selectedMonths);
+          const customIni = Object.prototype.hasOwnProperty.call(customDownPayments, product.id) ? customDownPayments[product.id] : null;
+          const fin = calculateFinancing(product.contado, selectedMonths, customIni);
           return `
             <tr class="hover:bg-sky-50/60 transition">
               <td class="px-4 py-3 align-top">
@@ -1184,9 +1360,21 @@
                 ${escapeHtml(product.detalle)}
               </td>
               <td class="px-4 py-3 align-top text-right">
-                <div class="text-xs font-semibold text-slate-500">Contado: <strong class="text-slate-800">${formatCOP(product.contado)}</strong></div>
+                <div class="text-xs font-semibold text-slate-500">Precio Lista Base: <strong class="text-slate-800">${formatCOP(product.contado)}</strong></div>
+                <div class="mt-1 flex items-center justify-end gap-1">
+                  <span class="text-[10px] text-slate-500 font-semibold">${fin.isCustomDownPayment ? 'Ini. Editada:' : 'Ini. 20%:'}</span>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    value="${fin.downPayment}"
+                    onchange="updateCustomDownPayment('${product.id}', this.value)"
+                    title="Edita la cuota inicial para recalcular la cuota"
+                    class="w-24 px-1.5 py-0.5 text-right text-xs font-bold bg-white border ${fin.isCustomDownPayment ? 'border-amber-400 text-amber-800' : 'border-slate-300 text-slate-800'} rounded focus:outline-none focus:ring-1 focus:ring-sky-500"
+                  />
+                  ${fin.isCustomDownPayment ? `<button onclick="resetCustomDownPayment('${product.id}')" title="Volver al 20%" class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">20%</button>` : ''}
+                </div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Saldo a financiar: <strong class="text-slate-700">${formatCOP(fin.financedBalance)}</strong></div>
                 <div class="text-sm font-extrabold text-sky-700 mt-0.5">${formatCOP(fin.monthlyInstallment)}<span class="text-[11px] font-normal text-slate-500"> /mes</span></div>
-                <div class="text-[10px] text-slate-500">Ini 20%: ${formatCOP(fin.downPayment)}</div>
               </td>
               <td class="px-4 py-3 align-top text-right">
                 <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-extrabold text-sm">
@@ -1217,7 +1405,8 @@
       grid.classList.remove('hidden');
 
       grid.innerHTML = filtered.map(product => {
-        const fin = calculateFinancing(product.contado, selectedMonths);
+        const customIni = Object.prototype.hasOwnProperty.call(customDownPayments, product.id) ? customDownPayments[product.id] : null;
+        const fin = calculateFinancing(product.contado, selectedMonths, customIni);
         const savings = product.contado - product.promocion;
 
         return `
@@ -1261,22 +1450,40 @@
                 ` : ''}
               </div>
 
-              <!-- Columna 3: Crédito con Inicial 20% y Cuotas -->
+              <!-- Columna 3: Crédito con Inicial Editable (20% por defecto) y Cuotas -->
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
-                <div class="flex items-center justify-between text-xs">
-                  <span class="text-slate-500 font-medium">Base Contado (Crédito):</span>
-                  <span class="font-bold text-slate-700">${formatCOP(product.contado)}</span>
+                <div class="flex items-center justify-between text-xs bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/80">
+                  <span class="text-slate-600 font-semibold">Precio Lista (Base Crédito):</span>
+                  <span class="font-extrabold text-slate-900">${formatCOP(product.contado)}</span>
                 </div>
-                <div class="flex items-center justify-between text-xs">
-                  <span class="text-slate-500 font-medium">Cuota Inicial (20%):</span>
-                  <span class="font-bold text-slate-800">${formatCOP(fin.downPayment)}</span>
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <label for="ini-input-${product.id}" class="text-slate-600 font-semibold flex items-center gap-1">
+                    <span>${fin.isCustomDownPayment ? 'Cuota Inicial (Editada):' : 'Cuota Inicial (20%):'}</span>
+                  </label>
+                  <div class="flex items-center gap-1">
+                    <span class="text-slate-400 font-bold">$</span>
+                    <input
+                      id="ini-input-${product.id}"
+                      type="text"
+                      inputmode="numeric"
+                      value="${fin.downPayment.toLocaleString('es-CO')}"
+                      onchange="updateCustomDownPayment('${product.id}', this.value)"
+                      title="Puedes editar el valor de la cuota inicial"
+                      class="w-28 px-2 py-1 text-right font-extrabold text-xs rounded-lg border ${fin.isCustomDownPayment ? 'bg-amber-50 border-amber-400 text-amber-900' : 'bg-white border-slate-300 text-slate-900'} focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    />
+                    ${fin.isCustomDownPayment ? `
+                      <button type="button" onclick="resetCustomDownPayment('${product.id}')" title="Restaurar inicial del 20%" class="px-1.5 py-1 rounded-md bg-amber-200 hover:bg-amber-300 text-amber-900 text-[10px] font-extrabold transition">
+                        20%
+                      </button>
+                    ` : ''}
+                  </div>
                 </div>
                 <div class="pt-2 border-t border-slate-200 flex items-baseline justify-between">
                   <div>
                     <span class="block text-[11px] font-bold uppercase text-sky-700">
                       ${selectedMonths} Cuotas de
                     </span>
-                    <span class="text-[10px] text-slate-400">Saldo: ${formatCOP(fin.financedBalance)}</span>
+                    <span class="text-[11px] font-semibold text-slate-600">Saldo a financiar: <strong>${formatCOP(fin.financedBalance)}</strong></span>
                   </div>
                   <span class="text-lg font-extrabold text-sky-700">
                     ${formatCOP(fin.monthlyInstallment)}<span class="text-xs font-semibold text-sky-600">/mes</span>
@@ -1371,23 +1578,41 @@
     // =========================================================================
     // 9. MODAL DE DETALLE (TABLA COMPLETA DE 3 A 18 CUOTAS) Y COPIAR COTIZACIÓN
     // =========================================================================
-    function openDetailModal(productId) {
+    let currentModalProductId = null;
+
+    function renderDetailModalContent(productId) {
       const product = products.find(p => p.id === productId);
       if (!product) return;
 
-      const baseFin = calculateFinancing(product.contado, selectedMonths);
+      const customIni = Object.prototype.hasOwnProperty.call(customDownPayments, product.id) ? customDownPayments[product.id] : null;
+      const baseFin = calculateFinancing(product.contado, selectedMonths, customIni);
+
       document.getElementById('modalBrandBadge').textContent = product.marca;
       document.getElementById('modalRefBadge').textContent = `REF: ${product.ref}`;
       document.getElementById('modalProductTitle').textContent = product.detalle;
       document.getElementById('modalPromoPrice').textContent = formatCOP(product.promocion);
       document.getElementById('modalBasePrice').textContent = formatCOP(product.contado);
-      document.getElementById('modalDownPayment').textContent = formatCOP(baseFin.downPayment);
+
+      const modalDownContainer = document.getElementById('modalDownPayment');
+      modalDownContainer.innerHTML = `
+        <div class="flex items-center gap-1 mt-0.5">
+          <span class="text-sm font-bold text-sky-700">$</span>
+          <input
+            type="text"
+            inputmode="numeric"
+            value="${baseFin.downPayment.toLocaleString('es-CO')}"
+            onchange="handleModalDownPaymentChange('${product.id}', this.value)"
+            class="w-full px-2 py-0.5 text-base font-extrabold text-sky-900 bg-white border border-sky-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500"
+          />
+          ${baseFin.isCustomDownPayment ? `<button type="button" onclick="handleModalDownPaymentReset('${product.id}')" class="px-1.5 py-1 rounded bg-amber-200 text-amber-900 text-[10px] font-bold shrink-0">20%</button>` : ''}
+        </div>
+      `;
       document.getElementById('modalFinancedBalance').textContent = `Saldo a financiar: ${formatCOP(baseFin.financedBalance)}`;
 
       const tbody = document.getElementById('modalInstallmentsTable');
       let rowsHtml = '';
       for (let m = 3; m <= 18; m++) {
-        const calc = calculateFinancing(product.contado, m);
+        const calc = calculateFinancing(product.contado, m, customIni);
         const isCurrent = m === selectedMonths;
         rowsHtml += `
           <tr class="${isCurrent ? 'bg-sky-50 font-bold' : 'hover:bg-slate-50'}">
@@ -1405,10 +1630,26 @@
         `;
       }
       tbody.innerHTML = rowsHtml;
+    }
+
+    function handleModalDownPaymentChange(productId, rawValue) {
+      updateCustomDownPayment(productId, rawValue, true);
+      renderDetailModalContent(productId);
+    }
+
+    function handleModalDownPaymentReset(productId) {
+      resetCustomDownPayment(productId, true);
+      renderDetailModalContent(productId);
+    }
+
+    function openDetailModal(productId) {
+      currentModalProductId = productId;
+      renderDetailModalContent(productId);
       document.getElementById('detailModal').classList.remove('hidden');
     }
 
     function closeDetailModal() {
+      currentModalProductId = null;
       document.getElementById('detailModal').classList.add('hidden');
     }
 
@@ -1417,16 +1658,20 @@
       if (!product) return;
 
       const months = customMonths || selectedMonths;
-      const fin = calculateFinancing(product.contado, months);
+      const customIni = Object.prototype.hasOwnProperty.call(customDownPayments, product.id) ? customDownPayments[product.id] : null;
+      const fin = calculateFinancing(product.contado, months, customIni);
+      const companyTitle = (brandingConfig.companyName || 'CEVECO').toUpperCase();
+      const iniLabel = fin.isCustomDownPayment ? 'Cuota Inicial' : 'Cuota Inicial (20%)';
 
       const text = [
-        `*COTIZACIÓN CEVECO - ${product.marca}*`,
+        `*COTIZACIÓN ${companyTitle} - ${product.marca}*`,
         `• *Ref:* ${product.ref}`,
         `• *Producto:* ${product.detalle}`,
         `• *Precio Especial Contado:* ${formatCOP(product.promocion)}`,
         `• *Plan Crédito (${months} meses):*`,
-        `   - Precio Base Crédito: ${formatCOP(product.contado)}`,
-        `   - Cuota Inicial (20%): ${formatCOP(fin.downPayment)}`,
+        `   - Precio Lista Financiado: ${formatCOP(product.contado)}`,
+        `   - ${iniLabel}: ${formatCOP(fin.downPayment)}`,
+        `   - Saldo a Financiar: ${formatCOP(fin.financedBalance)}`,
         `   - *${months} cuotas mensuales de: ${formatCOP(fin.monthlyInstallment)}*`
       ].join('\n');
 
@@ -1452,9 +1697,10 @@
     // =========================================================================
     // 10. MODAL DE ADMINISTRACIÓN E IMPORTACIÓN DESDE PDF / CSV
     // =========================================================================
-    function openAdminModal() {
+    function openAdminModal(initialTab = 'upload') {
       document.getElementById('adminModal').classList.remove('hidden');
       populateDeleteTargets();
+      switchAdminTab(initialTab);
     }
 
     function closeAdminModal() {
@@ -1462,7 +1708,7 @@
     }
 
     function switchAdminTab(tab) {
-      ['upload', 'manual', 'manage'].forEach(t => {
+      ['upload', 'manual', 'branding', 'manage'].forEach(t => {
         document.getElementById(`adminTab${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.add('hidden');
         document.getElementById(`tabBtn${t.charAt(0).toUpperCase() + t.slice(1)}`).className = 'py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-700';
       });
@@ -1470,6 +1716,9 @@
       document.getElementById(`tabBtn${tab.charAt(0).toUpperCase() + tab.slice(1)}`).className = 'py-3 border-b-2 border-sky-600 text-sky-700';
       if (tab === 'manage') {
         populateDeleteTargets();
+      }
+      if (tab === 'branding') {
+        applyBrandingUI();
       }
     }
 
@@ -1479,7 +1728,6 @@
 
       currentUploadedFileName = file.name;
 
-      // Detectar marca automáticamente desde el nombre del archivo
       const upperName = file.name.toUpperCase();
       const knownBrands = ['CHALLENGER', 'COMODISIMOS', 'KALLEY', 'EINHELL', 'HACEB', 'HONDA', 'HYUNDAI', 'INDUCOL', 'INVAL', 'LG', 'SAMSUNG', 'WHIRLPOOL', 'MABE', 'YAMAHA', 'BAJAJ', 'AKT'];
       for (const b of knownBrands) {
@@ -1508,7 +1756,6 @@
                 y: Math.round(it.transform[5])
               }));
 
-            // Detectar coordenadas X de los encabezados (DETALLE, CONTADO, PROMOCION) para separar Col 1 de Col 2
             let col2MinX = null;
             let col3MinX = null;
             for (const it of items) {
@@ -1521,7 +1768,6 @@
               }
             }
 
-            // Agrupar fragmentos por fila (tolerancia vertical de 5px)
             items.sort((a, b) => b.y - a.y || a.x - b.x);
             const rows = [];
             for (const item of items) {
@@ -1533,7 +1779,6 @@
               }
             }
 
-            // Reconstruir cada fila respetando las 4 columnas (Col 1 Ref | Col 2 Detalle | Col 3 Contado | Col 4 Promo)
             for (const row of rows) {
               row.cells.sort((a, b) => a.x - b.x);
 
@@ -1594,10 +1839,6 @@
       return (!isNaN(num) && num >= 20000) ? num : null;
     }
 
-    /**
-     * Limpia la Columna 1 para conservar únicamente la referencia exacta del PDF
-     * (eliminando códigos EAN de 13 dígitos si aparecen pegados).
-     */
     function cleanReferenceColumn1(rawCol1) {
       let ref = (rawCol1 || '').trim();
       ref = ref.replace(/^\b\d{12,14}\b\s*[-–|]?\s*/, '').trim();
@@ -1926,6 +2167,7 @@
     // 13. INICIALIZACIÓN DE EVENTOS
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
+      loadBranding();
       loadProducts();
       populateFilters();
       setMonths(12);
