@@ -990,7 +990,7 @@
     let pendingImportList = [];
     let currentUploadedFileName = '';
     let deleteConfirmArmed = false;
-    let customDownPayments = {}; // Mapa { [productId]: montoInicialPersonalizado }
+    let customDownPayments = {};
 
     const DEFAULT_CLOUD_CONFIG = {
       apiKey: 'AIzaSyBBLq5XtPuJX_nHRLHqMrmiARdbXs484Ls',
@@ -999,7 +999,6 @@
     let firestoreDb = null;
     let isCloudConnected = false;
 
-    // Control de acceso exclusivo del propietario
     const OWNER_SESSION_KEY = 'ceveco_owner_unlocked_v1';
     const OWNER_PIN_KEY = 'ceveco_owner_pin_v1';
     let ownerPin = localStorage.getItem(OWNER_PIN_KEY) || '2026';
@@ -1114,20 +1113,11 @@
       }).format(Math.round(value));
     }
 
-    /**
-     * Redondea cualquier valor al siguiente millar superior (ej: 231.400 -> 232.000).
-     */
     function roundUpToNextThousand(value) {
       if (value <= 0) return 0;
       return Math.ceil(value / 1000) * 1000;
     }
 
-    /**
-     * Calcula la financiación exacta sobre el Precio Base Contado (Columna 3):
-     * - Si el usuario no ha editado la inicial, usa el 20% establecido.
-     * - Si editó la inicial, usa ese monto y calcula el saldo restante.
-     * - Cuota mensual = ((Saldo / 1000) * factor[meses]) aproximada al siguiente millar.
-     */
     function calculateFinancing(contadoPrice, months, customInitial = null) {
       const factor = FINANCING_FACTORS[months] || FINANCING_FACTORS[12];
       const defaultDownPayment = Math.round(contadoPrice * 0.20);
@@ -1368,7 +1358,6 @@
         }
         firestoreDb = firebase.firestore();
 
-        // Escucha en tiempo real del catálogo compartido para todos los usuarios
         firestoreDb.collection('ceveco_public').doc('catalog').onSnapshot(
           (docSnap) => {
             updateCloudStatusUI(true, 'Nube en Vivo');
@@ -1524,10 +1513,6 @@
     // =========================================================================
     // 7. RENDERIZADO DE TARJETAS Y TABLA DE 4 COLUMNAS
     // =========================================================================
-    /**
-     * Normaliza cadenas eliminando tildes, espacios, guiones, puntos y barras
-     * para permitir búsquedas flexibles de referencias (ej: "xr150" == "XR 150-L").
-     */
     function normalizeSearchCompact(text) {
       return String(text || '')
         .toLowerCase()
@@ -1562,9 +1547,7 @@
         const compactTarget = normalizeSearchCompact(combinedText);
         const wordsTarget = normalizeSearchWords(combinedText);
 
-        // Coincidencia directa ignorando espacios, guiones o signos (ej: "cb125f" o "xr-150")
         const matchCompact = compactQ.length > 0 && compactTarget.includes(compactQ);
-        // Coincidencia por palabras clave en cualquier orden (ej: "nevera inverter lg")
         const matchTokens = queryTokens.length > 0 && queryTokens.every(token =>
           wordsTarget.includes(token) || compactTarget.includes(token)
         );
@@ -2065,19 +2048,21 @@
             let col2MinX = null;
             let col3MinX = null;
             for (const it of items) {
-              const u = it.str.toUpperCase();
-              if ((u.includes('DETALLE') || u.includes('DESCRIPCI') || u.includes('CARACTER')) && it.x > 60 && it.x < 350) {
-                col2MinX = it.x - 12;
+              const u = it.str.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+              if ((u.includes('DETALLE') || u.includes('DESCRIPCI') || u.includes('CARACTER') || u.includes('ESPECIFICACI')) && it.x > 55 && it.x < 380) {
+                col2MinX = it.x - 10;
               }
-              if ((u.includes('CONTADO') || u.includes('LISTA')) && it.x > 250) {
-                col3MinX = it.x - 25;
+              if ((u.includes('CONTADO') || u.includes('LISTA') || u.includes('PRECIO')) && it.x > 220) {
+                if (col3MinX === null || it.x - 25 < col3MinX) {
+                  col3MinX = it.x - 25;
+                }
               }
             }
 
             items.sort((a, b) => b.y - a.y || a.x - b.x);
             const rows = [];
             for (const item of items) {
-              const existingRow = rows.find(r => Math.abs(r.y - item.y) <= 5);
+              const existingRow = rows.find(r => Math.abs(r.y - item.y) <= 6);
               if (existingRow) {
                 existingRow.cells.push(item);
               } else {
@@ -2113,7 +2098,7 @@
                 let line = '';
                 let prevEndX = null;
                 for (const c of row.cells) {
-                  if (prevEndX !== null && (c.x - prevEndX) > 16) {
+                  if (prevEndX !== null && (c.x - prevEndX) > 10) {
                     line += ' | ';
                   } else if (line.length > 0) {
                     line += ' ';
@@ -2150,6 +2135,47 @@
       ref = ref.replace(/^\b\d{12,14}\b\s*[-–|]?\s*/, '').trim();
       ref = ref.replace(/\s*[-–|]?\s*\b\d{12,14}\b$/, '').trim();
       return ref;
+    }
+
+    function extractRefAndDetailFromText(cleanLeft) {
+      const descStarters = /\b(TELEVISOR|TV\b|NEVERA|CONGELADOR|NEVECON|NEVEC[ÓO]N|MINIBAR|VITRINA|LAVADORA|SECADORA|ESTUFA|CAMPANA|CUBIERTA|CALENTADOR|MICROONDAS|HORNO|AIRE\b|COLCH[ÓO]N|COLCHON|ARMARIO|CAMA\b|ARCHIVADOR|SUPER\s+COMBO|MOTOCICLETA|MOTO\b|SCOOTER|DOBLE\s+PROP[ÓO]SITO|PARLANTE|TORRE\s+DE\s+SONIDO|PROYECTOR|DISPENSADOR|TALADRO|SIERRA|PISTOLA|ATORNILLADOR)\b/i;
+      const starterMatch = cleanLeft.match(descStarters);
+      if (starterMatch && starterMatch.index > 1) {
+        const candidateRef = cleanLeft.slice(0, starterMatch.index).replace(/[-–|:]+$/, '').trim();
+        const candidateDetail = cleanLeft.slice(starterMatch.index).trim();
+        if (candidateRef.length >= 2 && candidateDetail.length >= 3) {
+          return { ref: candidateRef, detalle: candidateDetail };
+        }
+      }
+
+      const tokens = cleanLeft.split(/\s+/);
+      const refTokens = [];
+      let splitIdx = 0;
+
+      for (let i = 0; i < tokens.length; i++) {
+        const tok = tokens[i];
+        const prevTok = i > 0 ? tokens[i - 1] : '';
+        const isCodeLike = /^[A-Z0-9\-\/."()+]+$/.test(tok) && (/[0-9\-]/.test(tok) || tok.length <= 5);
+        const isModelYear = /^(202[4-9]|2030)$/.test(tok);
+        const isConnector = /^(DE|CON|PARA|EN|POR|Y|A|EL|LA|LOS|LAS)$/i.test(tok);
+
+        if (i === 0) {
+          refTokens.push(tok);
+          splitIdx = 1;
+        } else if (!isConnector && !isModelYear && isCodeLike && refTokens.join(' ').length < 36) {
+          refTokens.push(tok);
+          splitIdx = i + 1;
+        } else if (i === 1 && /^[A-Z]{2,14}$/i.test(tok) && !isConnector && /^[A-Z0-9\-]+$/.test(prevTok)) {
+          refTokens.push(tok);
+          splitIdx = i + 1;
+        } else {
+          break;
+        }
+      }
+
+      const ref = refTokens.join(' ').trim();
+      const detalle = tokens.slice(splitIdx).join(' ').trim();
+      return { ref, detalle };
     }
 
     function parseRawTextToPreview() {
@@ -2194,21 +2220,22 @@
           const cols = leftPart.split('|').map(c => c.trim()).filter(Boolean);
           ref = cleanReferenceColumn1(cols[0] || '');
           detalle = cols.slice(1).join(' ');
+          if (!detalle && ref) {
+            const extracted = extractRefAndDetailFromText(ref);
+            if (extracted.detalle) {
+              ref = extracted.ref;
+              detalle = extracted.detalle;
+            }
+          }
         } else if (leftPart.includes('\t')) {
           const cols = leftPart.split('\t').map(c => c.trim()).filter(Boolean);
           ref = cleanReferenceColumn1(cols[0] || '');
           detalle = cols.slice(1).join(' ');
         } else {
           const cleanLeft = cleanReferenceColumn1(leftPart);
-          const spaceMatch = cleanLeft.match(/^([A-Z0-9\-\/."()+]{2,22}(?:\s+[A-Z0-9\-\/."()+]{1,12})?)\s+(.+)$/i);
-          if (spaceMatch) {
-            ref = spaceMatch[1].trim();
-            detalle = spaceMatch[2].trim();
-          } else {
-            const words = cleanLeft.split(/\s+/);
-            ref = words[0] || 'SIN-REF';
-            detalle = words.slice(1).join(' ') || cleanLeft;
-          }
+          const extracted = extractRefAndDetailFromText(cleanLeft);
+          ref = extracted.ref;
+          detalle = extracted.detalle;
         }
 
         if (!ref) ref = 'SIN-REF';
