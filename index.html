@@ -88,12 +88,12 @@
       <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <!-- Identidad / Logo -->
         <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-          <div id="headerLogoContainer" onclick="openAdminModal('branding')" title="Haz clic para cambiar el logo" class="cursor-pointer group relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-ceveco-red to-rose-700 flex items-center justify-center shadow-lg shadow-ceveco-red/30 shrink-0 overflow-hidden border-2 border-white/20">
+          <div id="headerLogoContainer" onclick="handleHeaderLogoClick()" title="Logo CEVECO" class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-ceveco-red to-rose-700 flex items-center justify-center shadow-lg shadow-ceveco-red/30 shrink-0 overflow-hidden border-2 border-white/20">
             <img id="headerLogoImg" src="" alt="Logo CEVECO" class="hidden w-full h-full object-contain bg-white p-1" />
             <svg id="headerLogoFallback" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
             </svg>
-            <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+            <div id="headerLogoHoverBadge" class="hidden absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
               <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -114,20 +114,27 @@
           </div>
         </div>
 
-        <!-- Acciones Principales -->
+        <!-- Acciones Principales (Solo visibles para el Propietario desbloqueado) -->
         <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-          <button onclick="openShareModal()" class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold border border-white/15 transition">
+          <button id="ownerShareBtn" onclick="openShareModal()" class="hidden flex-1 sm:flex-initial items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold border border-white/15 transition">
             <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
             </svg>
             <span>Compartir</span>
           </button>
 
-          <button onclick="openAdminModal()" class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-ceveco-red to-rose-600 hover:from-rose-500 hover:to-ceveco-red text-white text-xs sm:text-sm font-bold shadow-md shadow-ceveco-red/30 transition">
+          <button id="ownerAdminBtn" onclick="openAdminModal()" class="hidden flex-1 sm:flex-initial items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-ceveco-red to-rose-600 hover:from-rose-500 hover:to-ceveco-red text-white text-xs sm:text-sm font-bold shadow-md shadow-ceveco-red/30 transition">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
             </svg>
             <span>Actualizar Listas</span>
+          </button>
+
+          <button id="ownerAuthBtn" onclick="handleOwnerAuthButton()" title="Acceso exclusivo del propietario" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white text-xs font-semibold border border-white/15 transition shrink-0">
+            <svg id="ownerLockIcon" class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span id="ownerAuthLabel">Propietario</span>
           </button>
         </div>
       </div>
@@ -626,6 +633,25 @@
             </div>
           </div>
 
+          <!-- Cambiar Clave (PIN) del Propietario -->
+          <div class="p-4 rounded-xl bg-slate-900 text-white space-y-3">
+            <div>
+              <h4 class="text-sm font-bold text-amber-300 flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                Seguridad del Propietario (PIN de Administración)
+              </h4>
+              <p class="text-xs text-slate-300 mt-0.5">Solo quien conozca esta clave podrá compartir la app, cambiar el logo o agregar/eliminar listas.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="password" id="newOwnerPinInput" maxlength="20" placeholder="Nueva clave de propietario (Ej: 2026)" class="flex-1 px-3 py-2 bg-white/10 border border-white/20 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400">
+              <button type="button" onclick="updateOwnerPin()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition shrink-0">
+                Guardar Nueva Clave
+              </button>
+            </div>
+          </div>
+
           <!-- Eliminar Archivo PDF o Marca Completa -->
           <div class="p-4 rounded-xl bg-rose-50/80 border border-rose-200 space-y-3">
             <div>
@@ -702,6 +728,44 @@
       <div class="pt-2 border-t border-slate-100 text-xs text-slate-500">
         <strong>Sincronización Activa:</strong> Todos los cambios que publiques desde "Actualizar Listas (PDF)" se verán en tiempo real en este enlace.
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: INICIO DE SESIÓN DEL PROPIETARIO -->
+  <div id="ownerLoginModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4 border border-slate-200">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-ceveco-dark text-amber-300 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Acceso de Propietario</h3>
+            <p class="text-[11px] text-slate-500">Gestionar listas, logo y enlace</p>
+          </div>
+        </div>
+        <button onclick="closeOwnerLoginModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form onsubmit="submitOwnerLogin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Clave / PIN del Propietario</label>
+          <input type="password" id="ownerPinLoginInput" required placeholder="Ingresa tu clave..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-ceveco-red">
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeOwnerLoginModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100">
+            Cancelar
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-ceveco-red hover:bg-rose-700 text-white text-xs font-extrabold shadow transition">
+            Desbloquear
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -934,6 +998,110 @@
     };
     let firestoreDb = null;
     let isCloudConnected = false;
+
+    // Control de acceso exclusivo del propietario
+    const OWNER_SESSION_KEY = 'ceveco_owner_unlocked_v1';
+    const OWNER_PIN_KEY = 'ceveco_owner_pin_v1';
+    let ownerPin = localStorage.getItem(OWNER_PIN_KEY) || '2026';
+    let isOwnerMode = sessionStorage.getItem(OWNER_SESSION_KEY) === 'true';
+
+    function updateOwnerUI() {
+      const shareBtn = document.getElementById('ownerShareBtn');
+      const adminBtn = document.getElementById('ownerAdminBtn');
+      const authBtn = document.getElementById('ownerAuthBtn');
+      const authLabel = document.getElementById('ownerAuthLabel');
+      const lockIcon = document.getElementById('ownerLockIcon');
+      const logoContainer = document.getElementById('headerLogoContainer');
+      const logoHoverBadge = document.getElementById('headerLogoHoverBadge');
+
+      if (isOwnerMode) {
+        if (shareBtn) { shareBtn.classList.remove('hidden'); shareBtn.classList.add('flex'); }
+        if (adminBtn) { adminBtn.classList.remove('hidden'); adminBtn.classList.add('flex'); }
+        if (authLabel) authLabel.textContent = 'Bloquear';
+        if (authBtn) {
+          authBtn.className = 'flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 text-xs font-bold border border-emerald-400/35 transition shrink-0';
+        }
+        if (lockIcon) {
+          lockIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />';
+        }
+        if (logoContainer) logoContainer.classList.add('cursor-pointer', 'group');
+        if (logoHoverBadge) logoHoverBadge.classList.remove('hidden');
+      } else {
+        if (shareBtn) { shareBtn.classList.add('hidden'); shareBtn.classList.remove('flex'); }
+        if (adminBtn) { adminBtn.classList.add('hidden'); adminBtn.classList.remove('flex'); }
+        if (authLabel) authLabel.textContent = 'Propietario';
+        if (authBtn) {
+          authBtn.className = 'flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white text-xs font-semibold border border-white/15 transition shrink-0';
+        }
+        if (lockIcon) {
+          lockIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />';
+        }
+        if (logoContainer) logoContainer.classList.remove('cursor-pointer', 'group');
+        if (logoHoverBadge) logoHoverBadge.classList.add('hidden');
+      }
+    }
+
+    function handleOwnerAuthButton() {
+      if (isOwnerMode) {
+        isOwnerMode = false;
+        sessionStorage.removeItem(OWNER_SESSION_KEY);
+        closeAdminModal();
+        closeShareModal();
+        updateOwnerUI();
+        showToast('Modo Propietario bloqueado', 'info');
+      } else {
+        openOwnerLoginModal();
+      }
+    }
+
+    function handleHeaderLogoClick() {
+      if (!isOwnerMode) return;
+      openAdminModal('branding');
+    }
+
+    function openOwnerLoginModal() {
+      const modal = document.getElementById('ownerLoginModal');
+      const input = document.getElementById('ownerPinLoginInput');
+      if (input) input.value = '';
+      if (modal) modal.classList.remove('hidden');
+      setTimeout(() => input && input.focus(), 80);
+    }
+
+    function closeOwnerLoginModal() {
+      const modal = document.getElementById('ownerLoginModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function submitOwnerLogin(event) {
+      event.preventDefault();
+      const entered = (document.getElementById('ownerPinLoginInput').value || '').trim();
+      if (entered === ownerPin) {
+        isOwnerMode = true;
+        sessionStorage.setItem(OWNER_SESSION_KEY, 'true');
+        closeOwnerLoginModal();
+        updateOwnerUI();
+        showToast('Modo Propietario activado', 'success');
+      } else {
+        showToast('Clave incorrecta. Intenta nuevamente.', 'error');
+      }
+    }
+
+    function updateOwnerPin() {
+      if (!isOwnerMode) return;
+      const newPin = (document.getElementById('newOwnerPinInput').value || '').trim();
+      if (newPin.length < 4) {
+        showToast('La clave debe tener al menos 4 caracteres', 'error');
+        return;
+      }
+      ownerPin = newPin;
+      localStorage.setItem(OWNER_PIN_KEY, ownerPin);
+      document.getElementById('newOwnerPinInput').value = '';
+      if (firestoreDb) {
+        pushProductsToCloud(products, false);
+      } else {
+        showToast('Nueva clave de propietario guardada', 'success');
+      }
+    }
 
     // =========================================================================
     // 4. UTILIDADES FINANCIERAS Y DE FORMATO (CUOTA INICIAL 20% EDITABLE)
@@ -1206,6 +1374,10 @@
             updateCloudStatusUI(true, 'Nube en Vivo');
             if (docSnap.exists) {
               const data = docSnap.data();
+              if (data && data.ownerPin) {
+                ownerPin = String(data.ownerPin);
+                localStorage.setItem(OWNER_PIN_KEY, ownerPin);
+              }
               if (data && data.branding) {
                 brandingConfig = {
                   companyName: data.branding.companyName || 'CEVECO',
@@ -1242,10 +1414,11 @@
         await firestoreDb.collection('ceveco_public').doc('catalog').set({
           products: list,
           branding: brandingConfig,
+          ownerPin: ownerPin,
           updatedAt: Date.now()
         });
         if (!silent) {
-          showToast('Catálogo y logo sincronizados en la nube para todos los celulares', 'success');
+          showToast('Catálogo y configuración sincronizados en la nube', 'success');
         }
         return true;
       } catch (e) {
@@ -1785,6 +1958,10 @@
     // 10. MODAL DE ADMINISTRACIÓN E IMPORTACIÓN DESDE PDF / CSV
     // =========================================================================
     function openAdminModal(initialTab = 'upload') {
+      if (!isOwnerMode) {
+        openOwnerLoginModal();
+        return;
+      }
       document.getElementById('adminModal').classList.remove('hidden');
       populateDeleteTargets();
       switchAdminTab(initialTab);
@@ -2212,6 +2389,10 @@
     }
 
     function handleDeleteFileClick() {
+      if (!isOwnerMode) {
+        openOwnerLoginModal();
+        return;
+      }
       const select = document.getElementById('deleteTargetSelect');
       if (!select || !select.value) return;
 
@@ -2281,6 +2462,10 @@
     // 12. COMPARTIR APLICACIÓN
     // =========================================================================
     function openShareModal() {
+      if (!isOwnerMode) {
+        openOwnerLoginModal();
+        return;
+      }
       const urlInput = document.getElementById('shareUrlInput');
       urlInput.value = window.location.href;
       document.getElementById('shareModal').classList.remove('hidden');
@@ -2299,6 +2484,7 @@
     // 13. INICIALIZACIÓN DE EVENTOS
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
+      updateOwnerUI();
       loadBranding();
       loadProducts();
       populateFilters();
