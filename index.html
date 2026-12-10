@@ -2027,7 +2027,7 @@
       }
 
       if (file.name.toLowerCase().endsWith('.pdf')) {
-        showToast('Leyendo archivo PDF con precisión de columnas...', 'info');
+        showToast('Leyendo archivo PDF con agrupación espacial de celdas...', 'info');
         try {
           const arrayBuffer = await file.arrayBuffer();
           const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
@@ -2037,7 +2037,7 @@
             const page = await pdf.getPage(pageNum);
             const textContent = await page.getTextContent();
 
-            const items = textContent.items
+            const rawItems = textContent.items
               .filter(it => it.str && it.str.trim().length > 0)
               .map(it => ({
                 str: it.str.trim(),
@@ -2045,68 +2045,86 @@
                 y: Math.round(it.transform[5])
               }));
 
-            let col2MinX = null;
-            let col3MinX = null;
-            for (const it of items) {
-              const u = it.str.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-              if ((u.includes('DETALLE') || u.includes('DESCRIPCI') || u.includes('CARACTER') || u.includes('ESPECIFICACI')) && it.x > 55 && it.x < 380) {
-                col2MinX = it.x - 10;
-              }
-              if ((u.includes('CONTADO') || u.includes('LISTA') || u.includes('PRECIO')) && it.x > 220) {
-                if (col3MinX === null || it.x - 25 < col3MinX) {
-                  col3MinX = it.x - 25;
-                }
-              }
+            const isNoiseItem = (s) => {
+              const u = s.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+              return (
+                u.includes('REFERENCIA') ||
+                u.includes('DESCRIPCI') ||
+                u.includes('CARACTERISTICA') ||
+                u.includes('PROMOCION') ||
+                u.includes('LISTA DE PRECIOS') ||
+                u === 'CONTADO' ||
+                u === 'PRECIO' ||
+                u === 'FOTO' ||
+                u === 'IMAGEN' ||
+                /^PAGINA\s+\d+/.test(u)
+              );
+            };
+
+            const items = rawItems.filter(it => !isNoiseItem(it.str));
+
+            // 1. Detectar columnas de precios en esta página
+            const priceItems = items.filter(it => /^\$?\s*\d{1,3}(?:[.,]\d{3})+$/.test(it.str) && parsePriceToken(it.str) !== null);
+            const minPriceX = priceItems.length > 0 ? Math.min(...priceItems.map(p => p.x)) - 20 : 340;
+
+            // 2. Detectar frontera X entre Columna 1 (Referencia) y Columna 2 (Detalle)
+            const leftItems = items.filter(it => it.x < minPriceX);
+            let col2MinX = 135;
+            const longDescItems = leftItems.filter(it => it.str.length >= 22 && !/^\d{12,14}$/.test(it.str));
+            if (longDescItems.length > 0) {
+              const xs = longDescItems.map(it => it.x).sort((a, b) => a - b);
+              col2MinX = Math.max(70, xs[Math.floor(xs.length * 0.15)] - 12);
             }
 
-            items.sort((a, b) => b.y - a.y || a.x - b.x);
-            const rows = [];
-            for (const item of items) {
-              const existingRow = rows.find(r => Math.abs(r.y - item.y) <= 6);
-              if (existingRow) {
-                existingRow.cells.push(item);
+            // 3. Agrupar precios por fila (cada fila de precios = 1 producto)
+            priceItems.sort((a, b) => b.y - a.y || a.x - b.x);
+            const priceRows = [];
+            for (const pItem of priceItems) {
+              const existing = priceRows.find(r => Math.abs(r.y - pItem.y) <= 8);
+              if (existing) {
+                existing.prices.push(pItem);
               } else {
-                rows.push({ y: item.y, cells: [item] });
+                priceRows.push({ y: pItem.y, prices: [pItem], col1: [], col2: [] });
               }
             }
 
-            for (const row of rows) {
-              row.cells.sort((a, b) => a.x - b.x);
-
-              if (col2MinX !== null) {
-                const col1Parts = [];
-                const col2Parts = [];
-                const priceParts = [];
-
-                for (const c of row.cells) {
-                  if (col3MinX !== null && c.x >= col3MinX) {
-                    priceParts.push(c.str);
-                  } else if (c.x < col2MinX) {
-                    col1Parts.push(c.str);
+            if (priceRows.length > 0) {
+              // 4. Asignar cada texto izquierdo al producto cuya fila de precios esté más cerca verticalmente
+              for (const it of leftItems) {
+                if (/^\d{12,14}$/.test(it.str)) continue; // Ignorar código EAN
+                let nearestRow = priceRows[0];
+                let bestDist = Math.abs(it.y - nearestRow.y);
+                for (let rIdx = 1; rIdx < priceRows.length; rIdx++) {
+                  const dist = Math.abs(it.y - priceRows[rIdx].y);
+                  if (dist < bestDist) {
+                    bestDist = dist;
+                    nearestRow = priceRows[rIdx];
+                  }
+                }
+                if (bestDist <= 65) {
+                  if (it.x < col2MinX) {
+                    nearestRow.col1.push(it);
                   } else {
-                    col2Parts.push(c.str);
+                    nearestRow.col2.push(it);
                   }
                 }
+              }
 
-                const c1 = col1Parts.join(' ').trim();
-                const c2 = col2Parts.join(' ').trim();
-                const pr = priceParts.join(' | ').trim();
-                if (c1 || c2 || pr) {
-                  structuredLines.push(`${c1} || ${c2} || ${pr}`);
-                }
-              } else {
-                let line = '';
-                let prevEndX = null;
-                for (const c of row.cells) {
-                  if (prevEndX !== null && (c.x - prevEndX) > 10) {
-                    line += ' | ';
-                  } else if (line.length > 0) {
-                    line += ' ';
-                  }
-                  line += c.str;
-                  prevEndX = c.x + (c.str.length * 4.5);
-                }
-                structuredLines.push(line);
+              for (const row of priceRows) {
+                row.col1.sort((a, b) => b.y - a.y || a.x - b.x);
+                row.col2.sort((a, b) => b.y - a.y || a.x - b.x);
+                row.prices.sort((a, b) => a.x - b.x);
+
+                const c1 = row.col1.map(c => c.str).join(' ').trim();
+                const c2 = row.col2.map(c => c.str).join(' ').trim();
+                const pr = row.prices.map(c => c.str).join(' | ').trim();
+                structuredLines.push(`${c1} || ${c2} || ${pr}`);
+              }
+            } else {
+              // Respaldo si no hay precios estándar en la página
+              items.sort((a, b) => b.y - a.y || a.x - b.x);
+              for (const it of items) {
+                structuredLines.push(it.str);
               }
             }
           }
