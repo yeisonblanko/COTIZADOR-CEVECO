@@ -27,8 +27,11 @@
           },
           colors: {
             ceveco: {
-              dark: '#0B1F3A',
-              navy: '#122E54',
+              dark: '#0A192F',
+              navy: '#102A4C',
+              red: '#D91E2A',
+              crimson: '#B91C1C',
+              gold: '#F59E0B',
               blue: '#0284C7',
               cyan: '#06B6D4',
               emerald: '#10B981',
@@ -42,7 +45,7 @@
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #F1F5F9;
+      background-color: #F4F6F9;
       color: #0F172A;
     }
     .no-scrollbar::-webkit-scrollbar {
@@ -58,10 +61,10 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: #0284C7;
+      background: #D91E2A;
       cursor: pointer;
       border: 3px solid #FFFFFF;
-      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.45);
+      box-shadow: 0 2px 8px rgba(217, 30, 42, 0.5);
       transition: transform 0.15s ease;
     }
     input[type="range"]::-webkit-slider-thumb:hover {
@@ -70,22 +73,22 @@
     input[type="range"]::-webkit-slider-runnable-track {
       height: 8px;
       border-radius: 999px;
-      background: #CBD5E1;
+      background: rgba(255, 255, 255, 0.25);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-sky-200 selection:text-sky-900">
+<body class="min-h-screen flex flex-col antialiased selection:bg-rose-200 selection:text-rose-950">
 
   <!-- TOAST / NOTIFICACIONES NO INTRUSIVAS -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toastContainer" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- BARRA SUPERIOR DE NAVEGACIÓN -->
-  <header class="bg-ceveco-dark text-white sticky top-0 z-30 shadow-lg border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+  <!-- BARRA SUPERIOR DE NAVEGACIÓN (IDENTIDAD CORPORATIVA CEVECO) -->
+  <header class="bg-gradient-to-r from-ceveco-dark via-ceveco-navy to-ceveco-dark text-white sticky top-0 z-30 shadow-xl border-b-2 border-ceveco-red">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <!-- Identidad / Logo -->
-        <div class="flex items-center gap-3">
-          <div id="headerLogoContainer" onclick="openAdminModal('branding')" title="Haz clic para cambiar el logo" class="cursor-pointer group relative w-11 h-11 rounded-xl bg-gradient-to-br from-sky-400 to-cyan-600 flex items-center justify-center shadow-md shadow-sky-500/20 shrink-0 overflow-hidden border border-white/15">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div id="headerLogoContainer" onclick="openAdminModal('branding')" title="Haz clic para cambiar el logo" class="cursor-pointer group relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-ceveco-red to-rose-700 flex items-center justify-center shadow-lg shadow-ceveco-red/30 shrink-0 overflow-hidden border-2 border-white/20">
             <img id="headerLogoImg" src="" alt="Logo CEVECO" class="hidden w-full h-full object-contain bg-white p-1" />
             <svg id="headerLogoFallback" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
@@ -97,34 +100,34 @@
               </svg>
             </div>
           </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h1 id="headerCompanyName" class="text-lg sm:text-xl font-extrabold tracking-tight text-white">CEVECO</h1>
-              <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-cyan-400/20 text-cyan-300 border border-cyan-400/30 rounded-full">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <h1 id="headerCompanyName" class="text-base sm:text-xl font-extrabold tracking-tight text-white truncate">CEVECO</h1>
+              <span class="px-2 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-ceveco-red text-white rounded-full shadow-xs">
                 Cotizador Pro
               </span>
               <span id="cloudStatusBadge" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">
                 Conectando...
               </span>
             </div>
-            <p class="text-xs text-slate-300">Simulador de Crédito & Precios Especiales de Contado</p>
+            <p class="text-[11px] sm:text-xs text-slate-300 truncate">Crédito 20% Inicial · Credicontado (3 Cuotas) · Contado</p>
           </div>
         </div>
 
         <!-- Acciones Principales -->
-        <div class="flex items-center gap-2 sm:gap-3">
-          <button onclick="openShareModal()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold border border-white/15 transition">
-            <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <button onclick="openShareModal()" class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold border border-white/15 transition">
+            <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
             </svg>
-            <span>Compartir App</span>
+            <span>Compartir</span>
           </button>
 
-          <button onclick="openAdminModal()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs sm:text-sm font-bold shadow-md shadow-emerald-500/25 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+          <button onclick="openAdminModal()" class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-ceveco-red to-rose-600 hover:from-rose-500 hover:to-ceveco-red text-white text-xs sm:text-sm font-bold shadow-md shadow-ceveco-red/30 transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
             </svg>
-            <span>Actualizar Listas (PDF)</span>
+            <span>Actualizar Listas</span>
           </button>
         </div>
       </div>
@@ -132,26 +135,26 @@
   </header>
 
   <!-- PANEL DE CONTROL DE FINANCIACIÓN Y BUSCADOR -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+  <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 w-full">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-3.5 sm:p-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center">
         
         <!-- Bloque Izquierdo: Buscador y Ordenamiento -->
-        <div class="lg:col-span-6 space-y-3">
-          <label for="searchInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+        <div class="lg:col-span-6 space-y-2.5 sm:space-y-3">
+          <label for="searchInput" class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-ceveco-navy">
             Buscar producto o referencia
           </label>
           <div class="relative">
             <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-              <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-5 h-5 text-ceveco-red" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
             </div>
             <input 
               type="text" 
               id="searchInput" 
-              placeholder="Ej: 32K88, Nevera No Frost, Honda XR, Colchón 140..." 
-              class="w-full pl-11 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition"
+              placeholder="Ej: 32K88, Nevera No Frost, Honda XR, Colchón..." 
+              class="w-full pl-11 pr-10 py-2.5 sm:py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-ceveco-red focus:bg-white transition"
             />
             <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -160,12 +163,12 @@
             </button>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <select id="categorySelect" class="flex-1 min-w-[170px] px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
+            <select id="categorySelect" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-ceveco-red">
               <option value="TODAS">Todas las Categorías</option>
             </select>
 
-            <select id="sortSelect" class="flex-1 min-w-[170px] px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <select id="sortSelect" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-ceveco-red">
               <option value="DEFAULT">Orden: Destacados</option>
               <option value="PRICE_ASC">Menor Precio Especial</option>
               <option value="PRICE_DESC">Mayor Precio Especial</option>
@@ -175,39 +178,40 @@
         </div>
 
         <!-- Bloque Derecho: Simulador Global de Cuotas (3 a 18 meses) -->
-        <div class="lg:col-span-6 bg-gradient-to-br from-slate-900 to-ceveco-navy text-white rounded-2xl p-4 sm:p-5 border border-slate-800 shadow-inner">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="lg:col-span-6 bg-gradient-to-br from-ceveco-dark via-ceveco-navy to-slate-900 text-white rounded-2xl p-4 sm:p-5 border border-ceveco-navy shadow-md relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-ceveco-red/10 rounded-full -mr-10 -mt-10 pointer-events-none"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3 relative">
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Simulador de Crédito Global</span>
-              <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-400">Simulador de Crédito Global</span>
+              <h2 class="text-sm sm:text-lg font-bold text-white flex items-center gap-2 mt-0.5">
                 Plazo seleccionado: 
-                <span id="selectedMonthsDisplay" class="px-2.5 py-0.5 rounded-lg bg-sky-500 text-white font-extrabold text-base sm:text-lg">12 meses</span>
+                <span id="selectedMonthsDisplay" class="px-2.5 py-0.5 rounded-lg bg-ceveco-red text-white font-extrabold text-sm sm:text-lg shadow-xs">12 meses</span>
               </h2>
             </div>
             <div class="text-right">
-              <span class="block text-[11px] text-slate-400">Inicial: <strong class="text-white">20% Contado</strong></span>
-              <span class="block text-[11px] text-slate-400">Factor aplicado: <strong id="selectedFactorDisplay" class="text-emerald-400">101</strong></span>
+              <span class="block text-[11px] text-slate-300">Inicial: <strong class="text-white">20% Contado</strong></span>
+              <span class="block text-[11px] text-slate-300">Factor aplicado: <strong id="selectedFactorDisplay" class="text-amber-300">101</strong></span>
             </div>
           </div>
 
           <!-- Control deslizante de 3 a 18 meses -->
-          <div class="mb-3.5">
-            <div class="flex justify-between text-[11px] text-slate-400 font-semibold mb-1">
-              <span>3 meses (Factor 354)</span>
-              <span>10 meses (Factor 117)</span>
-              <span>18 meses (Factor 73)</span>
+          <div class="mb-3.5 relative">
+            <div class="flex justify-between text-[10px] sm:text-[11px] text-slate-300 font-semibold mb-1.5">
+              <span>3 meses (F: 354)</span>
+              <span>10 meses (F: 117)</span>
+              <span>18 meses (F: 73)</span>
             </div>
             <input type="range" id="monthsSlider" min="3" max="18" value="12" step="1" class="w-full appearance-none bg-transparent" />
           </div>
 
           <!-- Botones rápidos de cuotas -->
-          <div class="grid grid-cols-4 sm:grid-cols-8 gap-1.5">
+          <div class="grid grid-cols-4 sm:grid-cols-8 gap-1.5 relative">
             <button type="button" data-month-btn="3" onclick="setMonths(3)" class="month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition">3m</button>
             <button type="button" data-month-btn="4" onclick="setMonths(4)" class="month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition">4m</button>
             <button type="button" data-month-btn="5" onclick="setMonths(5)" class="month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition">5m</button>
             <button type="button" data-month-btn="6" onclick="setMonths(6)" class="month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition">6m</button>
             <button type="button" data-month-btn="9" onclick="setMonths(9)" class="month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition">9m</button>
-            <button type="button" data-month-btn="12" onclick="setMonths(12)" class="month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-white shadow transition">12m</button>
+            <button type="button" data-month-btn="12" onclick="setMonths(12)" class="month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-ceveco-red text-white shadow transition">12m</button>
             <button type="button" data-month-btn="15" onclick="setMonths(15)" class="month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition">15m</button>
             <button type="button" data-month-btn="18" onclick="setMonths(18)" class="month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition">18m</button>
           </div>
@@ -218,13 +222,13 @@
   </section>
 
   <!-- FILTROS POR MARCA (CHIPS HORIZONTALES) Y SELECTOR DE VISTA -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+  <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 w-full">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-      <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Filtrar por Marca</span>
+      <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-ceveco-navy">Filtrar por Marca</span>
       <div class="flex items-center gap-2">
         <!-- Selector Vista Tarjetas vs Tabla 4 Columnas -->
         <div class="inline-flex rounded-xl bg-white p-0.5 border border-slate-200 shadow-xs">
-          <button id="viewCardsBtn" onclick="setViewMode('cards')" class="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-ceveco-dark text-white transition">
+          <button id="viewCardsBtn" onclick="setViewMode('cards')" class="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-ceveco-navy text-white transition">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
             </svg>
@@ -234,11 +238,11 @@
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M3 6h18M3 18h18" />
             </svg>
-            <span>Tabla 4 Cols</span>
+            <span>Tabla</span>
           </button>
         </div>
 
-        <span id="resultsCounter" class="text-xs font-semibold text-slate-600 bg-white px-2.5 py-1 rounded-full border border-slate-200">
+        <span id="resultsCounter" class="text-[11px] sm:text-xs font-semibold text-ceveco-navy bg-white px-2.5 py-1 rounded-full border border-slate-200">
           Mostrando 0 productos
         </span>
       </div>
@@ -249,8 +253,8 @@
   </section>
 
   <!-- GRILLA DE PRODUCTOS / VISTA TABLA 4 COLUMNAS -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-    <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-16 w-full flex-1">
+    <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
       <!-- Tarjetas de producto generadas por JS -->
     </div>
 
@@ -259,12 +263,12 @@
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="bg-ceveco-dark text-white text-[11px] uppercase tracking-wider">
-              <th class="px-4 py-3.5 font-extrabold w-48">Col 1 · Referencia Exacta</th>
+            <tr class="bg-ceveco-dark text-white text-[11px] uppercase tracking-wider border-b-2 border-ceveco-red">
+              <th class="px-4 py-3.5 font-extrabold w-44">Col 1 · Referencia</th>
               <th class="px-4 py-3.5 font-extrabold">Col 2 · Detalle del Producto</th>
-              <th class="px-4 py-3.5 font-extrabold text-right w-56">Col 3 · Contado & Crédito (<span class="table-months-label">12</span>m)</th>
-              <th class="px-4 py-3.5 font-extrabold text-right w-48">Col 4 · Especial Contado</th>
-              <th class="px-4 py-3.5 font-extrabold text-center w-28">Cotizar</th>
+              <th class="px-4 py-3.5 font-extrabold text-right w-64">Col 3 · Crédito (<span class="table-months-label">12</span>m) & Credicontado</th>
+              <th class="px-4 py-3.5 font-extrabold text-right w-44">Col 4 · Especial Contado</th>
+              <th class="px-4 py-3.5 font-extrabold text-center w-24">Cotizar</th>
             </tr>
           </thead>
           <tbody id="productsTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm">
@@ -275,31 +279,31 @@
     </div>
 
     <!-- Estado Vacío -->
-    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 mt-4">
-      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400">
+    <div id="emptyState" class="hidden text-center py-14 px-4 bg-white rounded-2xl border border-slate-200 mt-4">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-rose-50 flex items-center justify-center text-ceveco-red">
         <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
       </div>
       <h3 class="text-lg font-bold text-slate-800">No encontramos productos con ese filtro</h3>
       <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Intenta borrar el texto de búsqueda o selecciona "Todas" en las marcas y categorías.</p>
-      <button onclick="resetAllFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold transition">
+      <button onclick="resetAllFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-ceveco-red hover:bg-rose-700 text-white text-sm font-semibold transition">
         Restablecer filtros
       </button>
     </div>
   </main>
 
   <!-- MODAL 1: TABLA COMPLETA DE FINANCIACIÓN DEL PRODUCTO (3 A 18 MESES) -->
-  <div id="detailModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+  <div id="detailModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
       <!-- Cabecera Modal -->
-      <div class="bg-ceveco-dark text-white px-6 py-4 flex items-start justify-between gap-4">
+      <div class="bg-gradient-to-r from-ceveco-dark to-ceveco-navy text-white px-4 sm:px-6 py-4 flex items-start justify-between gap-4 border-b-2 border-ceveco-red">
         <div>
           <div class="flex items-center gap-2 mb-1">
-            <span id="modalBrandBadge" class="px-2 py-0.5 text-[11px] font-bold uppercase rounded bg-sky-500 text-white">MARCA</span>
-            <span id="modalRefBadge" class="text-xs font-mono text-cyan-300">REF: ---</span>
+            <span id="modalBrandBadge" class="px-2 py-0.5 text-[11px] font-bold uppercase rounded bg-ceveco-red text-white">MARCA</span>
+            <span id="modalRefBadge" class="text-xs font-mono text-amber-300">REF: ---</span>
           </div>
-          <h3 id="modalProductTitle" class="text-base sm:text-lg font-bold leading-snug">Detalle del producto</h3>
+          <h3 id="modalProductTitle" class="text-sm sm:text-lg font-bold leading-snug">Detalle del producto</h3>
         </div>
         <button onclick="closeDetailModal()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -309,35 +313,40 @@
       </div>
 
       <!-- Cuerpo Modal -->
-      <div class="p-6 overflow-y-auto space-y-5">
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4 sm:space-y-5">
         <!-- Resumen Financiero -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
-            <span class="block text-[11px] font-bold uppercase text-emerald-700">Precio Especial Contado</span>
-            <span id="modalPromoPrice" class="text-lg font-extrabold text-emerald-700">$0</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <span class="block text-[10px] font-bold uppercase text-emerald-700">Especial Contado</span>
+            <span id="modalPromoPrice" class="text-base sm:text-lg font-extrabold text-emerald-700">$0</span>
           </div>
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="block text-[11px] font-bold uppercase text-slate-500">Base Contado (Crédito)</span>
-            <span id="modalBasePrice" class="text-lg font-bold text-slate-700">$0</span>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-[10px] font-bold uppercase text-slate-500">Base Financiación</span>
+            <span id="modalBasePrice" class="text-base sm:text-lg font-bold text-slate-800">$0</span>
           </div>
-          <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200">
-            <span class="block text-[11px] font-bold uppercase text-sky-700">Cuota Inicial (20%)</span>
-            <span id="modalDownPayment" class="text-lg font-extrabold text-sky-700">$0</span>
-            <span id="modalFinancedBalance" class="block text-[11px] text-sky-600 mt-0.5">Saldo: $0</span>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <span class="block text-[10px] font-bold uppercase text-amber-800">Credicontado (÷ 3)</span>
+            <span id="modalCredicontado" class="text-base sm:text-lg font-extrabold text-amber-800">$0</span>
+            <span class="block text-[10px] text-amber-700 mt-0.5">3 cuotas iguales</span>
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200">
+            <span class="block text-[10px] font-bold uppercase text-ceveco-red">Cuota Inicial (20%)</span>
+            <span id="modalDownPayment" class="text-base sm:text-lg font-extrabold text-ceveco-dark">$0</span>
+            <span id="modalFinancedBalance" class="block text-[10px] text-slate-600 mt-0.5">Saldo: $0</span>
           </div>
         </div>
 
         <!-- Tabla de 3 a 18 cuotas -->
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Plan de Cuotas Mensuales (3 a 18 meses)</h4>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-ceveco-navy mb-2.5">Plan de Cuotas Mensuales (3 a 18 meses)</h4>
           <div class="border border-slate-200 rounded-xl overflow-hidden">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-slate-100 text-slate-600 text-xs uppercase font-bold">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-slate-100 text-slate-700 text-xs uppercase font-bold">
                 <tr>
-                  <th class="px-4 py-2.5">Plazo</th>
-                  <th class="px-4 py-2.5">Factor</th>
-                  <th class="px-4 py-2.5 text-right">Cuota Mensual</th>
-                  <th class="px-4 py-2.5 text-right">Acción</th>
+                  <th class="px-3 sm:px-4 py-2.5">Plazo</th>
+                  <th class="px-3 sm:px-4 py-2.5">Factor</th>
+                  <th class="px-3 sm:px-4 py-2.5 text-right">Cuota Mensual</th>
+                  <th class="px-3 sm:px-4 py-2.5 text-right">Acción</th>
                 </tr>
               </thead>
               <tbody id="modalInstallmentsTable" class="divide-y divide-slate-200">
@@ -349,7 +358,7 @@
       </div>
 
       <!-- Footer Modal -->
-      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+      <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
         <button onclick="closeDetailModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition">
           Cerrar
         </button>
@@ -959,6 +968,7 @@
       const financedBalance = Math.max(0, contadoPrice - downPayment);
       const rawInstallment = (financedBalance / 1000) * factor;
       const monthlyInstallment = roundUpToNextThousand(rawInstallment);
+      const credicontadoInstallment = roundUpToNextThousand(contadoPrice / 3);
       return {
         months,
         factor,
@@ -966,7 +976,8 @@
         downPayment,
         isCustomDownPayment: hasCustom && downPayment !== defaultDownPayment,
         financedBalance,
-        monthlyInstallment
+        monthlyInstallment,
+        credicontadoInstallment
       };
     }
 
@@ -1034,12 +1045,12 @@
         headerImg.src = logo;
         headerImg.classList.remove('hidden');
         headerFallback.classList.add('hidden');
-        headerContainer.classList.remove('bg-gradient-to-br', 'from-sky-400', 'to-cyan-600');
+        headerContainer.classList.remove('bg-gradient-to-br', 'from-ceveco-red', 'to-rose-700');
         headerContainer.classList.add('bg-white');
       } else if (headerImg && headerFallback) {
         headerImg.classList.add('hidden');
         headerFallback.classList.remove('hidden');
-        headerContainer.classList.add('bg-gradient-to-br', 'from-sky-400', 'to-cyan-600');
+        headerContainer.classList.add('bg-gradient-to-br', 'from-ceveco-red', 'to-rose-700');
         headerContainer.classList.remove('bg-white');
       }
 
@@ -1312,13 +1323,13 @@
             onclick="selectBrand('${brand}')" 
             class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border ${
               isActive 
-                ? 'bg-ceveco-dark text-white border-ceveco-dark shadow-sm' 
-                : 'bg-white text-slate-700 border-slate-200 hover:border-sky-400 hover:text-sky-700'
+                ? 'bg-ceveco-navy text-white border-ceveco-navy shadow-sm' 
+                : 'bg-white text-slate-700 border-slate-200 hover:border-ceveco-red hover:text-ceveco-red'
             }"
           >
             <span>${brand === 'TODAS' ? 'Todas las Marcas' : brand}</span>
             <span class="px-1.5 py-0.2 rounded-full text-[10px] ${
-              isActive ? 'bg-sky-500 text-white' : 'bg-slate-100 text-slate-500'
+              isActive ? 'bg-ceveco-red text-white' : 'bg-slate-100 text-slate-600'
             }">${count}</span>
           </button>
         `;
@@ -1368,10 +1379,10 @@
       const cardsBtn = document.getElementById('viewCardsBtn');
       const tableBtn = document.getElementById('viewTableBtn');
       if (mode === 'cards') {
-        cardsBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-ceveco-dark text-white transition';
+        cardsBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-ceveco-navy text-white transition';
         tableBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
       } else {
-        tableBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-ceveco-dark text-white transition';
+        tableBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-ceveco-navy text-white transition';
         cardsBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
       }
       renderProducts();
@@ -1404,19 +1415,23 @@
           const customIni = Object.prototype.hasOwnProperty.call(customDownPayments, product.id) ? customDownPayments[product.id] : null;
           const fin = calculateFinancing(product.contado, selectedMonths, customIni);
           return `
-            <tr class="hover:bg-sky-50/60 transition">
+            <tr class="hover:bg-rose-50/40 transition">
               <td class="px-4 py-3 align-top">
                 <span class="inline-block font-mono text-xs font-extrabold text-ceveco-dark bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md">
                   ${escapeHtml(product.ref)}
                 </span>
-                <span class="block text-[10px] font-bold uppercase text-sky-700 mt-1">${escapeHtml(product.marca)}</span>
+                <span class="block text-[10px] font-bold uppercase text-ceveco-red mt-1">${escapeHtml(product.marca)}</span>
               </td>
               <td class="px-4 py-3 align-top text-slate-700 leading-snug">
                 ${escapeHtml(product.detalle)}
               </td>
               <td class="px-4 py-3 align-top text-right">
-                <div class="text-xs font-semibold text-slate-500">Precio Lista Base: <strong class="text-slate-800">${formatCOP(product.contado)}</strong></div>
-                <div class="mt-1 flex items-center justify-end gap-1">
+                <div class="text-xs font-semibold text-slate-600">Valor Financiación: <strong class="text-slate-900">${formatCOP(product.contado)}</strong></div>
+                <div class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-900">
+                  <span>Credicontado (÷ 3):</span>
+                  <span>3 × ${formatCOP(fin.credicontadoInstallment)}</span>
+                </div>
+                <div class="mt-1.5 flex items-center justify-end gap-1">
                   <span class="text-[10px] text-slate-500 font-semibold">${fin.isCustomDownPayment ? 'Ini. Editada:' : 'Ini. 20%:'}</span>
                   <input
                     type="text"
@@ -1424,12 +1439,12 @@
                     value="${fin.downPayment}"
                     onchange="updateCustomDownPayment('${product.id}', this.value)"
                     title="Edita la cuota inicial para recalcular la cuota"
-                    class="w-24 px-1.5 py-0.5 text-right text-xs font-bold bg-white border ${fin.isCustomDownPayment ? 'border-amber-400 text-amber-800' : 'border-slate-300 text-slate-800'} rounded focus:outline-none focus:ring-1 focus:ring-sky-500"
+                    class="w-24 px-1.5 py-0.5 text-right text-xs font-bold bg-white border ${fin.isCustomDownPayment ? 'border-amber-400 text-amber-800' : 'border-slate-300 text-slate-800'} rounded focus:outline-none focus:ring-1 focus:ring-ceveco-red"
                   />
                   ${fin.isCustomDownPayment ? `<button onclick="resetCustomDownPayment('${product.id}')" title="Volver al 20%" class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">20%</button>` : ''}
                 </div>
                 <div class="text-[10px] text-slate-500 mt-0.5">Saldo a financiar: <strong class="text-slate-700">${formatCOP(fin.financedBalance)}</strong></div>
-                <div class="text-sm font-extrabold text-sky-700 mt-0.5">${formatCOP(fin.monthlyInstallment)}<span class="text-[11px] font-normal text-slate-500"> /mes</span></div>
+                <div class="text-sm font-extrabold text-ceveco-red mt-0.5">${formatCOP(fin.monthlyInstallment)}<span class="text-[11px] font-normal text-slate-500"> /mes</span></div>
               </td>
               <td class="px-4 py-3 align-top text-right">
                 <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-extrabold text-sm">
@@ -1443,7 +1458,7 @@
                       <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                   </button>
-                  <button onclick="copyProductQuote('${product.id}')" title="Copiar cotización" class="p-2 rounded-lg bg-ceveco-dark hover:bg-sky-700 text-white transition">
+                  <button onclick="copyProductQuote('${product.id}')" title="Copiar cotización" class="p-2 rounded-lg bg-ceveco-navy hover:bg-ceveco-red text-white transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
                     </svg>
@@ -1465,11 +1480,11 @@
         const savings = product.contado - product.promocion;
 
         return `
-          <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-sky-300 transition-all flex flex-col justify-between overflow-hidden">
-            <div class="p-5 pb-3">
+          <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-ceveco-red/50 transition-all flex flex-col justify-between overflow-hidden">
+            <div class="p-4 sm:p-5 pb-3">
               <!-- Encabezado Marca y Referencia (Columna 1 exacta del PDF) -->
               <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span class="px-2.5 py-0.5 rounded-lg bg-ceveco-dark text-white text-[11px] font-extrabold tracking-wide uppercase">
+                <span class="px-2.5 py-0.5 rounded-lg bg-ceveco-navy text-white text-[11px] font-extrabold tracking-wide uppercase">
                   ${escapeHtml(product.marca)}
                 </span>
                 <span class="text-[11px] font-mono font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-md truncate max-w-[65%]" title="Referencia PDF: ${escapeHtml(product.ref)}">
@@ -1478,40 +1493,52 @@
               </div>
 
               <!-- Descripción del Producto (Columna 2 del PDF) -->
-              <h3 class="text-sm font-semibold text-slate-800 leading-snug line-clamp-3 min-h-[3.6rem]" title="${escapeHtml(product.detalle)}">
+              <h3 class="text-sm font-semibold text-slate-800 leading-snug line-clamp-3 min-h-[3.5rem]" title="${escapeHtml(product.detalle)}">
                 ${escapeHtml(product.detalle)}
               </h3>
-              <span class="inline-block mt-2 text-[11px] font-medium text-slate-400">
+              <span class="inline-block mt-1.5 text-[11px] font-medium text-slate-400">
                 ${escapeHtml(product.categoria)}
               </span>
             </div>
 
-            <!-- Bloque de Precios: Columna 4 (Promoción) y Columna 3 (Contado + Financiación) -->
-            <div class="px-5 pb-5 pt-1 space-y-3">
+            <!-- Bloque de Precios: Columna 4 (Promoción), Credicontado (÷ 3) y Columna 3 (Crédito) -->
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 space-y-2.5 sm:space-y-3">
               <!-- Columna 4: Precio Especial Contado -->
-              <div class="p-3 rounded-xl bg-emerald-50/90 border border-emerald-200/80 flex items-center justify-between">
+              <div class="p-3 rounded-xl bg-emerald-50/90 border border-emerald-200/90 flex items-center justify-between gap-2">
                 <div>
                   <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">
                     Precio Especial Contado
                   </span>
-                  <span class="text-xl font-extrabold text-emerald-700 tracking-tight">
+                  <span class="text-lg sm:text-xl font-extrabold text-emerald-700 tracking-tight">
                     ${formatCOP(product.promocion)}
                   </span>
                 </div>
                 ${savings > 0 ? `
-                  <span class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">
+                  <span class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold shrink-0">
                     Ahorras ${formatCOP(savings)}
                   </span>
                 ` : ''}
               </div>
 
-              <!-- Columna 3: Crédito con Inicial Editable (20% por defecto) y Cuotas -->
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
+              <!-- Columna 3: Valor Financiación + Credicontado (÷ 3) + Crédito 20% -->
+              <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
                 <div class="flex items-center justify-between text-xs bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/80">
-                  <span class="text-slate-600 font-semibold">Precio Lista (Base Crédito):</span>
-                  <span class="font-extrabold text-slate-900">${formatCOP(product.contado)}</span>
+                  <span class="text-slate-600 font-semibold">Valor Financiación (Lista):</span>
+                  <span class="font-extrabold text-ceveco-dark">${formatCOP(product.contado)}</span>
                 </div>
-                <div class="flex items-center justify-between gap-2 text-xs">
+
+                <!-- Ítem Credicontado (Valor Financiación ÷ 3) -->
+                <div class="flex items-center justify-between text-xs bg-gradient-to-r from-amber-50 to-orange-50 px-2.5 py-2 rounded-lg border border-amber-200/90">
+                  <div>
+                    <span class="block text-[10px] font-extrabold uppercase tracking-wide text-amber-800">Credicontado (÷ 3)</span>
+                    <span class="text-[10px] text-amber-700 font-medium">3 cuotas sin recargo adicional</span>
+                  </div>
+                  <span class="text-sm font-extrabold text-amber-900">
+                    3 × ${formatCOP(fin.credicontadoInstallment)}
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 text-xs pt-0.5">
                   <label for="ini-input-${product.id}" class="text-slate-600 font-semibold flex items-center gap-1">
                     <span>${fin.isCustomDownPayment ? 'Cuota Inicial (Editada):' : 'Cuota Inicial (20%):'}</span>
                   </label>
@@ -1524,7 +1551,7 @@
                       value="${fin.downPayment.toLocaleString('es-CO')}"
                       onchange="updateCustomDownPayment('${product.id}', this.value)"
                       title="Puedes editar el valor de la cuota inicial"
-                      class="w-28 px-2 py-1 text-right font-extrabold text-xs rounded-lg border ${fin.isCustomDownPayment ? 'bg-amber-50 border-amber-400 text-amber-900' : 'bg-white border-slate-300 text-slate-900'} focus:outline-none focus:ring-2 focus:ring-sky-500"
+                      class="w-24 sm:w-28 px-2 py-1 text-right font-extrabold text-xs rounded-lg border ${fin.isCustomDownPayment ? 'bg-amber-50 border-amber-400 text-amber-900' : 'bg-white border-slate-300 text-slate-900'} focus:outline-none focus:ring-2 focus:ring-ceveco-red"
                     />
                     ${fin.isCustomDownPayment ? `
                       <button type="button" onclick="resetCustomDownPayment('${product.id}')" title="Restaurar inicial del 20%" class="px-1.5 py-1 rounded-md bg-amber-200 hover:bg-amber-300 text-amber-900 text-[10px] font-extrabold transition">
@@ -1533,26 +1560,26 @@
                     ` : ''}
                   </div>
                 </div>
-                <div class="pt-2 border-t border-slate-200 flex items-baseline justify-between">
+                <div class="pt-2 border-t border-slate-200 flex items-baseline justify-between gap-2">
                   <div>
-                    <span class="block text-[11px] font-bold uppercase text-sky-700">
-                      ${selectedMonths} Cuotas de
+                    <span class="block text-[11px] font-bold uppercase text-ceveco-navy">
+                      Crédito ${selectedMonths} Cuotas de
                     </span>
-                    <span class="text-[11px] font-semibold text-slate-600">Saldo a financiar: <strong>${formatCOP(fin.financedBalance)}</strong></span>
+                    <span class="text-[11px] font-semibold text-slate-600">Saldo: <strong>${formatCOP(fin.financedBalance)}</strong></span>
                   </div>
-                  <span class="text-lg font-extrabold text-sky-700">
-                    ${formatCOP(fin.monthlyInstallment)}<span class="text-xs font-semibold text-sky-600">/mes</span>
+                  <span class="text-base sm:text-lg font-extrabold text-ceveco-red">
+                    ${formatCOP(fin.monthlyInstallment)}<span class="text-xs font-semibold text-rose-600">/mes</span>
                   </span>
                 </div>
               </div>
 
               <!-- Botones de Acción -->
-              <div class="grid grid-cols-2 gap-2 pt-1">
+              <div class="grid grid-cols-2 gap-2 pt-0.5">
                 <button 
                   onclick="openDetailModal('${product.id}')" 
-                  class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition flex items-center justify-center gap-1.5"
+                  class="py-2.5 px-2.5 sm:px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-ceveco-navy text-xs font-bold transition flex items-center justify-center gap-1.5"
                 >
-                  <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4 text-ceveco-red shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                   </svg>
                   <span>3 a 18 Cuotas</span>
@@ -1560,12 +1587,12 @@
 
                 <button 
                   onclick="copyProductQuote('${product.id}')" 
-                  class="py-2.5 px-3 rounded-xl bg-ceveco-dark hover:bg-sky-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm"
+                  class="py-2.5 px-2.5 sm:px-3 rounded-xl bg-ceveco-navy hover:bg-ceveco-red text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm"
                 >
-                  <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
                   </svg>
-                  <span>Copiar Cotización</span>
+                  <span>Cotizar</span>
                 </button>
               </div>
             </div>
@@ -1594,7 +1621,7 @@
       document.querySelectorAll('.month-quick-btn').forEach(btn => {
         const btnVal = parseInt(btn.getAttribute('data-month-btn'), 10);
         if (btnVal === selectedMonths) {
-          btn.className = 'month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-white shadow transition';
+          btn.className = 'month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-ceveco-red text-white shadow transition';
         } else {
           btn.className = 'month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition';
         }
@@ -1647,17 +1674,21 @@
       document.getElementById('modalProductTitle').textContent = product.detalle;
       document.getElementById('modalPromoPrice').textContent = formatCOP(product.promocion);
       document.getElementById('modalBasePrice').textContent = formatCOP(product.contado);
+      const modalCrediEl = document.getElementById('modalCredicontado');
+      if (modalCrediEl) {
+        modalCrediEl.textContent = `3 × ${formatCOP(baseFin.credicontadoInstallment)}`;
+      }
 
       const modalDownContainer = document.getElementById('modalDownPayment');
       modalDownContainer.innerHTML = `
         <div class="flex items-center gap-1 mt-0.5">
-          <span class="text-sm font-bold text-sky-700">$</span>
+          <span class="text-sm font-bold text-ceveco-red">$</span>
           <input
             type="text"
             inputmode="numeric"
             value="${baseFin.downPayment.toLocaleString('es-CO')}"
             onchange="handleModalDownPaymentChange('${product.id}', this.value)"
-            class="w-full px-2 py-0.5 text-base font-extrabold text-sky-900 bg-white border border-sky-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500"
+            class="w-full px-2 py-0.5 text-sm sm:text-base font-extrabold text-ceveco-dark bg-white border border-rose-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-ceveco-red"
           />
           ${baseFin.isCustomDownPayment ? `<button type="button" onclick="handleModalDownPaymentReset('${product.id}')" class="px-1.5 py-1 rounded bg-amber-200 text-amber-900 text-[10px] font-bold shrink-0">20%</button>` : ''}
         </div>
@@ -1670,14 +1701,14 @@
         const calc = calculateFinancing(product.contado, m, customIni);
         const isCurrent = m === selectedMonths;
         rowsHtml += `
-          <tr class="${isCurrent ? 'bg-sky-50 font-bold' : 'hover:bg-slate-50'}">
-            <td class="px-4 py-2.5 text-slate-800">
-              ${m} meses ${isCurrent ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-sky-600 text-white">Actual</span>' : ''}
+          <tr class="${isCurrent ? 'bg-rose-50 font-bold' : 'hover:bg-slate-50'}">
+            <td class="px-3 sm:px-4 py-2.5 text-slate-800">
+              ${m} meses ${isCurrent ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-ceveco-red text-white">Actual</span>' : ''}
             </td>
-            <td class="px-4 py-2.5 text-slate-500 font-mono text-xs">${calc.factor}</td>
-            <td class="px-4 py-2.5 text-right text-sky-700 font-extrabold">${formatCOP(calc.monthlyInstallment)}</td>
-            <td class="px-4 py-2.5 text-right">
-              <button onclick="copyProductQuote('${product.id}', ${m})" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-ceveco-dark hover:text-white text-slate-700 text-xs font-semibold transition">
+            <td class="px-3 sm:px-4 py-2.5 text-slate-500 font-mono text-xs">${calc.factor}</td>
+            <td class="px-3 sm:px-4 py-2.5 text-right text-ceveco-red font-extrabold">${formatCOP(calc.monthlyInstallment)}</td>
+            <td class="px-3 sm:px-4 py-2.5 text-right">
+              <button onclick="copyProductQuote('${product.id}', ${m})" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-ceveco-navy hover:text-white text-slate-700 text-xs font-semibold transition">
                 Copiar
               </button>
             </td>
@@ -1723,8 +1754,9 @@
         `• *Ref:* ${product.ref}`,
         `• *Producto:* ${product.detalle}`,
         `• *Precio Especial Contado:* ${formatCOP(product.promocion)}`,
+        `• *Valor Financiación:* ${formatCOP(product.contado)}`,
+        `• *Credicontado (÷ 3):* 3 cuotas de ${formatCOP(fin.credicontadoInstallment)}`,
         `• *Plan Crédito (${months} meses):*`,
-        `   - Precio Lista Financiado: ${formatCOP(product.contado)}`,
         `   - ${iniLabel}: ${formatCOP(fin.downPayment)}`,
         `   - Saldo a Financiar: ${formatCOP(fin.financedBalance)}`,
         `   - *${months} cuotas mensuales de: ${formatCOP(fin.monthlyInstallment)}*`
