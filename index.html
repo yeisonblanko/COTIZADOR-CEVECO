@@ -1524,17 +1524,52 @@
     // =========================================================================
     // 7. RENDERIZADO DE TARJETAS Y TABLA DE 4 COLUMNAS
     // =========================================================================
+    /**
+     * Normaliza cadenas eliminando tildes, espacios, guiones, puntos y barras
+     * para permitir búsquedas flexibles de referencias (ej: "xr150" == "XR 150-L").
+     */
+    function normalizeSearchCompact(text) {
+      return String(text || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]/g, '');
+    }
+
+    function normalizeSearchWords(text) {
+      return String(text || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+    }
+
     function getFilteredProducts() {
-      const q = searchQuery.trim().toLowerCase();
+      const rawQ = searchQuery.trim();
+      const compactQ = normalizeSearchCompact(rawQ);
+      const queryTokens = normalizeSearchWords(rawQ).split(/\s+/).filter(Boolean);
+
       let list = products.filter(p => {
         const matchBrand = selectedBrand === 'TODAS' || p.marca.toUpperCase() === selectedBrand;
         const matchCat = selectedCategory === 'TODAS' || p.categoria === selectedCategory;
-        const matchText = !q ||
-          p.ref.toLowerCase().includes(q) ||
-          p.detalle.toLowerCase().includes(q) ||
-          p.marca.toLowerCase().includes(q) ||
-          p.categoria.toLowerCase().includes(q);
-        return matchBrand && matchCat && matchText;
+
+        if (!compactQ && queryTokens.length === 0) {
+          return matchBrand && matchCat;
+        }
+
+        const combinedText = `${p.ref} ${p.detalle} ${p.marca} ${p.categoria}`;
+        const compactTarget = normalizeSearchCompact(combinedText);
+        const wordsTarget = normalizeSearchWords(combinedText);
+
+        // Coincidencia directa ignorando espacios, guiones o signos (ej: "cb125f" o "xr-150")
+        const matchCompact = compactQ.length > 0 && compactTarget.includes(compactQ);
+        // Coincidencia por palabras clave en cualquier orden (ej: "nevera inverter lg")
+        const matchTokens = queryTokens.length > 0 && queryTokens.every(token =>
+          wordsTarget.includes(token) || compactTarget.includes(token)
+        );
+
+        return matchBrand && matchCat && (matchCompact || matchTokens);
       });
 
       if (sortBy === 'PRICE_ASC') {
