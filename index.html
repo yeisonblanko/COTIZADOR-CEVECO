@@ -2092,7 +2092,7 @@
                 const c2 = col2Parts.join(' ').trim();
                 const pr = priceParts.join(' | ').trim();
                 if (c1 || c2 || pr) {
-                  structuredLines.push([c1, c2, pr].filter(Boolean).join(' | '));
+                  structuredLines.push(`${c1} || ${c2} || ${pr}`);
                 }
               } else {
                 let line = '';
@@ -2186,88 +2186,183 @@
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const parsedItems = [];
 
-      for (const line of lines) {
-        const upperLine = line.toUpperCase();
-        if (
-          upperLine.includes('REFERENCIA') ||
-          upperLine.includes('DESCRIPCIÓN') ||
-          upperLine.includes('DESCRIPCION') ||
-          upperLine.includes('PROMOCION') ||
-          upperLine.includes('CONTADO')
-        ) {
-          continue;
-        }
+      const isHeaderOrNoiseLine = (txt) => {
+        const u = txt.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        return (
+          u.includes('REFERENCIA') ||
+          u.includes('DESCRIPCION') ||
+          u.includes('CARACTERISTICA') ||
+          u.includes('PROMOCION') ||
+          u.includes('LISTA DE PRECIOS') ||
+          /^PAGINA\s+\d+/.test(u)
+        );
+      };
 
-        const priceMatches = line.match(/\$?\s*\d{1,3}(?:[.,]\d{3})+/g);
-        if (!priceMatches || priceMatches.length < 1) continue;
+      const hasStructuredCols = lines.some(l => l.includes(' || '));
 
-        const numericPrices = priceMatches
-          .map(p => parsePriceToken(p))
-          .filter(v => v !== null);
+      if (hasStructuredCols) {
+        let accRef = [];
+        let accDet = [];
+        let accPrices = [];
+        let seenPriceInBlock = false;
 
-        if (numericPrices.length === 0) continue;
+        const flushBlock = () => {
+          if (accPrices.length === 0) return;
+          const contado = accPrices[0];
+          const promocion = accPrices.length >= 2 ? accPrices[accPrices.length - 1] : contado;
 
-        const contado = numericPrices[0];
-        const promocion = numericPrices.length >= 2 ? numericPrices[numericPrices.length - 1] : contado;
+          let ref = cleanReferenceColumn1(accRef.join(' ').trim());
+          let detalle = accDet.join(' ').replace(/\s+/g, ' ').trim();
 
-        const firstPriceIdx = line.indexOf(priceMatches[0]);
-        const leftPart = line.substring(0, firstPriceIdx).replace(/\|+$/, '').trim();
-
-        let ref = '';
-        let detalle = '';
-
-        if (leftPart.includes('|')) {
-          const cols = leftPart.split('|').map(c => c.trim()).filter(Boolean);
-          ref = cleanReferenceColumn1(cols[0] || '');
-          detalle = cols.slice(1).join(' ');
-          if (!detalle && ref) {
-            const extracted = extractRefAndDetailFromText(ref);
+          if (!ref && detalle) {
+            const extracted = extractRefAndDetailFromText(detalle);
             if (extracted.detalle) {
               ref = extracted.ref;
               detalle = extracted.detalle;
             }
           }
-        } else if (leftPart.includes('\t')) {
-          const cols = leftPart.split('\t').map(c => c.trim()).filter(Boolean);
-          ref = cleanReferenceColumn1(cols[0] || '');
-          detalle = cols.slice(1).join(' ');
-        } else {
-          const cleanLeft = cleanReferenceColumn1(leftPart);
-          const extracted = extractRefAndDetailFromText(cleanLeft);
-          ref = extracted.ref;
-          detalle = extracted.detalle;
+          if (!ref) ref = 'SIN-REF';
+          if (!detalle || detalle.length < 2) detalle = `${brand} ${ref}`;
+
+          let detectedCat = defaultCategory;
+          const dUp = `${ref} ${detalle}`.toUpperCase();
+          const motoBrands = ['SUZUKI', 'HONDA', 'YAMAHA', 'BAJAJ', 'AKT', 'HERO', 'VICTORY', 'TVS', 'KAWASAKI', 'AUTECO'];
+          if (defaultCategory === 'Motos' || motoBrands.includes(brand) || dUp.includes('MOTOCICLETA') || dUp.includes('SCOOTER') || dUp.includes('VSTROM') || dUp.includes('V-STROM') || dUp.includes('GIXXER') || dUp.includes('GSX')) {
+            detectedCat = 'Motos';
+          } else if (dUp.includes('TELEVISOR') || dUp.includes('TV ') || dUp.includes('QLED') || dUp.includes('PROYECTOR')) {
+            detectedCat = 'Televisores';
+          } else if (dUp.includes('NEVERA') || dUp.includes('CONGELADOR') || dUp.includes('NEVECON') || dUp.includes('MINIBAR') || dUp.includes('VITRINA')) {
+            detectedCat = 'Neveras y Congeladores';
+          } else if (dUp.includes('LAVADORA') || dUp.includes('SECADORA')) {
+            detectedCat = 'Lavadoras';
+          } else if (dUp.includes('ESTUFA') || dUp.includes('CAMPANA') || dUp.includes('CUBIERTA') || dUp.includes('CALENTADOR') || dUp.includes('MICROONDAS') || dUp.includes('AIRE')) {
+            detectedCat = 'Estufas y Hogar';
+          } else if (dUp.includes('COLCHON') || dUp.includes('COLCHÓN') || dUp.includes('ARMARIO') || dUp.includes('CAMA')) {
+            detectedCat = 'Colchones y Muebles';
+          }
+
+          parsedItems.push({
+            id: `imp-${Date.now()}-${parsedItems.length}`,
+            ref,
+            marca: brand,
+            categoria: detectedCat,
+            detalle,
+            contado: Math.max(contado, promocion),
+            promocion: Math.min(contado, promocion),
+            sourceFile: currentUploadedFileName || `Importación ${brand}`
+          });
+
+          accRef = [];
+          accDet = [];
+          accPrices = [];
+          seenPriceInBlock = false;
+        };
+
+        for (const line of lines) {
+          if (isHeaderOrNoiseLine(line)) continue;
+          const parts = line.split(' || ');
+          const c1 = (parts[0] || '').trim();
+          const c2 = (parts[1] || '').trim();
+          const pr = (parts[2] || '').trim();
+
+          const priceMatches = pr.match(/\$?\s*\d{1,3}(?:[.,]\d{3})+/g);
+          const rowPrices = priceMatches ? priceMatches.map(p => parsePriceToken(p)).filter(v => v !== null) : [];
+
+          if (seenPriceInBlock && (c1.length > 0 || rowPrices.length > 0)) {
+            flushBlock();
+          }
+
+          if (c1) accRef.push(c1);
+          if (c2) accDet.push(c2);
+          if (rowPrices.length > 0) {
+            accPrices.push(...rowPrices);
+            seenPriceInBlock = true;
+          }
         }
+        flushBlock();
+      } else {
+        let pendingTextLines = [];
 
-        if (!ref) ref = 'SIN-REF';
-        if (!detalle || detalle.length < 2) detalle = `${brand} ${ref}`;
+        for (const line of lines) {
+          if (isHeaderOrNoiseLine(line)) continue;
 
-        let detectedCat = defaultCategory;
-        const dUp = detalle.toUpperCase();
-        const motoBrands = ['SUZUKI', 'HONDA', 'YAMAHA', 'BAJAJ', 'AKT', 'HERO', 'VICTORY', 'TVS', 'KAWASAKI', 'AUTECO'];
-        if (defaultCategory === 'Motos' || motoBrands.includes(brand) || dUp.includes('MOTOCICLETA') || dUp.includes('SCOOTER') || dUp.includes('VSTROM') || dUp.includes('V-STROM') || dUp.includes('GIXXER') || dUp.includes('GSX')) {
-          detectedCat = 'Motos';
-        } else if (dUp.includes('TELEVISOR') || dUp.includes('TV ') || dUp.includes('QLED') || dUp.includes('PROYECTOR')) {
-          detectedCat = 'Televisores';
-        } else if (dUp.includes('NEVERA') || dUp.includes('CONGELADOR') || dUp.includes('NEVECON') || dUp.includes('MINIBAR') || dUp.includes('VITRINA')) {
-          detectedCat = 'Neveras y Congeladores';
-        } else if (dUp.includes('LAVADORA') || dUp.includes('SECADORA')) {
-          detectedCat = 'Lavadoras';
-        } else if (dUp.includes('ESTUFA') || dUp.includes('CAMPANA') || dUp.includes('CUBIERTA') || dUp.includes('CALENTADOR') || dUp.includes('MICROONDAS') || dUp.includes('AIRE')) {
-          detectedCat = 'Estufas y Hogar';
-        } else if (dUp.includes('COLCHON') || dUp.includes('COLCHÓN') || dUp.includes('ARMARIO') || dUp.includes('CAMA')) {
-          detectedCat = 'Colchones y Muebles';
+          const priceMatches = line.match(/\$?\s*\d{1,3}(?:[.,]\d{3})+/g);
+          if (!priceMatches || priceMatches.length < 1) {
+            pendingTextLines.push(line);
+            if (pendingTextLines.length > 4) pendingTextLines.shift();
+            continue;
+          }
+
+          const numericPrices = priceMatches
+            .map(p => parsePriceToken(p))
+            .filter(v => v !== null);
+
+          if (numericPrices.length === 0) continue;
+
+          const contado = numericPrices[0];
+          const promocion = numericPrices.length >= 2 ? numericPrices[numericPrices.length - 1] : contado;
+
+          const firstPriceIdx = line.indexOf(priceMatches[0]);
+          const currentLeft = line.substring(0, firstPriceIdx).replace(/\|+$/, '').trim();
+          const combinedLeft = [...pendingTextLines, currentLeft].filter(Boolean).join(' | ');
+          pendingTextLines = [];
+
+          let ref = '';
+          let detalle = '';
+
+          if (combinedLeft.includes('|')) {
+            const cols = combinedLeft.split('|').map(c => c.trim()).filter(Boolean);
+            ref = cleanReferenceColumn1(cols[0] || '');
+            detalle = cols.slice(1).join(' ');
+            if (!detalle && ref) {
+              const extracted = extractRefAndDetailFromText(ref);
+              if (extracted.detalle) {
+                ref = extracted.ref;
+                detalle = extracted.detalle;
+              }
+            }
+          } else if (combinedLeft.includes('\t')) {
+            const cols = combinedLeft.split('\t').map(c => c.trim()).filter(Boolean);
+            ref = cleanReferenceColumn1(cols[0] || '');
+            detalle = cols.slice(1).join(' ');
+          } else {
+            const cleanLeft = cleanReferenceColumn1(combinedLeft);
+            const extracted = extractRefAndDetailFromText(cleanLeft);
+            ref = extracted.ref;
+            detalle = extracted.detalle;
+          }
+
+          if (!ref) ref = 'SIN-REF';
+          if (!detalle || detalle.length < 2) detalle = `${brand} ${ref}`;
+
+          let detectedCat = defaultCategory;
+          const dUp = `${ref} ${detalle}`.toUpperCase();
+          const motoBrands = ['SUZUKI', 'HONDA', 'YAMAHA', 'BAJAJ', 'AKT', 'HERO', 'VICTORY', 'TVS', 'KAWASAKI', 'AUTECO'];
+          if (defaultCategory === 'Motos' || motoBrands.includes(brand) || dUp.includes('MOTOCICLETA') || dUp.includes('SCOOTER') || dUp.includes('VSTROM') || dUp.includes('V-STROM') || dUp.includes('GIXXER') || dUp.includes('GSX')) {
+            detectedCat = 'Motos';
+          } else if (dUp.includes('TELEVISOR') || dUp.includes('TV ') || dUp.includes('QLED') || dUp.includes('PROYECTOR')) {
+            detectedCat = 'Televisores';
+          } else if (dUp.includes('NEVERA') || dUp.includes('CONGELADOR') || dUp.includes('NEVECON') || dUp.includes('MINIBAR') || dUp.includes('VITRINA')) {
+            detectedCat = 'Neveras y Congeladores';
+          } else if (dUp.includes('LAVADORA') || dUp.includes('SECADORA')) {
+            detectedCat = 'Lavadoras';
+          } else if (dUp.includes('ESTUFA') || dUp.includes('CAMPANA') || dUp.includes('CUBIERTA') || dUp.includes('CALENTADOR') || dUp.includes('MICROONDAS') || dUp.includes('AIRE')) {
+            detectedCat = 'Estufas y Hogar';
+          } else if (dUp.includes('COLCHON') || dUp.includes('COLCHÓN') || dUp.includes('ARMARIO') || dUp.includes('CAMA')) {
+            detectedCat = 'Colchones y Muebles';
+          }
+
+          parsedItems.push({
+            id: `imp-${Date.now()}-${parsedItems.length}`,
+            ref,
+            marca: brand,
+            categoria: detectedCat,
+            detalle,
+            contado: Math.max(contado, promocion),
+            promocion: Math.min(contado, promocion),
+            sourceFile: currentUploadedFileName || `Importación ${brand}`
+          });
         }
-
-        parsedItems.push({
-          id: `imp-${Date.now()}-${parsedItems.length}`,
-          ref,
-          marca: brand,
-          categoria: detectedCat,
-          detalle,
-          contado: Math.max(contado, promocion),
-          promocion: Math.min(contado, promocion),
-          sourceFile: currentUploadedFileName || `Importación ${brand}`
-        });
       }
 
       pendingImportList = parsedItems;
