@@ -514,9 +514,9 @@
                 </h4>
                 <p class="text-[11px] text-slate-500">La Columna 1 (REF) se copió exactamente del PDF. Puedes editar cualquier celda si deseas.</p>
               </div>
-              <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-                <input type="checkbox" id="replaceBrandCheckbox" class="rounded text-sky-600 focus:ring-sky-500">
-                Reemplazar productos anteriores de esta marca
+              <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">
+                <input type="checkbox" id="replaceBrandCheckbox" checked class="rounded text-sky-600 focus:ring-sky-500">
+                Reemplazar lista anterior de esta marca (evita duplicados)
               </label>
             </div>
             <div class="max-h-60 overflow-y-auto border border-slate-200 rounded-xl">
@@ -724,6 +724,16 @@
             <p id="deleteConfirmHint" class="hidden text-[11px] font-semibold text-rose-800 bg-rose-100 px-3 py-1.5 rounded-lg">
               Haz clic nuevamente en "Confirmar Eliminación" para borrar permanentemente estos productos.
             </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-50/90 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h4 class="text-sm font-bold text-amber-950">Depurar Productos Duplicados</h4>
+              <p class="text-xs text-amber-800">Elimina referencias repetidas conservando únicamente la versión más reciente de cada producto.</p>
+            </div>
+            <button type="button" onclick="removeDuplicateProducts()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0 shadow-xs transition">
+              Limpiar Duplicados
+            </button>
           </div>
 
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -2577,9 +2587,12 @@
       const defaultCat = document.getElementById('importCategorySelect').value;
       const replaceBrand = document.getElementById('replaceBrandCheckbox').checked;
 
-      if (replaceBrand && brand) {
+      if (replaceBrand && brand && brand !== 'GENERAL') {
         products = products.filter(p => p.marca.toUpperCase() !== brand);
       }
+
+      const normalizeRefKey = (m, r) =>
+        `${String(m || '').toUpperCase().replace(/[^A-Z0-9]/g, '')}::${String(r || '').toUpperCase().replace(/[^A-Z0-9]/g, '')}`;
 
       for (const rawItem of pendingImportList) {
         const finalBrand = (brand && brand !== 'GENERAL') ? brand : (rawItem.marca || 'GENERAL').toUpperCase();
@@ -2588,8 +2601,9 @@
           marca: finalBrand,
           categoria: rawItem.categoria || defaultCat
         };
+        const newKey = normalizeRefKey(newItem.marca, newItem.ref);
         const existingIdx = products.findIndex(
-          p => p.marca.toUpperCase() === newItem.marca.toUpperCase() && p.ref.toUpperCase() === newItem.ref.toUpperCase()
+          p => normalizeRefKey(p.marca, p.ref) === newKey
         );
         if (existingIdx >= 0) {
           products[existingIdx] = { ...products[existingIdx], ...newItem, id: products[existingIdx].id };
@@ -2597,6 +2611,8 @@
           products.unshift(newItem);
         }
       }
+
+      products = deduplicateCatalogList(products);
 
       saveProducts();
       populateFilters();
@@ -2610,7 +2626,37 @@
       document.getElementById('rawImportText').value = '';
       document.getElementById('previewSection').classList.add('hidden');
       closeAdminModal();
-      showToast(`¡Catálogo actualizado con los precios de ${brand}!`, 'success');
+      showToast(`¡Catálogo actualizado sin duplicados (${brand})!`, 'success');
+    }
+
+    function deduplicateCatalogList(list) {
+      const seen = new Map();
+      for (const item of list) {
+        const key = `${String(item.marca || '').toUpperCase().replace(/[^A-Z0-9]/g, '')}::${String(item.ref || '').toUpperCase().replace(/[^A-Z0-9]/g, '')}`;
+        if (!seen.has(key)) {
+          seen.set(key, item);
+        }
+      }
+      return Array.from(seen.values());
+    }
+
+    function removeDuplicateProducts() {
+      if (!isOwnerMode) {
+        openOwnerLoginModal();
+        return;
+      }
+      const before = products.length;
+      products = deduplicateCatalogList(products);
+      const removed = before - products.length;
+      saveProducts();
+      populateFilters();
+      populateDeleteTargets();
+      renderProducts();
+      if (removed > 0) {
+        showToast(`Se eliminaron ${removed} productos duplicados`, 'success');
+      } else {
+        showToast('No se encontraron productos duplicados en el catálogo', 'info');
+      }
     }
 
     function handleManualAdd(event) {
