@@ -150,26 +150,26 @@
         <div class="lg:col-span-6 flex flex-col justify-between space-y-3">
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <label for="searchInput" class="block text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-ceveco-navy">
+              <label for="searchInput" class="block text-xs sm:text-sm font-extrabold uppercase tracking-wider text-ceveco-navy">
                 Buscador Inteligente (Referencia, Producto o Marca)
               </label>
-              <span class="text-[10px] font-semibold text-slate-400 hidden sm:inline">Sin importar espacios o guiones</span>
+              <span class="text-[11px] font-semibold text-slate-400 hidden sm:inline">Búsqueda instantánea letra por letra</span>
             </div>
             <div class="relative group">
-              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                <svg class="w-5 h-5 text-ceveco-red group-focus-within:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-ceveco-red group-focus-within:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
               </div>
               <input 
                 type="text" 
                 id="searchInput" 
-                placeholder="Ej: 32K88, Nevera No Frost, Honda XR, Colchón..." 
-                class="w-full pl-11 pr-10 py-3 bg-slate-50/90 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-ceveco-red focus:border-transparent focus:bg-white transition shadow-2xs"
+                placeholder="Escribe referencia o producto: Ej. 32K88, Nevera, Honda XR, Colchón..." 
+                class="w-full pl-12 pr-11 py-3.5 sm:py-4 bg-slate-50/90 border-2 border-slate-200 rounded-2xl text-base sm:text-lg font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-ceveco-red focus:border-ceveco-red focus:bg-white transition shadow-xs"
               />
-              <button id="clearSearchBtn" onclick="clearSearch()" title="Limpiar búsqueda" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-ceveco-red transition">
-                <span class="p-1 rounded-lg hover:bg-slate-100">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <button id="clearSearchBtn" onclick="clearSearch()" title="Limpiar búsqueda" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-ceveco-red transition">
+                <span class="p-1.5 rounded-xl hover:bg-slate-100">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 </span>
@@ -177,18 +177,11 @@
             </div>
           </div>
 
-          <!-- Filtros Secundarios: Categoría, Presupuesto y Orden -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <!-- Filtros Secundarios Amplios: Presupuesto y Orden (Sin Categoría) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="categorySelect" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Categoría</label>
-              <select id="categorySelect" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-ceveco-red focus:bg-white transition">
-                <option value="TODAS">Todas</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="priceRangeSelect" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Presupuesto</label>
-              <select id="priceRangeSelect" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-ceveco-red focus:bg-white transition">
+              <label for="priceRangeSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Rango de Presupuesto</label>
+              <select id="priceRangeSelect" class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-ceveco-red focus:bg-white transition">
                 <option value="TODOS">Todos los precios</option>
                 <option value="0-1000000">Hasta $1.000.000</option>
                 <option value="1000000-2000000">$1M – $2.000.000</option>
@@ -198,9 +191,9 @@
             </div>
 
             <div>
-              <label for="sortSelect" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Ordenar por</label>
-              <select id="sortSelect" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-ceveco-red focus:bg-white transition">
-                <option value="DEFAULT">Destacados</option>
+              <label for="sortSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Ordenar Resultados Por</label>
+              <select id="sortSelect" class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-ceveco-red focus:bg-white transition">
+                <option value="DEFAULT">Relevancia / Destacados</option>
                 <option value="PRICE_ASC">Menor Precio Esp.</option>
                 <option value="PRICE_DESC">Mayor Precio Esp.</option>
                 <option value="INSTALLMENT_ASC">Menor Cuota Mensual</option>
@@ -210,13 +203,13 @@
           </div>
 
           <!-- Interruptor Solo Ofertas + Botón Limpiar Filtros -->
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-            <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-emerald-50/80 hover:bg-emerald-100/80 border border-emerald-200/90 px-3 py-1.5 rounded-xl transition">
-              <input type="checkbox" id="promoOnlyCheckbox" class="rounded text-emerald-600 focus:ring-emerald-500 w-3.5 h-3.5">
-              <span class="text-[11px] font-bold text-emerald-800">Solo con Precio Especial / Ahorro</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none bg-emerald-50/90 hover:bg-emerald-100/90 border border-emerald-200 px-3.5 py-2 rounded-xl transition">
+              <input type="checkbox" id="promoOnlyCheckbox" class="rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4">
+              <span class="text-xs font-bold text-emerald-800">Solo con Precio Especial / Ahorro</span>
             </label>
 
-            <button id="resetFiltersInlineBtn" type="button" onclick="resetAllFilters()" class="hidden text-[11px] font-bold text-ceveco-red hover:text-rose-800 underline underline-offset-2 px-2 py-1">
+            <button id="resetFiltersInlineBtn" type="button" onclick="resetAllFilters()" class="hidden text-xs font-extrabold text-ceveco-red hover:text-rose-800 underline underline-offset-2 px-2.5 py-1.5">
               Limpiar filtros activos
             </button>
           </div>
@@ -339,7 +332,7 @@
         </svg>
       </div>
       <h3 class="text-lg font-bold text-slate-800">No encontramos productos con ese filtro</h3>
-      <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Intenta borrar el texto de búsqueda o selecciona "Todas" en las marcas y categorías.</p>
+      <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Intenta borrar el texto de búsqueda o selecciona "Todas las Marcas" y "Todos los precios".</p>
       <button onclick="resetAllFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-ceveco-red hover:bg-rose-700 text-white text-sm font-semibold transition">
         Restablecer filtros
       </button>
@@ -464,7 +457,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Marca del Archivo</label>
-              <input type="text" id="importBrandInput" value="" oninput="syncPendingBrandAndCategory()" placeholder="Ej: SUZUKI, CHALLENGER, LG, HACEB..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold uppercase focus:ring-2 focus:ring-sky-500 focus:outline-none">
+              <input type="text" id="importBrandInput" value="" oninput="syncPendingBrandAndCategory()" placeholder="Ej: MAXIMUEBLES, SUZUKI, CHALLENGER, LG..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold uppercase focus:ring-2 focus:ring-sky-500 focus:outline-none">
             </div>
             <div>
               <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Categoría por Defecto</label>
@@ -825,6 +818,72 @@
     </div>
   </div>
 
+  <!-- MODAL 5: EDITAR PRODUCTO INDIVIDUAL (MODO PROPIETARIO) -->
+  <div id="editProductModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Editar Producto</h3>
+          <p class="text-xs text-slate-500">Corrige la marca, referencia, descripción, categoría o precios y publica en vivo.</p>
+        </div>
+        <button onclick="closeEditProductModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form onsubmit="saveEditedProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <input type="hidden" id="editProdId" />
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Marca *</label>
+          <input type="text" id="editProdBrand" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-bold uppercase focus:ring-2 focus:ring-ceveco-red focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Categoría *</label>
+          <input type="text" id="editProdCategory" required list="editCategorySuggestions" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-ceveco-red focus:outline-none" />
+          <datalist id="editCategorySuggestions">
+            <option value="Colchones y Muebles"></option>
+            <option value="Televisores"></option>
+            <option value="Neveras y Congeladores"></option>
+            <option value="Lavadoras"></option>
+            <option value="Estufas y Hogar"></option>
+            <option value="Motos"></option>
+            <option value="Herramientas y Audio"></option>
+          </datalist>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-extrabold uppercase text-ceveco-navy mb-1">Referencia del Producto *</label>
+          <input type="text" id="editProdRef" required class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-300 rounded-xl text-base sm:text-lg font-mono font-extrabold text-ceveco-dark focus:ring-2 focus:ring-ceveco-red focus:border-ceveco-red focus:outline-none" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Detalle / Nombre del Producto *</label>
+          <textarea id="editProdDetail" rows="2" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-ceveco-red focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Valor Financiación (Lista) *</label>
+          <input type="number" id="editProdContado" required min="1000" step="100" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-bold focus:ring-2 focus:ring-ceveco-red focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Precio Especial Contado *</label>
+          <input type="number" id="editProdPromo" required min="1000" step="100" class="w-full px-3 py-2 bg-emerald-50 border border-emerald-300 rounded-xl text-xs sm:text-sm font-bold text-emerald-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+        </div>
+        <div class="sm:col-span-2 flex items-center justify-between gap-2 pt-2 border-t border-slate-200">
+          <button type="button" onclick="deleteSingleProductFromModal()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+            Eliminar Producto
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeEditProductModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100">
+              Cancelar
+            </button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow transition">
+              Guardar y Publicar
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 1. TABLA OFICIAL DE FACTORES DE FINANCIACIÓN (3 A 18 CUOTAS)
@@ -1039,7 +1098,6 @@
     let products = [];
     let selectedMonths = 12;
     let selectedBrand = 'TODAS';
-    let selectedCategory = 'TODAS';
     let selectedPriceRange = 'TODOS';
     let promoOnly = false;
     let searchQuery = '';
@@ -1051,16 +1109,16 @@
     let customDownPayments = {};
 
     const DEFAULT_CLOUD_CONFIG = {
-      apiKey: 'AIzaSyBBLq5XtPuJX_nHRLHqMrmiARdbXs484Ls',
-      projectId: 'cotizador-ceveco'
+      apiKey: '',
+      projectId: ''
     };
-    let firestoreDb = null;
-    let isCloudConnected = false;
 
-    const OWNER_SESSION_KEY = 'ceveco_owner_unlocked_v1';
-    const OWNER_PIN_KEY = 'ceveco_owner_pin_v1';
+    const OWNER_PIN_KEY = 'ceveco_owner_pin_20_v1';
+    const OWNER_SESSION_KEY = 'ceveco_owner_session_20_v1';
     let ownerPin = localStorage.getItem(OWNER_PIN_KEY) || '2026';
     let isOwnerMode = sessionStorage.getItem(OWNER_SESSION_KEY) === 'true';
+    let firestoreDb = null;
+    let isCloudConnected = false;
 
     function updateOwnerUI() {
       const shareBtn = document.getElementById('ownerShareBtn');
@@ -1074,9 +1132,9 @@
       if (isOwnerMode) {
         if (shareBtn) { shareBtn.classList.remove('hidden'); shareBtn.classList.add('flex'); }
         if (adminBtn) { adminBtn.classList.remove('hidden'); adminBtn.classList.add('flex'); }
-        if (authLabel) authLabel.textContent = 'Bloquear';
+        if (authLabel) authLabel.textContent = 'Salir';
         if (authBtn) {
-          authBtn.className = 'flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 text-xs font-bold border border-emerald-400/35 transition shrink-0';
+          authBtn.className = 'flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 hover:text-white text-xs font-bold border border-amber-400/40 transition shrink-0';
         }
         if (lockIcon) {
           lockIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />';
@@ -1095,6 +1153,9 @@
         }
         if (logoContainer) logoContainer.classList.remove('cursor-pointer', 'group');
         if (logoHoverBadge) logoHoverBadge.classList.add('hidden');
+      }
+      if (typeof renderProducts === 'function' && products.length > 0) {
+        renderProducts();
       }
     }
 
@@ -1523,7 +1584,7 @@
     }
 
     // =========================================================================
-    // 6. RENDERIZADO DE FILTROS (MARCAS Y CATEGORÍAS)
+    // 6. RENDERIZADO DE FILTROS (MARCAS)
     // =========================================================================
     function populateFilters() {
       const brands = ['TODAS', ...new Set(products.map(p => p.marca.toUpperCase()))].sort((a, b) => {
@@ -1533,6 +1594,7 @@
       });
 
       const chipsContainer = document.getElementById('brandChipsContainer');
+      if (!chipsContainer) return;
       chipsContainer.innerHTML = brands.map(brand => {
         const count = brand === 'TODAS'
           ? products.length
@@ -1554,18 +1616,6 @@
           </button>
         `;
       }).join('');
-
-      const categories = ['TODAS', ...new Set(products.map(p => p.categoria))];
-      const catSelect = document.getElementById('categorySelect');
-      const prevCat = catSelect.value;
-      catSelect.innerHTML = categories.map(cat => `
-        <option value="${cat}">${cat === 'TODAS' ? 'Todas' : cat}</option>
-      `).join('');
-      if (categories.includes(prevCat)) {
-        catSelect.value = prevCat;
-      } else {
-        selectedCategory = 'TODAS';
-      }
     }
 
     // =========================================================================
@@ -1607,8 +1657,27 @@
       return matrix[b.length][a.length];
     }
 
+    function isSubsequenceMatch(needle, haystack) {
+      if (needle.length < 2) return false;
+      let i = 0;
+      let j = 0;
+      let firstIdx = -1;
+      let lastIdx = -1;
+      while (i < needle.length && j < haystack.length) {
+        if (needle[i] === haystack[j]) {
+          if (firstIdx === -1) firstIdx = j;
+          lastIdx = j;
+          i++;
+        }
+        j++;
+      }
+      if (i !== needle.length) return false;
+      return (lastIdx - firstIdx) <= needle.length * 3;
+    }
+
     function fuzzyTokenMatch(token, wordsList, compactTarget) {
       if (compactTarget.includes(token)) return true;
+      if (token.length >= 3 && isSubsequenceMatch(token, compactTarget)) return true;
       if (token.length < 4) return false;
       const maxEdits = token.length >= 7 ? 2 : 1;
       for (const word of wordsList) {
@@ -1618,10 +1687,56 @@
       return false;
     }
 
+    function computeSearchScore(product, compactQ, queryTokens) {
+      if (!compactQ && queryTokens.length === 0) return 1;
+
+      const compactRef = normalizeSearchCompact(product.ref);
+      const compactBrand = normalizeSearchCompact(product.marca);
+      const compactDetail = normalizeSearchCompact(product.detalle);
+      const compactTarget = `${compactRef}${compactBrand}${compactDetail}`;
+      const wordsTarget = normalizeSearchWords(`${product.ref} ${product.marca} ${product.detalle}`);
+      const wordsList = wordsTarget.split(/\s+/).filter(Boolean);
+
+      let score = 0;
+
+      if (compactQ.length > 0) {
+        if (compactRef === compactQ) score += 1200;
+        else if (compactRef.startsWith(compactQ)) score += 900;
+        else if (compactRef.includes(compactQ)) score += 700;
+        else if (compactBrand.startsWith(compactQ)) score += 520;
+        else if (compactDetail.startsWith(compactQ)) score += 450;
+        else if (compactDetail.includes(compactQ)) score += 350;
+        else if (isSubsequenceMatch(compactQ, compactRef)) score += 260;
+        else if (isSubsequenceMatch(compactQ, compactTarget)) score += 140;
+      }
+
+      if (queryTokens.length > 0) {
+        let allMatched = true;
+        for (const token of queryTokens) {
+          if (compactRef.startsWith(token)) {
+            score += 240;
+          } else if (compactRef.includes(token)) {
+            score += 180;
+          } else if (wordsList.some(w => w.startsWith(token))) {
+            score += 140;
+          } else if (wordsTarget.includes(token)) {
+            score += 100;
+          } else if (fuzzyTokenMatch(token, wordsList, compactTarget)) {
+            score += 55;
+          } else {
+            allMatched = false;
+            break;
+          }
+        }
+        if (!allMatched && score === 0) return 0;
+      }
+
+      return score;
+    }
+
     function updateActiveFilterIndicator() {
       const hasActive =
         selectedBrand !== 'TODAS' ||
-        selectedCategory !== 'TODAS' ||
         selectedPriceRange !== 'TODOS' ||
         promoOnly ||
         searchQuery.trim().length > 0;
@@ -1647,56 +1762,55 @@
 
       updateActiveFilterIndicator();
 
-      let list = products.filter(p => {
+      const scoredList = [];
+      for (const p of products) {
         const matchBrand = selectedBrand === 'TODAS' || p.marca.toUpperCase() === selectedBrand;
-        const matchCat = selectedCategory === 'TODAS' || p.categoria === selectedCategory;
         const effectivePrice = Number(p.promocion || p.contado || 0);
         const matchPrice = effectivePrice >= minPrice && effectivePrice <= maxPrice;
         const matchPromo = !promoOnly || (Number(p.contado) > Number(p.promocion));
 
-        if (!matchBrand || !matchCat || !matchPrice || !matchPromo) {
-          return false;
+        if (!matchBrand || !matchPrice || !matchPromo) {
+          continue;
         }
 
-        if (!compactQ && queryTokens.length === 0) {
-          return true;
+        const score = computeSearchScore(p, compactQ, queryTokens);
+        if (score > 0) {
+          scoredList.push({ product: p, score });
         }
-
-        const combinedText = `${p.ref} ${p.detalle} ${p.marca} ${p.categoria}`;
-        const compactTarget = normalizeSearchCompact(combinedText);
-        const wordsTarget = normalizeSearchWords(combinedText);
-        const wordsList = wordsTarget.split(/\s+/).filter(Boolean);
-
-        const matchCompact = compactQ.length > 0 && compactTarget.includes(compactQ);
-        const matchTokens = queryTokens.length > 0 && queryTokens.every(token =>
-          wordsTarget.includes(token) || fuzzyTokenMatch(token, wordsList, compactTarget)
-        );
-
-        return matchCompact || matchTokens;
-      });
+      }
 
       if (sortBy === 'PRICE_ASC') {
-        list.sort((a, b) => a.promocion - b.promocion);
+        scoredList.sort((a, b) => a.product.promocion - b.product.promocion);
       } else if (sortBy === 'PRICE_DESC') {
-        list.sort((a, b) => b.promocion - a.promocion);
+        scoredList.sort((a, b) => b.product.promocion - a.product.promocion);
       } else if (sortBy === 'INSTALLMENT_ASC') {
-        list.sort((a, b) => a.contado - b.contado);
+        scoredList.sort((a, b) => a.product.contado - b.product.contado);
       } else if (sortBy === 'REF_ASC') {
-        list.sort((a, b) => a.ref.localeCompare(b.ref));
+        scoredList.sort((a, b) => a.product.ref.localeCompare(b.product.ref));
+      } else if (compactQ.length > 0 || queryTokens.length > 0) {
+        scoredList.sort((a, b) => b.score - a.score);
       }
-      return list;
+
+      return scoredList.map(entry => entry.product);
     }
 
     function setViewMode(mode) {
       viewMode = mode;
       const cardsBtn = document.getElementById('viewCardsBtn');
       const tableBtn = document.getElementById('viewTableBtn');
-      if (mode === 'cards') {
-        cardsBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-ceveco-navy text-white transition';
-        tableBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+      const grid = document.getElementById('productsGrid');
+      const tableWrap = document.getElementById('productsTableWrapper');
+
+      if (mode === 'table') {
+        if (cardsBtn) cardsBtn.className = 'flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+        if (tableBtn) tableBtn.className = 'flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-ceveco-navy text-white transition';
+        if (grid) grid.classList.add('hidden');
+        if (tableWrap) tableWrap.classList.remove('hidden');
       } else {
-        tableBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-ceveco-navy text-white transition';
-        cardsBtn.className = 'flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+        if (cardsBtn) cardsBtn.className = 'flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-ceveco-navy text-white transition';
+        if (tableBtn) tableBtn.className = 'flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+        if (grid) grid.classList.remove('hidden');
+        if (tableWrap) tableWrap.classList.add('hidden');
       }
       renderProducts();
     }
@@ -1704,214 +1818,221 @@
     function renderProducts() {
       const filtered = getFilteredProducts();
       const grid = document.getElementById('productsGrid');
-      const tableWrapper = document.getElementById('productsTableWrapper');
+      const tableWrap = document.getElementById('productsTableWrapper');
       const tableBody = document.getElementById('productsTableBody');
       const emptyState = document.getElementById('emptyState');
       const counter = document.getElementById('resultsCounter');
 
-      counter.textContent = `Mostrando ${filtered.length} producto${filtered.length === 1 ? '' : 's'}`;
-      document.querySelectorAll('.table-months-label').forEach(el => el.textContent = selectedMonths);
+      document.querySelectorAll('.table-months-label').forEach(el => {
+        el.textContent = selectedMonths;
+      });
+
+      if (counter) {
+        counter.textContent = `${filtered.length} ${filtered.length === 1 ? 'producto' : 'productos'}`;
+      }
 
       if (filtered.length === 0) {
-        grid.classList.add('hidden');
-        tableWrapper.classList.add('hidden');
-        emptyState.classList.remove('hidden');
+        if (grid) grid.innerHTML = '';
+        if (tableBody) tableBody.innerHTML = '';
+        if (tableWrap) tableWrap.classList.add('hidden');
+        if (emptyState) emptyState.classList.remove('hidden');
         return;
       }
 
-      emptyState.classList.add('hidden');
+      if (emptyState) emptyState.classList.add('hidden');
 
       if (viewMode === 'table') {
-        grid.classList.add('hidden');
-        tableWrapper.classList.remove('hidden');
-        tableBody.innerHTML = filtered.map(product => {
-          const customIni = Object.prototype.hasOwnProperty.call(customDownPayments, product.id) ? customDownPayments[product.id] : null;
-          const fin = calculateFinancing(product.contado, selectedMonths, customIni);
-          return `
-            <tr class="hover:bg-rose-50/40 transition">
-              <td class="px-4 py-3 align-top">
-                <span class="inline-block font-mono text-xs font-extrabold text-ceveco-dark bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md">
-                  ${escapeHtml(product.ref)}
-                </span>
-                <span class="block text-[10px] font-bold uppercase text-ceveco-red mt-1">${escapeHtml(product.marca)}</span>
-              </td>
-              <td class="px-4 py-3 align-top text-slate-700 leading-snug">
-                ${escapeHtml(product.detalle)}
-              </td>
-              <td class="px-4 py-3 align-top text-right">
-                <div class="text-xs font-semibold text-slate-600">Valor Financiación: <strong class="text-slate-900">${formatCOP(product.contado)}</strong></div>
-                <div class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-900">
-                  <span>Credicontado (÷ 3):</span>
-                  <span>3 × ${formatCOP(fin.credicontadoInstallment)}</span>
-                </div>
-                <div class="mt-1.5 flex items-center justify-end gap-1">
-                  <span class="text-[10px] text-slate-500 font-semibold">${fin.isCustomDownPayment ? 'Ini. Editada:' : 'Ini. 20%:'}</span>
-                  <input
-                    type="text"
-                    inputmode="numeric"
-                    value="${fin.downPayment}"
-                    onchange="updateCustomDownPayment('${product.id}', this.value)"
-                    title="Edita la cuota inicial para recalcular la cuota"
-                    class="w-24 px-1.5 py-0.5 text-right text-xs font-bold bg-white border ${fin.isCustomDownPayment ? 'border-amber-400 text-amber-800' : 'border-slate-300 text-slate-800'} rounded focus:outline-none focus:ring-1 focus:ring-ceveco-red"
-                  />
-                  ${fin.isCustomDownPayment ? `<button onclick="resetCustomDownPayment('${product.id}')" title="Volver al 20%" class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">20%</button>` : ''}
-                </div>
-                <div class="text-[10px] text-slate-500 mt-0.5">Saldo a financiar: <strong class="text-slate-700">${formatCOP(fin.financedBalance)}</strong></div>
-                <div class="text-sm font-extrabold text-ceveco-red mt-0.5">${formatCOP(fin.monthlyInstallment)}<span class="text-[11px] font-normal text-slate-500"> /mes</span></div>
-              </td>
-              <td class="px-4 py-3 align-top text-right">
-                <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-extrabold text-sm">
-                  ${formatCOP(product.promocion)}
-                </span>
-              </td>
-              <td class="px-4 py-3 align-top text-center">
-                <div class="flex items-center justify-center gap-1.5">
-                  <button onclick="openDetailModal('${product.id}')" title="Ver tabla 3 a 18 meses" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                  </button>
-                  <button onclick="copyProductQuote('${product.id}')" title="Copiar cotización" class="p-2 rounded-lg bg-ceveco-navy hover:bg-ceveco-red text-white transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
-                    </svg>
-                  </button>
-                </div>
-              </td>
-            </tr>
-          `;
-        }).join('');
-        return;
-      }
-
-      tableWrapper.classList.add('hidden');
-      grid.classList.remove('hidden');
-
-      grid.innerHTML = filtered.map(product => {
-        const customIni = Object.prototype.hasOwnProperty.call(customDownPayments, product.id) ? customDownPayments[product.id] : null;
-        const fin = calculateFinancing(product.contado, selectedMonths, customIni);
-        const savings = product.contado - product.promocion;
-
-        return `
-          <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-ceveco-red/50 transition-all flex flex-col justify-between overflow-hidden">
-            <div class="p-4 sm:p-5 pb-3">
-              <!-- Encabezado Marca y Referencia (Columna 1 exacta del PDF) -->
-              <div class="flex flex-wrap items-start justify-between gap-1.5 mb-2.5">
-                <span class="px-2.5 py-0.5 rounded-lg bg-ceveco-navy text-white text-[11px] font-extrabold tracking-wide uppercase shrink-0">
-                  ${escapeHtml(product.marca)}
-                </span>
-                <span class="text-[11px] font-mono font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md break-words whitespace-normal leading-snug" title="Referencia PDF: ${escapeHtml(product.ref)}">
-                  REF: ${escapeHtml(product.ref)}
-                </span>
-              </div>
-
-              <!-- Descripción del Producto (Columna 2 del PDF) -->
-              <h3 class="text-sm font-semibold text-slate-800 leading-snug line-clamp-3 min-h-[3.5rem]" title="${escapeHtml(product.detalle)}">
-                ${escapeHtml(product.detalle)}
-              </h3>
-              <span class="inline-block mt-2 text-[11px] font-medium text-slate-400">
-                ${escapeHtml(product.categoria)}
-              </span>
-            </div>
-
-            <!-- Bloque de Precios: Columna 4 (Promoción), Credicontado (÷ 3) y Columna 3 (Crédito) -->
-            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 space-y-2.5 sm:space-y-3">
-              <!-- Columna 4: Precio Especial Contado -->
-              <div class="p-3 rounded-xl bg-emerald-50/90 border border-emerald-200/90 flex items-center justify-between gap-2">
-                <div>
-                  <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">
-                    Precio Especial Contado
-                  </span>
-                  <span class="text-lg sm:text-xl font-extrabold text-emerald-700 tracking-tight">
-                    ${formatCOP(product.promocion)}
-                  </span>
-                </div>
-                ${savings > 0 ? `
-                  <span class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold shrink-0">
-                    Ahorras ${formatCOP(savings)}
-                  </span>
-                ` : ''}
-              </div>
-
-              <!-- Columna 3: Valor Financiación + Credicontado (÷ 3) + Crédito 20% -->
-              <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
-                <div class="flex items-center justify-between text-xs bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/80">
-                  <span class="text-slate-600 font-semibold">Valor Financiación (Lista):</span>
-                  <span class="font-extrabold text-ceveco-dark">${formatCOP(product.contado)}</span>
-                </div>
-
-                <!-- Ítem Credicontado (Valor Financiación ÷ 3) -->
-                <div class="flex items-center justify-between text-xs bg-gradient-to-r from-amber-50 to-orange-50 px-2.5 py-2 rounded-lg border border-amber-200/90">
-                  <div>
-                    <span class="block text-[10px] font-extrabold uppercase tracking-wide text-amber-800">Credicontado (÷ 3)</span>
-                    <span class="text-[10px] text-amber-700 font-medium">3 cuotas sin recargo adicional</span>
+        if (grid) grid.classList.add('hidden');
+        if (tableWrap) tableWrap.classList.remove('hidden');
+        if (tableBody) {
+          tableBody.innerHTML = filtered.map(product => {
+            const customIni = Object.prototype.hasOwnProperty.call(customDownPayments, product.id) ? customDownPayments[product.id] : null;
+            const fin = calculateFinancing(product.contado, selectedMonths, customIni);
+            const savings = Math.max(0, product.contado - product.promocion);
+            return `
+              <tr class="hover:bg-rose-50/40 transition">
+                <td class="px-4 py-3 align-top">
+                  <div class="flex flex-wrap items-center gap-1 mb-1">
+                    <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider bg-ceveco-dark text-white rounded">
+                      ${escapeHtml(product.marca)}
+                    </span>
+                    ${isOwnerMode ? `
+                      <button type="button" onclick="openEditProductModal('${product.id}')" title="Editar referencia o datos" class="px-1.5 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10px] font-bold transition">
+                        Editar
+                      </button>
+                    ` : ''}
                   </div>
-                  <span class="text-sm font-extrabold text-amber-900">
-                    3 × ${formatCOP(fin.credicontadoInstallment)}
-                  </span>
-                </div>
-
-                <div class="flex items-center justify-between gap-2 text-xs pt-0.5">
-                  <label for="ini-input-${product.id}" class="text-slate-600 font-semibold flex items-center gap-1">
-                    <span>${fin.isCustomDownPayment ? 'Cuota Inicial (Editada):' : 'Cuota Inicial (20%):'}</span>
-                  </label>
-                  <div class="flex items-center gap-1">
-                    <span class="text-slate-400 font-bold">$</span>
+                  <div class="font-mono text-xs font-extrabold text-ceveco-red break-all">
+                    ${escapeHtml(product.ref)}
+                  </div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(product.categoria)}</div>
+                </td>
+                <td class="px-4 py-3 align-top text-slate-700 leading-snug">
+                  ${escapeHtml(product.detalle)}
+                </td>
+                <td class="px-4 py-3 align-top text-right">
+                  <div class="text-xs font-bold text-slate-700">${formatCOP(product.contado)}</div>
+                  <div class="inline-block mt-1 px-2 py-0.5 rounded bg-amber-50 border border-amber-200 text-[11px] font-extrabold text-amber-900">
+                    Credicontado: 3 × ${formatCOP(fin.credicontadoInstallment)}
+                  </div>
+                  <div class="flex items-center justify-end gap-1 mt-1 text-[11px] text-slate-600">
+                    <span>${fin.isCustomDownPayment ? 'Ini. editada:' : 'Ini. 20%:'}</span>
                     <input
-                      id="ini-input-${product.id}"
                       type="text"
                       inputmode="numeric"
                       value="${fin.downPayment.toLocaleString('es-CO')}"
                       onchange="updateCustomDownPayment('${product.id}', this.value)"
-                      title="Puedes editar el valor de la cuota inicial"
-                      class="w-24 sm:w-28 px-2 py-1 text-right font-extrabold text-xs rounded-lg border ${fin.isCustomDownPayment ? 'bg-amber-50 border-amber-400 text-amber-900' : 'bg-white border-slate-300 text-slate-900'} focus:outline-none focus:ring-2 focus:ring-ceveco-red"
+                      class="w-24 px-1.5 py-0.5 text-right font-bold rounded border ${fin.isCustomDownPayment ? 'bg-amber-50 border-amber-400 text-amber-900' : 'bg-white border-slate-300 text-slate-800'} focus:outline-none focus:ring-1 focus:ring-ceveco-red"
                     />
-                    ${fin.isCustomDownPayment ? `
-                      <button type="button" onclick="resetCustomDownPayment('${product.id}')" title="Restaurar inicial del 20%" class="px-1.5 py-1 rounded-md bg-amber-200 hover:bg-amber-300 text-amber-900 text-[10px] font-extrabold transition">
-                        20%
+                    ${fin.isCustomDownPayment ? `<button type="button" onclick="resetCustomDownPayment('${product.id}')" title="Volver al 20%" class="px-1 py-0.5 rounded bg-amber-200 text-amber-900 text-[9px] font-bold">20%</button>` : ''}
+                  </div>
+                  <div class="text-xs font-extrabold text-ceveco-red mt-0.5">
+                    ${selectedMonths} cuotas: ${formatCOP(fin.monthlyInstallment)}/mes
+                  </div>
+                </td>
+                <td class="px-4 py-3 align-top text-right">
+                  <div class="text-sm font-extrabold text-emerald-700">${formatCOP(product.promocion)}</div>
+                  ${savings > 0 ? `<span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Ahorras ${formatCOP(savings)}</span>` : ''}
+                </td>
+                <td class="px-4 py-3 align-top text-center">
+                  <div class="flex flex-col gap-1.5">
+                    <button onclick="copyProductQuote('${product.id}')" class="px-2.5 py-1.5 rounded-lg bg-ceveco-navy hover:bg-ceveco-red text-white text-[11px] font-bold transition">
+                      Cotizar
+                    </button>
+                    <button onclick="openDetailModal('${product.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-semibold transition">
+                      3-18m
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+        return;
+      }
+
+      if (tableWrap) tableWrap.classList.add('hidden');
+      if (grid) {
+        grid.classList.remove('hidden');
+        grid.innerHTML = filtered.map(product => {
+          const customIni = Object.prototype.hasOwnProperty.call(customDownPayments, product.id) ? customDownPayments[product.id] : null;
+          const fin = calculateFinancing(product.contado, selectedMonths, customIni);
+          const savings = Math.max(0, product.contado - product.promocion);
+
+          return `
+            <article class="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-xl hover:border-ceveco-red/40 transition-all duration-200 flex flex-col justify-between overflow-hidden group">
+              <div class="p-4 sm:p-5 pb-3">
+                <div class="flex items-start justify-between gap-2 mb-2.5">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider bg-ceveco-dark text-white rounded-lg shadow-2xs">
+                      ${escapeHtml(product.marca)}
+                    </span>
+                    <span class="px-2 py-0.5 text-[11px] font-semibold bg-slate-100 text-slate-600 rounded-md">
+                      ${escapeHtml(product.categoria)}
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${isOwnerMode ? `
+                      <button type="button" onclick="openEditProductModal('${product.id}')" title="Editar referencia o datos del producto" class="px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[11px] font-extrabold transition flex items-center gap-1">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                        </svg>
+                        <span>Editar</span>
                       </button>
                     ` : ''}
-                  </div>
-                </div>
-                <div class="pt-2 border-t border-slate-200 flex items-baseline justify-between gap-2">
-                  <div>
-                    <span class="block text-[11px] font-bold uppercase text-ceveco-navy">
-                      Crédito ${selectedMonths} Cuotas de
+                    <span class="text-xs font-mono font-extrabold text-ceveco-red bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200/80">
+                      REF: ${escapeHtml(product.ref)}
                     </span>
-                    <span class="text-[11px] font-semibold text-slate-600">Saldo: <strong>${formatCOP(fin.financedBalance)}</strong></span>
                   </div>
-                  <span class="text-base sm:text-lg font-extrabold text-ceveco-red">
-                    ${formatCOP(fin.monthlyInstallment)}<span class="text-xs font-semibold text-rose-600">/mes</span>
-                  </span>
+                </div>
+
+                <!-- Descripción del Producto (Columna 2 del PDF) -->
+                <h3 class="text-sm sm:text-[15px] font-semibold text-slate-800 leading-snug line-clamp-3 min-h-[3.5rem]" title="${escapeHtml(product.detalle)}">
+                  ${escapeHtml(product.detalle)}
+                </h3>
+              </div>
+
+              <!-- Bloque de Precios: Columna 4 (Promoción), Credicontado (÷ 3) y Columna 3 (Crédito) -->
+              <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 space-y-2.5 sm:space-y-3">
+                <!-- Precio Especial de Contado (Columna 4) -->
+                <div class="flex items-center justify-between p-2.5 sm:p-3 rounded-xl bg-emerald-50/90 border border-emerald-200/80">
+                  <div>
+                    <span class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-700">Precio Especial Contado</span>
+                    ${savings > 0 ? `<span class="text-[11px] font-semibold text-emerald-600">Ahorras ${formatCOP(savings)}</span>` : '<span class="text-[11px] text-emerald-600">Precio directo</span>'}
+                  </div>
+                  <span class="text-lg sm:text-xl font-extrabold text-emerald-700 tracking-tight">${formatCOP(product.promocion)}</span>
+                </div>
+
+                <!-- Opción Credicontado (Columna 3 ÷ 3) -->
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-amber-50/90 border border-amber-200/90">
+                  <div>
+                    <span class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-amber-800">Credicontado (÷ 3)</span>
+                    <span class="text-[11px] text-amber-700">3 cuotas iguales sin interés</span>
+                  </div>
+                  <span class="text-sm sm:text-base font-extrabold text-amber-900">${formatCOP(fin.credicontadoInstallment)}</span>
+                </div>
+
+                <!-- Plan Crédito (Columna 3 con 20% Inicial) -->
+                <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
+                  <div class="flex items-center justify-between text-xs text-slate-500">
+                    <span>Valor Financiación (Lista):</span>
+                    <span class="font-bold text-slate-700">${formatCOP(product.contado)}</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 text-xs text-slate-600">
+                    <div class="flex items-center gap-1">
+                      <span>${fin.isCustomDownPayment ? 'Cuota Inicial (editada):' : 'Cuota Inicial (20%):'}</span>
+                      ${fin.isCustomDownPayment ? `<button type="button" onclick="resetCustomDownPayment('${product.id}')" title="Restaurar al 20%" class="px-1.5 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-amber-800 text-[10px] font-bold transition">20%</button>` : ''}
+                    </div>
+                    <div class="relative w-32 sm:w-36">
+                      <span class="absolute inset-y-0 left-2 flex items-center text-[11px] font-bold text-slate-400 pointer-events-none">$</span>
+                      <input
+                        type="text"
+                        inputmode="numeric"
+                        aria-label="Editar cuota inicial"
+                        value="${fin.downPayment.toLocaleString('es-CO')}"
+                        onchange="updateCustomDownPayment('${product.id}', this.value)"
+                        onkeydown="if(event.key==='Enter'){this.blur();}"
+                        class="w-full pl-5 pr-2 py-1 text-right text-xs font-bold rounded-lg border ${fin.isCustomDownPayment ? 'bg-amber-50 border-amber-400 text-amber-900' : 'bg-white border-slate-300 text-slate-800'} focus:outline-none focus:ring-2 focus:ring-ceveco-red"
+                      />
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between text-xs text-slate-500 pb-1.5 border-b border-slate-200">
+                    <span>Saldo a Financiar:</span>
+                    <span class="font-semibold text-slate-700">${formatCOP(fin.financedBalance)}</span>
+                  </div>
+
+                  <!-- Cuota Mensual Destacada -->
+                  <div class="pt-1 flex items-center justify-between">
+                    <div>
+                      <span class="block text-[11px] font-extrabold uppercase tracking-wider text-ceveco-red">${selectedMonths} Cuotas Mensuales</span>
+                      <span class="text-[10px] text-slate-400">Factor ${fin.factor} · Redondeado</span>
+                    </div>
+                    <span class="text-xl sm:text-2xl font-extrabold text-ceveco-red tracking-tight">
+                      ${formatCOP(fin.monthlyInstallment)}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="grid grid-cols-2 gap-2 pt-0.5">
+                  <button onclick="openDetailModal('${product.id}')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-ceveco-navy text-xs font-bold transition flex items-center justify-center gap-1.5">
+                    <svg class="w-4 h-4 text-ceveco-navy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span>Ver 3 a 18m</span>
+                  </button>
+                  <button onclick="copyProductQuote('${product.id}')" class="py-2.5 px-3 rounded-xl bg-ceveco-navy hover:bg-ceveco-red text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                    </svg>
+                    <span>Copiar Cotización</span>
+                  </button>
                 </div>
               </div>
-
-              <!-- Botones de Acción -->
-              <div class="grid grid-cols-2 gap-2 pt-0.5">
-                <button 
-                  onclick="openDetailModal('${product.id}')" 
-                  class="py-2.5 px-2.5 sm:px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-ceveco-navy text-xs font-bold transition flex items-center justify-center gap-1.5"
-                >
-                  <svg class="w-4 h-4 text-ceveco-red shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                  <span>3 a 18 Cuotas</span>
-                </button>
-
-                <button 
-                  onclick="copyProductQuote('${product.id}')" 
-                  class="py-2.5 px-2.5 sm:px-3 rounded-xl bg-ceveco-navy hover:bg-ceveco-red text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm"
-                >
-                  <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-                  </svg>
-                  <span>Cotizar</span>
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
+            </article>
+          `;
+        }).join('');
+      }
     }
 
     function escapeHtml(str) {
@@ -1923,20 +2044,22 @@
     }
 
     // =========================================================================
-    // 8. INTERACCIONES DEL SIMULADOR Y FILTROS
+    // 8. CONTROLES DE SIMULACIÓN Y FILTROS
     // =========================================================================
     function setMonths(months) {
       selectedMonths = parseInt(months, 10);
+      const factor = FINANCING_FACTORS[selectedMonths];
+
       document.getElementById('monthsSlider').value = selectedMonths;
-      document.getElementById('selectedMonthsDisplay').textContent = `${selectedMonths} meses`;
-      document.getElementById('selectedFactorDisplay').textContent = FINANCING_FACTORS[selectedMonths];
+      document.getElementById('selectedMonthsDisplay').textContent = `${selectedMonths} ${selectedMonths === 1 ? 'mes' : 'meses'}`;
+      document.getElementById('selectedFactorDisplay').textContent = factor;
 
       document.querySelectorAll('.month-quick-btn').forEach(btn => {
-        const btnVal = parseInt(btn.getAttribute('data-month-btn'), 10);
-        if (btnVal === selectedMonths) {
-          btn.className = 'month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-ceveco-red text-white shadow transition';
+        const m = parseInt(btn.getAttribute('data-month-btn'), 10);
+        if (m === selectedMonths) {
+          btn.className = 'month-quick-btn py-2 sm:py-1.5 rounded-lg text-xs font-bold bg-ceveco-red text-white shadow transition';
         } else {
-          btn.className = 'month-quick-btn py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition';
+          btn.className = 'month-quick-btn py-2 sm:py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 transition';
         }
       });
 
@@ -1955,18 +2078,17 @@
       input.value = '';
       document.getElementById('clearSearchBtn').classList.add('hidden');
       renderProducts();
+      input.focus();
     }
 
     function resetAllFilters() {
       selectedBrand = 'TODAS';
-      selectedCategory = 'TODAS';
       selectedPriceRange = 'TODOS';
       promoOnly = false;
       searchQuery = '';
       sortBy = 'DEFAULT';
       document.getElementById('searchInput').value = '';
       document.getElementById('clearSearchBtn').classList.add('hidden');
-      document.getElementById('categorySelect').value = 'TODAS';
       const priceSel = document.getElementById('priceRangeSelect');
       if (priceSel) priceSel.value = 'TODOS';
       const promoChk = document.getElementById('promoOnlyCheckbox');
@@ -2141,17 +2263,24 @@
       const brandInput = document.getElementById('importBrandInput');
       const catSelect = document.getElementById('importCategorySelect');
       const upperName = file.name.toUpperCase();
-      const knownBrands = ['SUZUKI', 'CHALLENGER', 'COMODISIMOS', 'KALLEY', 'EINHELL', 'HACEB', 'HONDA', 'HYUNDAI', 'INDUCOL', 'INVAL', 'LG', 'SAMSUNG', 'WHIRLPOOL', 'MABE', 'YAMAHA', 'BAJAJ', 'AKT', 'HERO', 'VICTORY', 'TVS', 'KAWASAKI', 'AUTECO'];
-      if (!brandInput.value.trim()) {
-        for (const b of knownBrands) {
-          if (upperName.includes(b)) {
-            brandInput.value = b;
-            break;
-          }
+      const knownBrands = ['MAXIMUEBLES', 'LYL SOUND', 'SUZUKI', 'CHALLENGER', 'COMODISIMOS', 'KALLEY', 'EINHELL', 'HACEB', 'HONDA', 'HYUNDAI', 'INDUCOL', 'INVAL', 'LG', 'SAMSUNG', 'WHIRLPOOL', 'MABE', 'YAMAHA', 'BAJAJ', 'AKT', 'HERO', 'VICTORY', 'TVS', 'KAWASAKI', 'AUTECO'];
+      let detectedFromFile = '';
+      for (const b of knownBrands) {
+        if (upperName.includes(b)) {
+          detectedFromFile = b;
+          break;
         }
       }
-      if (['SUZUKI', 'HONDA', 'YAMAHA', 'BAJAJ', 'AKT', 'HERO', 'VICTORY', 'TVS', 'KAWASAKI', 'AUTECO'].includes(brandInput.value.trim().toUpperCase())) {
+      if (detectedFromFile) {
+        brandInput.value = detectedFromFile;
+      }
+      const activeBrandUpper = brandInput.value.trim().toUpperCase();
+      if (['SUZUKI', 'HONDA', 'YAMAHA', 'BAJAJ', 'AKT', 'HERO', 'VICTORY', 'TVS', 'KAWASAKI', 'AUTECO'].includes(activeBrandUpper)) {
         catSelect.value = 'Motos';
+      } else if (['MAXIMUEBLES', 'COMODISIMOS', 'INVAL'].includes(activeBrandUpper)) {
+        catSelect.value = 'Colchones y Muebles';
+      } else if (['LYL SOUND'].includes(activeBrandUpper)) {
+        catSelect.value = 'Herramientas y Audio';
       }
 
       if (file.name.toLowerCase().endsWith('.pdf')) {
@@ -2368,13 +2497,17 @@
             }
           }
           if (!ref) ref = 'SIN-REF';
-          if (!detalle || detalle.length < 2) detalle = `${brand} ${ref}`;
+          const autoGeneratedDetail = !detalle || detalle.length < 2;
+          if (autoGeneratedDetail) detalle = `${brand} ${ref}`;
 
           let detectedCat = defaultCategory;
           const dUp = `${ref} ${detalle}`.toUpperCase();
           const motoBrands = ['SUZUKI', 'HONDA', 'YAMAHA', 'BAJAJ', 'AKT', 'HERO', 'VICTORY', 'TVS', 'KAWASAKI', 'AUTECO'];
+          const furnitureBrands = ['MAXIMUEBLES', 'COMODISIMOS', 'INVAL'];
           if (defaultCategory === 'Motos' || motoBrands.includes(brand) || dUp.includes('MOTOCICLETA') || dUp.includes('SCOOTER') || dUp.includes('VSTROM') || dUp.includes('V-STROM') || dUp.includes('GIXXER') || dUp.includes('GSX')) {
             detectedCat = 'Motos';
+          } else if (furnitureBrands.includes(brand) || dUp.includes('SOMIER') || dUp.includes('BASE CAMA') || dUp.includes('COLCHON') || dUp.includes('COLCHÓN') || dUp.includes('ARMARIO') || dUp.includes('CAMA') || dUp.includes('COMEDOR') || dUp.includes('SALA')) {
+            detectedCat = 'Colchones y Muebles';
           } else if (dUp.includes('TELEVISOR') || dUp.includes('TV ') || dUp.includes('QLED') || dUp.includes('PROYECTOR')) {
             detectedCat = 'Televisores';
           } else if (dUp.includes('NEVERA') || dUp.includes('CONGELADOR') || dUp.includes('NEVECON') || dUp.includes('MINIBAR') || dUp.includes('VITRINA')) {
@@ -2383,8 +2516,6 @@
             detectedCat = 'Lavadoras';
           } else if (dUp.includes('ESTUFA') || dUp.includes('CAMPANA') || dUp.includes('CUBIERTA') || dUp.includes('CALENTADOR') || dUp.includes('MICROONDAS') || dUp.includes('AIRE')) {
             detectedCat = 'Estufas y Hogar';
-          } else if (dUp.includes('COLCHON') || dUp.includes('COLCHÓN') || dUp.includes('ARMARIO') || dUp.includes('CAMA')) {
-            detectedCat = 'Colchones y Muebles';
           }
 
           parsedItems.push({
@@ -2393,6 +2524,7 @@
             marca: brand,
             categoria: detectedCat,
             detalle,
+            _autoDetalle: autoGeneratedDetail,
             contado: Math.max(contado, promocion),
             promocion: Math.min(contado, promocion),
             sourceFile: currentUploadedFileName || `Importación ${brand}`
@@ -2479,13 +2611,17 @@
           }
 
           if (!ref) ref = 'SIN-REF';
-          if (!detalle || detalle.length < 2) detalle = `${brand} ${ref}`;
+          const autoGeneratedDetail = !detalle || detalle.length < 2;
+          if (autoGeneratedDetail) detalle = `${brand} ${ref}`;
 
           let detectedCat = defaultCategory;
           const dUp = `${ref} ${detalle}`.toUpperCase();
           const motoBrands = ['SUZUKI', 'HONDA', 'YAMAHA', 'BAJAJ', 'AKT', 'HERO', 'VICTORY', 'TVS', 'KAWASAKI', 'AUTECO'];
+          const furnitureBrands = ['MAXIMUEBLES', 'COMODISIMOS', 'INVAL'];
           if (defaultCategory === 'Motos' || motoBrands.includes(brand) || dUp.includes('MOTOCICLETA') || dUp.includes('SCOOTER') || dUp.includes('VSTROM') || dUp.includes('V-STROM') || dUp.includes('GIXXER') || dUp.includes('GSX')) {
             detectedCat = 'Motos';
+          } else if (furnitureBrands.includes(brand) || dUp.includes('SOMIER') || dUp.includes('BASE CAMA') || dUp.includes('COLCHON') || dUp.includes('COLCHÓN') || dUp.includes('ARMARIO') || dUp.includes('CAMA') || dUp.includes('COMEDOR') || dUp.includes('SALA')) {
+            detectedCat = 'Colchones y Muebles';
           } else if (dUp.includes('TELEVISOR') || dUp.includes('TV ') || dUp.includes('QLED') || dUp.includes('PROYECTOR')) {
             detectedCat = 'Televisores';
           } else if (dUp.includes('NEVERA') || dUp.includes('CONGELADOR') || dUp.includes('NEVECON') || dUp.includes('MINIBAR') || dUp.includes('VITRINA')) {
@@ -2494,8 +2630,6 @@
             detectedCat = 'Lavadoras';
           } else if (dUp.includes('ESTUFA') || dUp.includes('CAMPANA') || dUp.includes('CUBIERTA') || dUp.includes('CALENTADOR') || dUp.includes('MICROONDAS') || dUp.includes('AIRE')) {
             detectedCat = 'Estufas y Hogar';
-          } else if (dUp.includes('COLCHON') || dUp.includes('COLCHÓN') || dUp.includes('ARMARIO') || dUp.includes('CAMA')) {
-            detectedCat = 'Colchones y Muebles';
           }
 
           parsedItems.push({
@@ -2504,6 +2638,7 @@
             marca: brand,
             categoria: detectedCat,
             detalle,
+            _autoDetalle: autoGeneratedDetail,
             contado: Math.max(contado, promocion),
             promocion: Math.min(contado, promocion),
             sourceFile: currentUploadedFileName || `Importación ${brand}`
@@ -2559,12 +2694,91 @@
       if (pendingImportList.length === 0) return;
       const brandVal = (document.getElementById('importBrandInput').value || '').trim().toUpperCase();
       const catVal = document.getElementById('importCategorySelect').value;
-      pendingImportList = pendingImportList.map(item => ({
-        ...item,
-        marca: brandVal || item.marca,
-        categoria: catVal || item.categoria
-      }));
+      pendingImportList = pendingImportList.map(item => {
+        const nextBrand = brandVal || item.marca;
+        let nextDetalle = item.detalle;
+        if (item._autoDetalle && nextBrand) {
+          nextDetalle = `${nextBrand} ${item.ref}`;
+        } else if (item.marca && nextBrand && nextDetalle.toUpperCase().startsWith(item.marca.toUpperCase() + ' ')) {
+          nextDetalle = `${nextBrand} ${nextDetalle.slice(item.marca.length + 1)}`;
+        }
+        return {
+          ...item,
+          marca: nextBrand,
+          detalle: nextDetalle,
+          categoria: catVal || item.categoria
+        };
+      });
       renderPreviewTable();
+    }
+
+    function openEditProductModal(productId) {
+      if (!isOwnerMode) {
+        openOwnerLoginModal();
+        return;
+      }
+      const p = products.find(item => item.id === productId);
+      if (!p) return;
+      document.getElementById('editProdId').value = p.id;
+      document.getElementById('editProdBrand').value = p.marca || '';
+      document.getElementById('editProdCategory').value = p.categoria || '';
+      document.getElementById('editProdRef').value = p.ref || '';
+      document.getElementById('editProdDetail').value = p.detalle || '';
+      document.getElementById('editProdContado').value = p.contado || 0;
+      document.getElementById('editProdPromo').value = p.promocion || 0;
+      document.getElementById('editProductModal').classList.remove('hidden');
+    }
+
+    function closeEditProductModal() {
+      document.getElementById('editProductModal').classList.add('hidden');
+    }
+
+    function saveEditedProduct(event) {
+      event.preventDefault();
+      if (!isOwnerMode) return;
+      const id = document.getElementById('editProdId').value;
+      const idx = products.findIndex(item => item.id === id);
+      if (idx === -1) return;
+
+      const marca = document.getElementById('editProdBrand').value.trim().toUpperCase();
+      const categoria = document.getElementById('editProdCategory').value.trim();
+      const ref = document.getElementById('editProdRef').value.trim();
+      const detalle = document.getElementById('editProdDetail').value.trim();
+      const contado = parseInt(document.getElementById('editProdContado').value, 10);
+      const promocion = parseInt(document.getElementById('editProdPromo').value, 10);
+
+      if (!marca || !categoria || !ref || !detalle || isNaN(contado) || isNaN(promocion)) return;
+
+      products[idx] = {
+        ...products[idx],
+        marca,
+        categoria,
+        ref,
+        detalle,
+        contado,
+        promocion
+      };
+
+      saveProducts();
+      populateFilters();
+      populateDeleteTargets();
+      renderProducts();
+      closeEditProductModal();
+      showToast(`Producto "${ref}" actualizado y publicado`, 'success');
+    }
+
+    function deleteSingleProductFromModal() {
+      if (!isOwnerMode) return;
+      const id = document.getElementById('editProdId').value;
+      const target = products.find(item => item.id === id);
+      if (!target) return;
+      products = products.filter(item => item.id !== id);
+      saveProducts();
+      populateFilters();
+      populateDeleteTargets();
+      renderProducts();
+      closeEditProductModal();
+      showToast(`Producto "${target.ref}" eliminado`, 'success');
     }
 
     function updatePendingItem(index, field, value) {
@@ -2853,11 +3067,6 @@
         } else {
           clearBtn.classList.add('hidden');
         }
-        renderProducts();
-      });
-
-      document.getElementById('categorySelect').addEventListener('change', (e) => {
-        selectedCategory = e.target.value;
         renderProducts();
       });
 
