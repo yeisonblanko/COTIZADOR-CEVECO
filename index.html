@@ -114,8 +114,17 @@
           </div>
         </div>
 
-        <!-- Acciones Principales (Solo visibles para el Propietario desbloqueado) -->
+        <!-- Acciones Principales -->
         <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <!-- Botón Carrito de Cotización Multi-Producto -->
+          <button id="headerCartBtn" onclick="openCartModal()" title="Ver carrito de cotización multi-producto" class="relative flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow-md shadow-emerald-950/40 border border-emerald-400/40 transition shrink-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span>Carrito</span>
+            <span id="cartCountBadge" class="px-1.5 py-0.2 rounded-full text-[11px] font-extrabold bg-white text-emerald-900">0</span>
+          </button>
+
           <button id="ownerShareBtn" onclick="openShareModal()" class="hidden flex-1 sm:flex-initial items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold border border-white/15 transition">
             <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
@@ -314,7 +323,7 @@
               <th class="px-4 py-3.5 font-extrabold">Col 2 · Detalle del Producto</th>
               <th class="px-4 py-3.5 font-extrabold text-right w-64">Col 3 · Crédito (<span class="table-months-label">12</span>m) & Credicontado</th>
               <th class="px-4 py-3.5 font-extrabold text-right w-44">Col 4 · Especial Contado</th>
-              <th class="px-4 py-3.5 font-extrabold text-center w-24">Cotizar</th>
+              <th class="px-4 py-3.5 font-extrabold text-center w-28">Cotizar</th>
             </tr>
           </thead>
           <tbody id="productsTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm">
@@ -338,6 +347,20 @@
       </button>
     </div>
   </main>
+
+  <!-- BARRA FLOTANTE INFERIOR DEL CARRITO (CUANDO HAY PRODUCTOS AGREGADOS) -->
+  <div id="floatingCartBar" class="hidden fixed bottom-4 left-3 right-3 sm:left-auto sm:right-6 z-30">
+    <button onclick="openCartModal()" class="w-full sm:w-auto flex items-center justify-between sm:justify-center gap-3 px-4 py-3 rounded-2xl bg-gradient-to-r from-ceveco-dark via-ceveco-navy to-ceveco-dark text-white shadow-2xl border-2 border-emerald-400 hover:scale-[1.01] transition">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-xl bg-emerald-500 text-white font-extrabold text-xs flex items-center justify-center shadow" id="floatingCartCount">0</span>
+        <div class="text-left">
+          <span class="block text-xs font-extrabold uppercase tracking-wider text-emerald-300">Cotización Multi-Producto</span>
+          <span class="block text-xs text-slate-200" id="floatingCartSummary">$0 · 12 cuotas</span>
+        </div>
+      </div>
+      <span class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold shrink-0">Ver Carrito →</span>
+    </button>
+  </div>
 
   <!-- MODAL 1: TABLA COMPLETA DE FINANCIACIÓN DEL PRODUCTO (3 A 18 MESES) -->
   <div id="detailModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
@@ -404,7 +427,10 @@
       </div>
 
       <!-- Footer Modal -->
-      <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+      <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-between gap-2">
+        <button id="modalAddToCartBtn" onclick="addCurrentModalProductToCart()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-xs transition flex items-center gap-1.5">
+          <span>+ Agregar al Carrito</span>
+        </button>
         <button onclick="closeDetailModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition">
           Cerrar
         </button>
@@ -424,7 +450,7 @@
             </svg>
             Actualizar Listas de Precios (PDF / Pegar Tabla)
           </h3>
-          <p class="text-xs text-slate-300">Sube tus archivos PDF de CEVECO o pega las filas para actualizar precios al instante en vivo.</p>
+          <p class="text-xs text-slate-300">Sube tus archivos PDF de CEVECO (de 1, 2 o más páginas) o pega las filas para actualizar precios al instante.</p>
         </div>
         <button onclick="closeAdminModal()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -482,8 +508,8 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                 </svg>
               </div>
-              <span class="text-sm font-bold text-sky-800">Haz clic aquí para seleccionar un archivo PDF o CSV</span>
-              <span class="text-xs text-slate-500 mt-1">Extraerá automáticamente: Col 1 (Ref) | Col 2 (Detalle) | Col 3 (Contado) | Col 4 (Promoción)</span>
+              <span class="text-sm font-bold text-sky-800">Haz clic aquí para seleccionar un archivo PDF (1 o varias hojas) o CSV</span>
+              <span class="text-xs text-slate-500 mt-1">Extraerá automáticamente todas las páginas: Col 1 (Ref) | Col 2 (Detalle) | Col 3 (Contado) | Col 4 (Promoción)</span>
             </label>
           </div>
 
@@ -504,6 +530,7 @@
               <div>
                 <h4 class="text-xs font-bold uppercase text-emerald-700">
                   Productos detectados listos para importar (<span id="previewCount">0</span>)
+                  <span id="previewPagesBadge" class="hidden ml-1.5 px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-extrabold"></span>
                 </h4>
                 <p class="text-[11px] text-slate-500">La Columna 1 (REF) se copió exactamente del PDF. Puedes editar cualquier celda si deseas.</p>
               </div>
@@ -884,6 +911,167 @@
     </div>
   </div>
 
+  <!-- MODAL 6: CARRITO DE COTIZACIÓN MULTI-PRODUCTO -->
+  <div id="cartModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[94vh] flex flex-col shadow-2xl overflow-hidden border border-slate-200">
+      <!-- Cabecera Carrito -->
+      <div class="bg-gradient-to-r from-ceveco-dark via-ceveco-navy to-ceveco-dark text-white px-4 sm:px-6 py-4 flex items-center justify-between gap-3 border-b-2 border-emerald-500">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center shadow shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold leading-tight">Carrito de Cotización Multi-Producto</h3>
+            <p class="text-[11px] sm:text-xs text-slate-300">Combina varios artículos y calcula un solo plan de financiación</p>
+          </div>
+        </div>
+        <button onclick="closeCartModal()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cuerpo Carrito -->
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-4">
+        <!-- Estado Carrito Vacío -->
+        <div id="cartEmptyState" class="text-center py-10 px-4 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+          </div>
+          <h4 class="text-base font-extrabold text-slate-800">Tu carrito de cotización está vacío</h4>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
+            Haz clic en el botón <strong class="text-emerald-700">+ Carrito</strong> en cualquier producto del catálogo para armar una cotización combinada.
+          </p>
+          <button onclick="closeCartModal()" class="mt-4 px-5 py-2.5 rounded-xl bg-ceveco-navy hover:bg-ceveco-red text-white text-xs sm:text-sm font-bold transition">
+            Explorar Catálogo
+          </button>
+        </div>
+
+        <!-- Contenido Activo del Carrito -->
+        <div id="cartContentWrapper" class="hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-ceveco-navy">
+              Productos Seleccionados (<span id="cartTotalUnitsLabel">0</span>)
+            </span>
+            <button type="button" onclick="clearCart()" class="text-xs font-bold text-rose-600 hover:text-rose-800 underline underline-offset-2">
+              Vaciar carrito
+            </button>
+          </div>
+
+          <!-- Lista de Ítems -->
+          <div id="cartItemsList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+            <!-- Renderizado dinámico -->
+          </div>
+
+          <!-- Selector de Plazo dentro del Carrito -->
+          <div class="p-3.5 rounded-2xl bg-ceveco-dark text-white flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Plazo de Financiación Consolidado</span>
+              <span class="text-xs text-slate-300">Aplica al saldo total del carrito (Factor: <strong id="cartFactorLabel" class="text-amber-300">101</strong>)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="cartMonthsSelect" class="text-xs font-bold text-slate-200">Plazo:</label>
+              <select id="cartMonthsSelect" onchange="setMonths(this.value)" class="px-3 py-1.5 rounded-xl bg-ceveco-red text-white text-xs sm:text-sm font-extrabold border border-white/20 focus:outline-none">
+                <option value="3">3 meses</option>
+                <option value="4">4 meses</option>
+                <option value="5">5 meses</option>
+                <option value="6">6 meses</option>
+                <option value="7">7 meses</option>
+                <option value="8">8 meses</option>
+                <option value="9">9 meses</option>
+                <option value="10">10 meses</option>
+                <option value="11">11 meses</option>
+                <option value="12" selected>12 meses</option>
+                <option value="13">13 meses</option>
+                <option value="14">14 meses</option>
+                <option value="15">15 meses</option>
+                <option value="16">16 meses</option>
+                <option value="17">17 meses</option>
+                <option value="18">18 meses</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Resumen Financiero Consolidado -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Opción 1: Contado Especial y Credicontado -->
+            <div class="p-3.5 rounded-2xl bg-emerald-50/90 border border-emerald-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold uppercase text-emerald-800">Total Especial Contado</span>
+                <span id="cartTotalPromo" class="text-lg sm:text-xl font-extrabold text-emerald-700">$0</span>
+              </div>
+              <div class="text-[11px] font-semibold text-emerald-700 flex justify-between border-b border-emerald-200/80 pb-2">
+                <span>Ahorro total vs lista:</span>
+                <span id="cartTotalSavings">$0</span>
+              </div>
+              <div class="pt-0.5 flex items-center justify-between">
+                <div>
+                  <span class="block text-[11px] font-extrabold uppercase text-amber-800">Credicontado (÷ 3)</span>
+                  <span class="text-[10px] text-amber-700">3 cuotas iguales sin interés</span>
+                </div>
+                <span id="cartCredicontado" class="text-sm sm:text-base font-extrabold text-amber-900">$0</span>
+              </div>
+            </div>
+
+            <!-- Opción 2: Crédito 20% Inicial Editable -->
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between text-xs text-slate-600">
+                <span>Subtotal Valor Financiación:</span>
+                <span id="cartTotalContado" class="font-extrabold text-slate-800">$0</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-xs text-slate-700">
+                <div class="flex items-center gap-1">
+                  <span id="cartDownPaymentLabel" class="font-semibold">Cuota Inicial (20%):</span>
+                  <button id="cartResetDownBtn" type="button" onclick="resetCartCustomDownPayment()" class="hidden px-1.5 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-amber-800 text-[10px] font-bold">20%</button>
+                </div>
+                <div class="relative w-32 sm:w-36">
+                  <span class="absolute inset-y-0 left-2 flex items-center text-[11px] font-bold text-slate-400 pointer-events-none">$</span>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    id="cartDownPaymentInput"
+                    onchange="updateCartCustomDownPayment(this.value)"
+                    onkeydown="if(event.key==='Enter'){this.blur();}"
+                    class="w-full pl-5 pr-2 py-1 text-right text-xs font-extrabold rounded-lg border bg-white border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-ceveco-red"
+                  />
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-xs text-slate-600 border-b border-slate-200 pb-1.5">
+                <span>Saldo Total a Financiar:</span>
+                <span id="cartFinancedBalance" class="font-bold text-slate-800">$0</span>
+              </div>
+              <div class="flex items-center justify-between pt-0.5">
+                <div>
+                  <span id="cartInstallmentTitle" class="block text-[11px] font-extrabold uppercase text-ceveco-red">12 Cuotas Mensuales</span>
+                  <span class="text-[10px] text-slate-400">Cuota consolidada redondeada</span>
+                </div>
+                <span id="cartMonthlyInstallment" class="text-xl sm:text-2xl font-extrabold text-ceveco-red tracking-tight">$0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Carrito -->
+      <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button onclick="closeCartModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold hover:bg-slate-100 transition">
+          Seguir Agregando
+        </button>
+        <button id="copyCartQuoteBtn" onclick="copyCartQuote()" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          <span>Copiar Cotización Completa (WhatsApp)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 1. TABLA OFICIAL DE FACTORES DE FINANCIACIÓN (3 A 18 CUOTAS)
@@ -1105,8 +1293,13 @@
     let viewMode = 'cards';
     let pendingImportList = [];
     let currentUploadedFileName = '';
+    let lastUploadedPdfPageCount = 0;
     let deleteConfirmArmed = false;
     let customDownPayments = {};
+
+    // Estado del Carrito Multi-Producto
+    let quoteCart = []; // [{ productId, qty }]
+    let cartCustomDownPayment = null;
 
     // Configuración automática de Firebase Cloud Firestore (Cotizador 20%)
     const DEFAULT_CLOUD_CONFIG = {
@@ -1306,7 +1499,7 @@
         toast.style.opacity = '0';
         toast.style.transform = 'translateY(8px)';
         setTimeout(() => toast.remove(), 300);
-      }, 3200);
+      }, 3400);
     }
 
     function applyBrandingUI() {
@@ -1515,6 +1708,7 @@
                 populateFilters();
                 renderProducts();
                 populateDeleteTargets();
+                updateCartUI();
               }
             } else {
               pushProductsToCloud(products, true);
@@ -1830,6 +2024,11 @@
       renderProducts();
     }
 
+    function getCartItemQty(productId) {
+      const item = quoteCart.find(c => c.productId === productId);
+      return item ? item.qty : 0;
+    }
+
     function renderProducts() {
       const filtered = getFilteredProducts();
       const grid = document.getElementById('productsGrid');
@@ -1864,6 +2063,7 @@
             const customIni = Object.prototype.hasOwnProperty.call(customDownPayments, product.id) ? customDownPayments[product.id] : null;
             const fin = calculateFinancing(product.contado, selectedMonths, customIni);
             const savings = Math.max(0, product.contado - product.promocion);
+            const inCartQty = getCartItemQty(product.id);
             return `
               <tr class="hover:bg-rose-50/40 transition">
                 <td class="px-4 py-3 align-top">
@@ -1911,6 +2111,9 @@
                 </td>
                 <td class="px-4 py-3 align-top text-center">
                   <div class="flex flex-col gap-1.5">
+                    <button onclick="addToCart('${product.id}')" class="px-2.5 py-1.5 rounded-lg ${inCartQty > 0 ? 'bg-emerald-700 text-white' : 'bg-emerald-600 hover:bg-emerald-700 text-white'} text-[11px] font-extrabold transition">
+                      ${inCartQty > 0 ? `+ Carrito (${inCartQty})` : '+ Carrito'}
+                    </button>
                     <button onclick="copyProductQuote('${product.id}')" class="px-2.5 py-1.5 rounded-lg bg-ceveco-navy hover:bg-ceveco-red text-white text-[11px] font-bold transition">
                       Cotizar
                     </button>
@@ -1933,6 +2136,7 @@
           const customIni = Object.prototype.hasOwnProperty.call(customDownPayments, product.id) ? customDownPayments[product.id] : null;
           const fin = calculateFinancing(product.contado, selectedMonths, customIni);
           const savings = Math.max(0, product.contado - product.promocion);
+          const inCartQty = getCartItemQty(product.id);
 
           return `
             <article class="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-xl hover:border-ceveco-red/40 transition-all duration-200 flex flex-col justify-between overflow-hidden group">
@@ -2029,18 +2233,24 @@
                 </div>
 
                 <!-- Botones de Acción -->
-                <div class="grid grid-cols-2 gap-2 pt-0.5">
-                  <button onclick="openDetailModal('${product.id}')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-ceveco-navy text-xs font-bold transition flex items-center justify-center gap-1.5">
-                    <svg class="w-4 h-4 text-ceveco-navy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+                  <button onclick="openDetailModal('${product.id}')" class="py-2.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-ceveco-navy text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1">
+                    <svg class="w-3.5 h-3.5 text-ceveco-navy shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                     </svg>
-                    <span>Ver 3 a 18m</span>
+                    <span>3 a 18m</span>
                   </button>
-                  <button onclick="copyProductQuote('${product.id}')" class="py-2.5 px-3 rounded-xl bg-ceveco-navy hover:bg-ceveco-red text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <button onclick="addToCart('${product.id}')" class="py-2.5 px-2 rounded-xl ${inCartQty > 0 ? 'bg-emerald-700 text-white' : 'bg-emerald-600 hover:bg-emerald-700 text-white'} text-[11px] sm:text-xs font-extrabold shadow-xs transition flex items-center justify-center gap-1">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span>${inCartQty > 0 ? `Carrito (${inCartQty})` : '+ Carrito'}</span>
+                  </button>
+                  <button onclick="copyProductQuote('${product.id}')" class="py-2.5 px-2 rounded-xl bg-ceveco-navy hover:bg-ceveco-red text-white text-[11px] sm:text-xs font-bold shadow-xs transition flex items-center justify-center gap-1">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
                     </svg>
-                    <span>Copiar Cotización</span>
+                    <span>Copiar</span>
                   </button>
                 </div>
               </div>
@@ -2069,6 +2279,11 @@
       document.getElementById('selectedMonthsDisplay').textContent = `${selectedMonths} ${selectedMonths === 1 ? 'mes' : 'meses'}`;
       document.getElementById('selectedFactorDisplay').textContent = factor;
 
+      const cartMonthsSel = document.getElementById('cartMonthsSelect');
+      if (cartMonthsSel) {
+        cartMonthsSel.value = String(selectedMonths);
+      }
+
       document.querySelectorAll('.month-quick-btn').forEach(btn => {
         const m = parseInt(btn.getAttribute('data-month-btn'), 10);
         if (m === selectedMonths) {
@@ -2079,6 +2294,7 @@
       });
 
       renderProducts();
+      updateCartUI();
     }
 
     function selectBrand(brand) {
@@ -2190,6 +2406,11 @@
       document.getElementById('detailModal').classList.remove('hidden');
     }
 
+    function addCurrentModalProductToCart() {
+      if (!currentModalProductId) return;
+      addToCart(currentModalProductId);
+    }
+
     function closeDetailModal() {
       currentModalProductId = null;
       document.getElementById('detailModal').classList.add('hidden');
@@ -2238,7 +2459,238 @@
     }
 
     // =========================================================================
-    // 10. MODAL DE ADMINISTRACIÓN E IMPORTACIÓN DESDE PDF / CSV
+    // 9B. CARRITO DE COTIZACIÓN MULTI-PRODUCTO
+    // =========================================================================
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = quoteCart.find(item => item.productId === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        quoteCart.push({ productId, qty: 1 });
+      }
+      updateCartUI();
+      renderProducts();
+      showToast(`"${product.ref}" agregado al carrito`, 'success');
+    }
+
+    function updateCartItemQty(productId, delta) {
+      const idx = quoteCart.findIndex(item => item.productId === productId);
+      if (idx === -1) return;
+      quoteCart[idx].qty += delta;
+      if (quoteCart[idx].qty <= 0) {
+        quoteCart.splice(idx, 1);
+      }
+      if (quoteCart.length === 0) {
+        cartCustomDownPayment = null;
+      }
+      updateCartUI();
+      renderProducts();
+    }
+
+    function removeFromCart(productId) {
+      quoteCart = quoteCart.filter(item => item.productId !== productId);
+      if (quoteCart.length === 0) {
+        cartCustomDownPayment = null;
+      }
+      updateCartUI();
+      renderProducts();
+    }
+
+    function clearCart() {
+      quoteCart = [];
+      cartCustomDownPayment = null;
+      updateCartUI();
+      renderProducts();
+      showToast('Carrito vaciado', 'info');
+    }
+
+    function updateCartCustomDownPayment(rawValue) {
+      const cleaned = String(rawValue || '').replace(/[^0-9]/g, '');
+      if (cleaned === '') {
+        cartCustomDownPayment = null;
+      } else {
+        cartCustomDownPayment = parseInt(cleaned, 10);
+      }
+      updateCartUI();
+    }
+
+    function resetCartCustomDownPayment() {
+      cartCustomDownPayment = null;
+      updateCartUI();
+    }
+
+    function getCartTotals() {
+      let totalUnits = 0;
+      let totalContado = 0;
+      let totalPromo = 0;
+      const validItems = [];
+
+      for (const entry of quoteCart) {
+        const prod = products.find(p => p.id === entry.productId);
+        if (!prod) continue;
+        const qty = Math.max(1, entry.qty);
+        totalUnits += qty;
+        totalContado += Number(prod.contado || 0) * qty;
+        totalPromo += Number(prod.promocion || 0) * qty;
+        validItems.push({ product: prod, qty });
+      }
+
+      const fin = calculateFinancing(totalContado, selectedMonths, cartCustomDownPayment);
+      const totalSavings = Math.max(0, totalContado - totalPromo);
+
+      return {
+        validItems,
+        totalUnits,
+        totalContado,
+        totalPromo,
+        totalSavings,
+        fin
+      };
+    }
+
+    function updateCartUI() {
+      const { validItems, totalUnits, totalContado, totalPromo, totalSavings, fin } = getCartTotals();
+
+      const headerBadge = document.getElementById('cartCountBadge');
+      if (headerBadge) headerBadge.textContent = totalUnits;
+
+      const floatingBar = document.getElementById('floatingCartBar');
+      const floatingCount = document.getElementById('floatingCartCount');
+      const floatingSummary = document.getElementById('floatingCartSummary');
+      if (floatingBar) {
+        if (totalUnits > 0) {
+          floatingBar.classList.remove('hidden');
+          if (floatingCount) floatingCount.textContent = totalUnits;
+          if (floatingSummary) {
+            floatingSummary.textContent = `Contado: ${formatCOP(totalPromo)} · ${selectedMonths} cuotas de ${formatCOP(fin.monthlyInstallment)}`;
+          }
+        } else {
+          floatingBar.classList.add('hidden');
+        }
+      }
+
+      const emptyState = document.getElementById('cartEmptyState');
+      const contentWrapper = document.getElementById('cartContentWrapper');
+      const copyBtn = document.getElementById('copyCartQuoteBtn');
+
+      if (validItems.length === 0) {
+        if (emptyState) emptyState.classList.remove('hidden');
+        if (contentWrapper) contentWrapper.classList.add('hidden');
+        if (copyBtn) { copyBtn.classList.add('hidden'); copyBtn.classList.remove('flex'); }
+        return;
+      }
+
+      if (emptyState) emptyState.classList.add('hidden');
+      if (contentWrapper) contentWrapper.classList.remove('hidden');
+      if (copyBtn) { copyBtn.classList.remove('hidden'); copyBtn.classList.add('flex'); }
+
+      document.getElementById('cartTotalUnitsLabel').textContent = `${totalUnits} ${totalUnits === 1 ? 'unidad' : 'unidades'}`;
+      document.getElementById('cartFactorLabel').textContent = fin.factor;
+      const cartMonthsSel = document.getElementById('cartMonthsSelect');
+      if (cartMonthsSel) cartMonthsSel.value = String(selectedMonths);
+
+      const itemsList = document.getElementById('cartItemsList');
+      itemsList.innerHTML = validItems.map(({ product, qty }) => {
+        const linePromo = product.promocion * qty;
+        const lineContado = product.contado * qty;
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase bg-ceveco-dark text-white rounded">${escapeHtml(product.marca)}</span>
+                <span class="text-xs font-mono font-extrabold text-ceveco-red">REF: ${escapeHtml(product.ref)}</span>
+              </div>
+              <p class="text-xs font-semibold text-slate-800 line-clamp-2">${escapeHtml(product.detalle)}</p>
+              <div class="flex flex-wrap gap-3 text-[11px] mt-1">
+                <span class="text-emerald-700 font-bold">Esp. Contado: ${formatCOP(linePromo)}</span>
+                <span class="text-slate-500">Lista Crédito: ${formatCOP(lineContado)}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 shrink-0">
+              <div class="inline-flex items-center rounded-xl bg-white border border-slate-300 overflow-hidden">
+                <button type="button" onclick="updateCartItemQty('${product.id}', -1)" class="px-2.5 py-1.5 text-xs font-extrabold text-slate-700 hover:bg-slate-100">−</button>
+                <span class="px-2.5 py-1 text-xs font-extrabold text-ceveco-navy">${qty}</span>
+                <button type="button" onclick="updateCartItemQty('${product.id}', 1)" class="px-2.5 py-1.5 text-xs font-extrabold text-slate-700 hover:bg-slate-100">+</button>
+              </div>
+              <button type="button" onclick="removeFromCart('${product.id}')" title="Quitar del carrito" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cartTotalPromo').textContent = formatCOP(totalPromo);
+      document.getElementById('cartTotalSavings').textContent = formatCOP(totalSavings);
+      document.getElementById('cartCredicontado').textContent = `3 × ${formatCOP(fin.credicontadoInstallment)}`;
+      document.getElementById('cartTotalContado').textContent = formatCOP(totalContado);
+      document.getElementById('cartDownPaymentLabel').textContent = fin.isCustomDownPayment ? 'Cuota Inicial (editada):' : 'Cuota Inicial (20%):';
+
+      const resetDownBtn = document.getElementById('cartResetDownBtn');
+      const downInput = document.getElementById('cartDownPaymentInput');
+      if (resetDownBtn) {
+        if (fin.isCustomDownPayment) resetDownBtn.classList.remove('hidden');
+        else resetDownBtn.classList.add('hidden');
+      }
+      if (downInput) {
+        downInput.value = fin.downPayment.toLocaleString('es-CO');
+        downInput.className = `w-full pl-5 pr-2 py-1 text-right text-xs font-extrabold rounded-lg border ${
+          fin.isCustomDownPayment ? 'bg-amber-50 border-amber-400 text-amber-900' : 'bg-white border-slate-300 text-slate-800'
+        } focus:outline-none focus:ring-2 focus:ring-ceveco-red`;
+      }
+
+      document.getElementById('cartFinancedBalance').textContent = formatCOP(fin.financedBalance);
+      document.getElementById('cartInstallmentTitle').textContent = `${selectedMonths} Cuotas Mensuales`;
+      document.getElementById('cartMonthlyInstallment').textContent = formatCOP(fin.monthlyInstallment);
+    }
+
+    function openCartModal() {
+      updateCartUI();
+      document.getElementById('cartModal').classList.remove('hidden');
+    }
+
+    function closeCartModal() {
+      document.getElementById('cartModal').classList.add('hidden');
+    }
+
+    function copyCartQuote() {
+      const { validItems, totalUnits, totalContado, totalPromo, fin } = getCartTotals();
+      if (validItems.length === 0) return;
+
+      const companyTitle = (brandingConfig.companyName || 'CEVECO').toUpperCase();
+      const iniLabel = fin.isCustomDownPayment ? 'Cuota Inicial' : 'Cuota Inicial (20%)';
+
+      const itemsLines = validItems.map(({ product, qty }, i) => {
+        return `${i + 1}. *${product.marca} - Ref: ${product.ref}* (x${qty})\n   ${product.detalle}\n   Contado Esp.: ${formatCOP(product.promocion * qty)} | Lista: ${formatCOP(product.contado * qty)}`;
+      });
+
+      const text = [
+        `*COTIZACIÓN MULTI-PRODUCTO ${companyTitle}*`,
+        `Total artículos: *${totalUnits}*`,
+        ``,
+        ...itemsLines,
+        ``,
+        `─────────────────────`,
+        `• *Total Especial Contado:* ${formatCOP(totalPromo)}`,
+        `• *Total Valor Financiación:* ${formatCOP(totalContado)}`,
+        `• *Credicontado (÷ 3):* 3 cuotas de ${formatCOP(fin.credicontadoInstallment)}`,
+        `• *Plan Crédito Consolidado (${selectedMonths} meses):*`,
+        `   - ${iniLabel}: ${formatCOP(fin.downPayment)}`,
+        `   - Saldo a Financiar: ${formatCOP(fin.financedBalance)}`,
+        `   - *${selectedMonths} cuotas mensuales de: ${formatCOP(fin.monthlyInstallment)}*`
+      ].join('\n');
+
+      copyToClipboard(text, `Cotización completa (${totalUnits} artículos) copiada para WhatsApp`);
+    }
+
+    // =========================================================================
+    // 10. MODAL DE ADMINISTRACIÓN E IMPORTACIÓN DESDE PDF (1, 2 O MÁS PÁGINAS)
     // =========================================================================
     function openAdminModal(initialTab = 'upload') {
       if (!isOwnerMode) {
@@ -2274,6 +2726,7 @@
       if (!file) return;
 
       currentUploadedFileName = file.name;
+      lastUploadedPdfPageCount = 0;
 
       const brandInput = document.getElementById('importBrandInput');
       const catSelect = document.getElementById('importCategorySelect');
@@ -2299,13 +2752,20 @@
       }
 
       if (file.name.toLowerCase().endsWith('.pdf')) {
-        showToast('Leyendo archivo PDF con agrupación espacial de celdas...', 'info');
+        showToast('Leyendo todas las hojas del archivo PDF...', 'info');
         try {
           const arrayBuffer = await file.arrayBuffer();
           const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+          const totalPages = pdf.numPages;
+          lastUploadedPdfPageCount = totalPages;
           let structuredLines = [];
 
-          for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+          for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+            // Marcador explícito entre hojas para que las filas de la hoja 1 y hoja 2 nunca se mezclen
+            if (pageNum > 1) {
+              structuredLines.push('__PAGE_BREAK__');
+            }
+
             const page = await pdf.getPage(pageNum);
             const textContent = await page.getTextContent();
 
@@ -2329,17 +2789,18 @@
                 u === 'PRECIO' ||
                 u === 'FOTO' ||
                 u === 'IMAGEN' ||
-                /^PAGINA\s+\d+/.test(u)
+                /^PAGINA\s+\d+/.test(u) ||
+                /^HOJA\s+\d+/.test(u)
               );
             };
 
             const items = rawItems.filter(it => !isNoiseItem(it.str));
 
-            // 1. Detectar columnas de precios en esta página
+            // 1. Detectar columnas de precios en esta hoja
             const priceItems = items.filter(it => /^\$?\s*\d{1,3}(?:[.,]\d{3})+$/.test(it.str) && parsePriceToken(it.str) !== null);
             const minPriceX = priceItems.length > 0 ? Math.min(...priceItems.map(p => p.x)) - 20 : 340;
 
-            // 2. Detectar frontera X entre Columna 1 (Referencia) y Columna 2 (Detalle)
+            // 2. Detectar frontera X entre Columna 1 (Referencia) y Columna 2 (Detalle) en esta hoja
             const leftItems = items.filter(it => it.x < minPriceX);
             let col2MinX = 135;
             const longDescItems = leftItems.filter(it => it.str.length >= 22 && !/^\d{12,14}$/.test(it.str));
@@ -2348,7 +2809,7 @@
               col2MinX = Math.max(70, xs[Math.floor(xs.length * 0.15)] - 12);
             }
 
-            // 3. Agrupar precios por fila (cada fila de precios = 1 producto)
+            // 3. Agrupar precios por fila (cada fila de precios = 1 producto en esta hoja)
             priceItems.sort((a, b) => b.y - a.y || a.x - b.x);
             const priceRows = [];
             for (const pItem of priceItems) {
@@ -2393,7 +2854,7 @@
                 structuredLines.push(`${c1} || ${c2} || ${pr}`);
               }
             } else {
-              // Respaldo si no hay precios estándar en la página
+              // Respaldo si no hay precios estándar en la hoja
               items.sort((a, b) => b.y - a.y || a.x - b.x);
               for (const it of items) {
                 structuredLines.push(it.str);
@@ -2402,7 +2863,7 @@
           }
 
           document.getElementById('rawImportText').value = structuredLines.join('\n');
-          parseRawTextToPreview();
+          parseRawTextToPreview(totalPages);
         } catch (err) {
           console.error(err);
           showToast('Error leyendo el PDF. Intenta copiar y pegar el texto de la tabla.', 'error');
@@ -2410,7 +2871,7 @@
       } else {
         const text = await file.text();
         document.getElementById('rawImportText').value = text;
-        parseRawTextToPreview();
+        parseRawTextToPreview(0);
       }
     }
 
@@ -2468,7 +2929,7 @@
       return { ref, detalle };
     }
 
-    function parseRawTextToPreview() {
+    function parseRawTextToPreview(detectedPdfPages = 0) {
       const raw = document.getElementById('rawImportText').value;
       const brand = (document.getElementById('importBrandInput').value || 'GENERAL').trim().toUpperCase();
       const defaultCategory = document.getElementById('importCategorySelect').value;
@@ -2484,7 +2945,8 @@
           u.includes('CARACTERISTICA') ||
           u.includes('PROMOCION') ||
           u.includes('LISTA DE PRECIOS') ||
-          /^PAGINA\s+\d+/.test(u)
+          /^PAGINA\s+\d+/.test(u) ||
+          /^HOJA\s+\d+/.test(u)
         );
       };
 
@@ -2552,6 +3014,10 @@
         };
 
         for (const line of lines) {
+          if (line === '__PAGE_BREAK__') {
+            flushBlock();
+            continue;
+          }
           if (isHeaderOrNoiseLine(line)) continue;
           const parts = line.split(' || ');
           const c1 = (parts[0] || '').trim();
@@ -2577,6 +3043,10 @@
         let pendingTextLines = [];
 
         for (const line of lines) {
+          if (line === '__PAGE_BREAK__') {
+            pendingTextLines = [];
+            continue;
+          }
           if (isHeaderOrNoiseLine(line)) continue;
 
           const priceMatches = line.match(/\$?\s*\d{1,3}(?:[.,]\d{3})+/g);
@@ -2664,6 +3134,8 @@
       pendingImportList = parsedItems;
       const previewSection = document.getElementById('previewSection');
       const previewCount = document.getElementById('previewCount');
+      const pagesBadge = document.getElementById('previewPagesBadge');
+      const pagesToShow = detectedPdfPages || lastUploadedPdfPageCount;
 
       if (parsedItems.length === 0) {
         previewSection.classList.add('hidden');
@@ -2672,10 +3144,19 @@
       }
 
       previewCount.textContent = parsedItems.length;
+      if (pagesBadge) {
+        if (pagesToShow > 0) {
+          pagesBadge.textContent = `${pagesToShow} ${pagesToShow === 1 ? 'hoja leída' : 'hojas leídas'}`;
+          pagesBadge.classList.remove('hidden');
+        } else {
+          pagesBadge.classList.add('hidden');
+        }
+      }
       renderPreviewTable();
 
       previewSection.classList.remove('hidden');
-      showToast(`${parsedItems.length} productos detectados listos para guardar`, 'success');
+      const pageMsg = pagesToShow > 0 ? ` (${pagesToShow} ${pagesToShow === 1 ? 'hoja' : 'hojas'} leídas)` : '';
+      showToast(`${parsedItems.length} productos detectados${pageMsg} listos para guardar`, 'success');
     }
 
     function renderPreviewTable() {
@@ -2727,20 +3208,150 @@
       renderPreviewTable();
     }
 
+    function updatePendingItem(index, field, value) {
+      if (!pendingImportList[index]) return;
+      if (field === 'contado' || field === 'promocion') {
+        const num = parseInt(String(value).replace(/[^0-9]/g, ''), 10);
+        if (!isNaN(num) && num > 0) {
+          pendingImportList[index][field] = num;
+        }
+      } else {
+        const trimmed = String(value).trim();
+        if (trimmed) {
+          pendingImportList[index][field] = trimmed;
+          if (field === 'detalle') {
+            pendingImportList[index]._autoDetalle = false;
+          }
+        }
+      }
+    }
+
+    function normalizeRefForDedup(ref) {
+      return String(ref || '')
+        .toUpperCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^A-Z0-9]/g, '');
+    }
+
+    function deduplicateProductList(list) {
+      const seen = new Set();
+      const result = [];
+      for (const item of list) {
+        const key = `${String(item.marca || '').trim().toUpperCase()}::${normalizeRefForDedup(item.ref)}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          result.push(item);
+        }
+      }
+      return result;
+    }
+
+    function confirmImportProducts() {
+      if (pendingImportList.length === 0) return;
+      const replaceBrand = document.getElementById('replaceBrandCheckbox').checked;
+      const brandInputVal = (document.getElementById('importBrandInput').value || '').trim().toUpperCase();
+
+      const cleanedPending = pendingImportList.map(item => {
+        const copy = { ...item };
+        delete copy._autoDetalle;
+        if (brandInputVal) {
+          copy.marca = brandInputVal;
+        }
+        return copy;
+      });
+
+      const importedBrands = new Set(cleanedPending.map(item => item.marca.toUpperCase()));
+
+      if (replaceBrand) {
+        products = products.filter(p => !importedBrands.has(p.marca.toUpperCase()));
+      } else {
+        const importedKeys = new Set(cleanedPending.map(item => `${item.marca.toUpperCase()}::${normalizeRefForDedup(item.ref)}`));
+        products = products.filter(p => !importedKeys.has(`${p.marca.toUpperCase()}::${normalizeRefForDedup(p.ref)}`));
+      }
+
+      products = deduplicateProductList([...cleanedPending, ...products]);
+      saveProducts();
+      populateFilters();
+      renderProducts();
+      populateDeleteTargets();
+
+      document.getElementById('rawImportText').value = '';
+      document.getElementById('previewSection').classList.add('hidden');
+      const count = cleanedPending.length;
+      pendingImportList = [];
+      currentUploadedFileName = '';
+      lastUploadedPdfPageCount = 0;
+
+      closeAdminModal();
+      showToast(`¡Catálogo actualizado con ${count} productos!`, 'success');
+    }
+
+    function removeDuplicateProducts() {
+      const before = products.length;
+      products = deduplicateProductList(products);
+      const removed = before - products.length;
+      saveProducts();
+      populateFilters();
+      renderProducts();
+      populateDeleteTargets();
+      if (removed > 0) {
+        showToast(`Se eliminaron ${removed} productos duplicados.`, 'success');
+      } else {
+        showToast('No había productos duplicados en el catálogo.', 'info');
+      }
+    }
+
+    function handleManualAdd(event) {
+      event.preventDefault();
+      const ref = document.getElementById('manRef').value.trim();
+      const marca = document.getElementById('manBrand').value.trim().toUpperCase();
+      const detalle = document.getElementById('manDetail').value.trim();
+      const categoria = document.getElementById('manCategory').value;
+      const contado = parseInt(document.getElementById('manContado').value, 10);
+      const promocion = parseInt(document.getElementById('manPromo').value, 10);
+
+      if (!ref || !marca || !detalle || isNaN(contado) || isNaN(promocion)) return;
+
+      const newProd = {
+        id: `man-${Date.now()}`,
+        ref,
+        marca,
+        categoria,
+        detalle,
+        contado: Math.max(contado, promocion),
+        promocion: Math.min(contado, promocion),
+        sourceFile: `Manual ${marca}`
+      };
+
+      const dupKey = `${marca}::${normalizeRefForDedup(ref)}`;
+      products = products.filter(p => `${p.marca.toUpperCase()}::${normalizeRefForDedup(p.ref)}` !== dupKey);
+      products.unshift(newProd);
+      saveProducts();
+      populateFilters();
+      renderProducts();
+      populateDeleteTargets();
+      document.getElementById('manualProductForm').reset();
+      closeAdminModal();
+      showToast(`Producto ${ref} agregado al catálogo`, 'success');
+    }
+
     function openEditProductModal(productId) {
       if (!isOwnerMode) {
         openOwnerLoginModal();
         return;
       }
-      const p = products.find(item => item.id === productId);
-      if (!p) return;
-      document.getElementById('editProdId').value = p.id;
-      document.getElementById('editProdBrand').value = p.marca || '';
-      document.getElementById('editProdCategory').value = p.categoria || '';
-      document.getElementById('editProdRef').value = p.ref || '';
-      document.getElementById('editProdDetail').value = p.detalle || '';
-      document.getElementById('editProdContado').value = p.contado || 0;
-      document.getElementById('editProdPromo').value = p.promocion || 0;
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      document.getElementById('editProdId').value = product.id;
+      document.getElementById('editProdBrand').value = product.marca;
+      document.getElementById('editProdCategory').value = product.categoria;
+      document.getElementById('editProdRef').value = product.ref;
+      document.getElementById('editProdDetail').value = product.detalle;
+      document.getElementById('editProdContado').value = product.contado;
+      document.getElementById('editProdPromo').value = product.promocion;
+
       document.getElementById('editProductModal').classList.remove('hidden');
     }
 
@@ -2751,8 +3362,9 @@
     function saveEditedProduct(event) {
       event.preventDefault();
       if (!isOwnerMode) return;
+
       const id = document.getElementById('editProdId').value;
-      const idx = products.findIndex(item => item.id === id);
+      const idx = products.findIndex(p => p.id === id);
       if (idx === -1) return;
 
       const marca = document.getElementById('editProdBrand').value.trim().toUpperCase();
@@ -2770,14 +3382,15 @@
         categoria,
         ref,
         detalle,
-        contado,
-        promocion
+        contado: Math.max(contado, promocion),
+        promocion: Math.min(contado, promocion)
       };
 
       saveProducts();
       populateFilters();
-      populateDeleteTargets();
       renderProducts();
+      updateCartUI();
+      populateDeleteTargets();
       closeEditProductModal();
       showToast(`Producto "${ref}" actualizado y publicado`, 'success');
     }
@@ -2785,145 +3398,20 @@
     function deleteSingleProductFromModal() {
       if (!isOwnerMode) return;
       const id = document.getElementById('editProdId').value;
-      const target = products.find(item => item.id === id);
-      if (!target) return;
-      products = products.filter(item => item.id !== id);
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+
+      products = products.filter(p => p.id !== id);
+      quoteCart = quoteCart.filter(c => c.productId !== id);
       saveProducts();
       populateFilters();
-      populateDeleteTargets();
       renderProducts();
+      updateCartUI();
+      populateDeleteTargets();
       closeEditProductModal();
-      showToast(`Producto "${target.ref}" eliminado`, 'success');
+      showToast(`Producto "${product.ref}" eliminado`, 'info');
     }
 
-    function updatePendingItem(index, field, value) {
-      if (pendingImportList[index]) {
-        if (field === 'contado' || field === 'promocion') {
-          const parsed = parseInt(String(value).replace(/[^0-9]/g, ''), 10);
-          if (!isNaN(parsed)) {
-            pendingImportList[index][field] = parsed;
-          }
-        } else {
-          pendingImportList[index][field] = value.trim();
-        }
-      }
-    }
-
-    function confirmImportProducts() {
-      if (pendingImportList.length === 0) return;
-
-      const brand = (document.getElementById('importBrandInput').value || 'GENERAL').trim().toUpperCase();
-      const defaultCat = document.getElementById('importCategorySelect').value;
-      const replaceBrand = document.getElementById('replaceBrandCheckbox').checked;
-
-      if (replaceBrand && brand && brand !== 'GENERAL') {
-        products = products.filter(p => p.marca.toUpperCase() !== brand);
-      }
-
-      const normalizeRefKey = (m, r) =>
-        `${String(m || '').toUpperCase().replace(/[^A-Z0-9]/g, '')}::${String(r || '').toUpperCase().replace(/[^A-Z0-9]/g, '')}`;
-
-      for (const rawItem of pendingImportList) {
-        const finalBrand = (brand && brand !== 'GENERAL') ? brand : (rawItem.marca || 'GENERAL').toUpperCase();
-        const newItem = {
-          ...rawItem,
-          marca: finalBrand,
-          categoria: rawItem.categoria || defaultCat
-        };
-        const newKey = normalizeRefKey(newItem.marca, newItem.ref);
-        const existingIdx = products.findIndex(
-          p => normalizeRefKey(p.marca, p.ref) === newKey
-        );
-        if (existingIdx >= 0) {
-          products[existingIdx] = { ...products[existingIdx], ...newItem, id: products[existingIdx].id };
-        } else {
-          products.unshift(newItem);
-        }
-      }
-
-      products = deduplicateCatalogList(products);
-
-      saveProducts();
-      populateFilters();
-      populateDeleteTargets();
-      selectedBrand = brand || 'TODAS';
-      populateFilters();
-      renderProducts();
-
-      pendingImportList = [];
-      currentUploadedFileName = '';
-      document.getElementById('rawImportText').value = '';
-      document.getElementById('previewSection').classList.add('hidden');
-      closeAdminModal();
-      showToast(`¡Catálogo actualizado sin duplicados (${brand})!`, 'success');
-    }
-
-    function deduplicateCatalogList(list) {
-      const seen = new Map();
-      for (const item of list) {
-        const key = `${String(item.marca || '').toUpperCase().replace(/[^A-Z0-9]/g, '')}::${String(item.ref || '').toUpperCase().replace(/[^A-Z0-9]/g, '')}`;
-        if (!seen.has(key)) {
-          seen.set(key, item);
-        }
-      }
-      return Array.from(seen.values());
-    }
-
-    function removeDuplicateProducts() {
-      if (!isOwnerMode) {
-        openOwnerLoginModal();
-        return;
-      }
-      const before = products.length;
-      products = deduplicateCatalogList(products);
-      const removed = before - products.length;
-      saveProducts();
-      populateFilters();
-      populateDeleteTargets();
-      renderProducts();
-      if (removed > 0) {
-        showToast(`Se eliminaron ${removed} productos duplicados`, 'success');
-      } else {
-        showToast('No se encontraron productos duplicados en el catálogo', 'info');
-      }
-    }
-
-    function handleManualAdd(event) {
-      event.preventDefault();
-      const ref = document.getElementById('manRef').value.trim();
-      const marca = document.getElementById('manBrand').value.trim().toUpperCase();
-      const detalle = document.getElementById('manDetail').value.trim();
-      const categoria = document.getElementById('manCategory').value;
-      const contado = parseInt(document.getElementById('manContado').value, 10);
-      const promocion = parseInt(document.getElementById('manPromo').value, 10);
-
-      if (!ref || !marca || !detalle || isNaN(contado) || isNaN(promocion)) return;
-
-      const newProduct = {
-        id: `man-${Date.now()}`,
-        ref,
-        marca,
-        categoria,
-        detalle,
-        contado,
-        promocion,
-        sourceFile: `Manual (${marca})`
-      };
-
-      products.unshift(newProduct);
-      saveProducts();
-      populateFilters();
-      populateDeleteTargets();
-      renderProducts();
-
-      document.getElementById('manualProductForm').reset();
-      closeAdminModal();
-      showToast(`Producto ${ref} agregado correctamente`, 'success');
-    }
-
-    // =========================================================================
-    // 11. EXPORTACIÓN, ELIMINACIÓN DE ARCHIVO COMPLETO Y RESTAURACIÓN
-    // =========================================================================
     function populateDeleteTargets() {
       const select = document.getElementById('deleteTargetSelect');
       if (!select) return;
@@ -2931,29 +3419,36 @@
       const fileMap = new Map();
       const brandMap = new Map();
 
-      for (const p of products) {
+      products.forEach(p => {
         if (p.sourceFile) {
           fileMap.set(p.sourceFile, (fileMap.get(p.sourceFile) || 0) + 1);
         }
-        const m = p.marca.toUpperCase();
-        brandMap.set(m, (brandMap.get(m) || 0) + 1);
-      }
+        const b = p.marca.toUpperCase();
+        brandMap.set(b, (brandMap.get(b) || 0) + 1);
+      });
 
       let optionsHtml = '';
 
       if (fileMap.size > 0) {
-        optionsHtml += `<optgroup label="Archivos PDF / CSV Cargados">`;
-        for (const [fileName, count] of fileMap.entries()) {
-          optionsHtml += `<option value="FILE::${escapeHtml(fileName)}">📄 Archivo: ${escapeHtml(fileName)} (${count} productos)</option>`;
-        }
-        optionsHtml += `</optgroup>`;
+        optionsHtml += '<optgroup label="Archivos Subidos (PDF / CSV)">';
+        fileMap.forEach((count, fileName) => {
+          optionsHtml += `<option value="FILE::${escapeHtml(fileName)}">Archivo: ${escapeHtml(fileName)} (${count} productos)</option>`;
+        });
+        optionsHtml += '</optgroup>';
       }
 
-      optionsHtml += `<optgroup label="Listas Completas por Marca">`;
-      for (const [brandName, count] of [...brandMap.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
-        optionsHtml += `<option value="BRAND::${escapeHtml(brandName)}">🏷️ Marca Completa: ${escapeHtml(brandName)} (${count} productos)</option>`;
+      if (brandMap.size > 0) {
+        optionsHtml += '<optgroup label="Listas por Marca">';
+        Array.from(brandMap.keys()).sort().forEach(brand => {
+          const count = brandMap.get(brand);
+          optionsHtml += `<option value="BRAND::${escapeHtml(brand)}">Marca: ${escapeHtml(brand)} (${count} productos)</option>`;
+        });
+        optionsHtml += '</optgroup>';
       }
-      optionsHtml += `</optgroup>`;
+
+      if (!optionsHtml) {
+        optionsHtml = '<option value="">No hay listas para eliminar</option>';
+      }
 
       select.innerHTML = optionsHtml;
       resetDeleteConfirmation();
@@ -2968,46 +3463,46 @@
     }
 
     function handleDeleteFileClick() {
-      if (!isOwnerMode) {
-        openOwnerLoginModal();
-        return;
-      }
       const select = document.getElementById('deleteTargetSelect');
       if (!select || !select.value) return;
 
       if (!deleteConfirmArmed) {
         deleteConfirmArmed = true;
-        document.getElementById('deleteFileBtnLabel').textContent = 'Confirmar Eliminación';
-        document.getElementById('deleteConfirmHint').classList.remove('hidden');
+        const label = document.getElementById('deleteFileBtnLabel');
+        const hint = document.getElementById('deleteConfirmHint');
+        if (label) label.textContent = 'Confirmar Eliminación';
+        if (hint) hint.classList.remove('hidden');
         return;
       }
 
       const rawVal = select.value;
       const beforeCount = products.length;
+      let targetLabel = '';
 
       if (rawVal.startsWith('FILE::')) {
-        const targetFile = rawVal.substring(6);
-        products = products.filter(p => p.sourceFile !== targetFile);
-        const removed = beforeCount - products.length;
-        showToast(`Archivo "${targetFile}" eliminado (${removed} productos borrados)`, 'success');
+        const fileName = rawVal.slice(6);
+        targetLabel = fileName;
+        products = products.filter(p => p.sourceFile !== fileName);
       } else if (rawVal.startsWith('BRAND::')) {
-        const targetBrand = rawVal.substring(7);
-        products = products.filter(p => p.marca.toUpperCase() !== targetBrand);
-        const removed = beforeCount - products.length;
-        if (selectedBrand === targetBrand) {
+        const brandName = rawVal.slice(7);
+        targetLabel = brandName;
+        products = products.filter(p => p.marca.toUpperCase() !== brandName);
+        if (selectedBrand === brandName) {
           selectedBrand = 'TODAS';
         }
-        showToast(`Lista completa de ${targetBrand} eliminada (${removed} productos borrados)`, 'success');
       }
 
+      const deletedCount = beforeCount - products.length;
       saveProducts();
       populateFilters();
-      populateDeleteTargets();
       renderProducts();
+      updateCartUI();
+      populateDeleteTargets();
+      showToast(`Eliminados ${deletedCount} productos de "${targetLabel}"`, 'success');
     }
 
     function exportCatalogCSV() {
-      const headers = ['REFERENCIA', 'MARCA', 'CATEGORIA', 'DETALLE', 'CONTADO_CREDITO', 'PROMOCION_CONTADO'];
+      const headers = ['Referencia', 'Marca', 'Categoria', 'Detalle', 'Contado_Credito', 'Promocion_Especial'];
       const rows = products.map(p => [
         `"${p.ref.replace(/"/g, '""')}"`,
         `"${p.marca.replace(/"/g, '""')}"`,
@@ -3025,34 +3520,35 @@
       a.download = `Catalogo_CEVECO_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Catálogo exportado en CSV', 'success');
+      showToast('Catálogo descargado en CSV', 'success');
     }
 
     function restoreDefaultCatalog() {
       products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
       saveProducts();
-      resetAllFilters();
-      populateDeleteTargets();
+      populateFilters();
+      renderProducts();
+      updateCartUI();
       closeAdminModal();
-      showToast('Catálogo inicial CEVECO restaurado', 'success');
+      showToast('Catálogo original CEVECO restaurado', 'info');
     }
 
     // =========================================================================
-    // 12. COMPARTIR APLICACIÓN
+    // 11. MODAL COMPARTIR EN LÍNEA
     // =========================================================================
     function openShareModal() {
       if (!isOwnerMode) {
         openOwnerLoginModal();
         return;
       }
-      const urlInput = document.getElementById('shareUrlInput');
+      const input = document.getElementById('shareUrlInput');
       const cfg = getActiveCloudConfig();
-      const shareUrl = new URL(window.location.href);
+      const baseUrl = window.location.href.split('?')[0];
       if (cfg && cfg.apiKey && cfg.projectId) {
-        shareUrl.searchParams.set('apiKey', cfg.apiKey);
-        shareUrl.searchParams.set('projectId', cfg.projectId);
+        input.value = `${baseUrl}?projectId=${encodeURIComponent(cfg.projectId)}&apiKey=${encodeURIComponent(cfg.apiKey)}`;
+      } else {
+        input.value = window.location.href;
       }
-      urlInput.value = shareUrl.toString();
       document.getElementById('shareModal').classList.remove('hidden');
     }
 
@@ -3062,28 +3558,26 @@
 
     function copyShareUrl() {
       const url = document.getElementById('shareUrlInput').value;
-      copyToClipboard(url, 'Enlace copiado al portapapeles');
+      copyToClipboard(url, 'Enlace del cotizador copiado al portapapeles');
     }
 
     // =========================================================================
-    // 13. INICIALIZACIÓN DE EVENTOS
+    // 12. INICIALIZACIÓN DE EVENTOS
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
-      updateOwnerUI();
       loadBranding();
       loadProducts();
       populateFilters();
       setMonths(12);
+      updateCartUI();
+      updateOwnerUI();
       initCloudSync();
 
-      document.getElementById('monthsSlider').addEventListener('input', (e) => {
-        setMonths(e.target.value);
-      });
-
-      document.getElementById('searchInput').addEventListener('input', (e) => {
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', (e) => {
         searchQuery = e.target.value;
-        const clearBtn = document.getElementById('clearSearchBtn');
-        if (searchQuery.length > 0) {
+        if (searchQuery.trim().length > 0) {
           clearBtn.classList.remove('hidden');
         } else {
           clearBtn.classList.add('hidden');
@@ -3091,19 +3585,40 @@
         renderProducts();
       });
 
-      document.getElementById('priceRangeSelect').addEventListener('change', (e) => {
-        selectedPriceRange = e.target.value;
-        renderProducts();
-      });
+      const priceRangeSelect = document.getElementById('priceRangeSelect');
+      if (priceRangeSelect) {
+        priceRangeSelect.addEventListener('change', (e) => {
+          selectedPriceRange = e.target.value;
+          renderProducts();
+        });
+      }
 
-      document.getElementById('promoOnlyCheckbox').addEventListener('change', (e) => {
-        promoOnly = e.target.checked;
-        renderProducts();
-      });
+      const promoOnlyCheckbox = document.getElementById('promoOnlyCheckbox');
+      if (promoOnlyCheckbox) {
+        promoOnlyCheckbox.addEventListener('change', (e) => {
+          promoOnly = e.target.checked;
+          renderProducts();
+        });
+      }
 
       document.getElementById('sortSelect').addEventListener('change', (e) => {
         sortBy = e.target.value;
         renderProducts();
+      });
+
+      document.getElementById('monthsSlider').addEventListener('input', (e) => {
+        setMonths(e.target.value);
+      });
+
+      ['detailModal', 'adminModal', 'shareModal', 'ownerLoginModal', 'editProductModal', 'cartModal'].forEach(modalId => {
+        const el = document.getElementById(modalId);
+        if (el) {
+          el.addEventListener('click', (e) => {
+            if (e.target.id === modalId) {
+              el.classList.add('hidden');
+            }
+          });
+        }
       });
     });
   </script>
