@@ -390,8 +390,8 @@
             <span id="modalPromoPrice" class="text-base sm:text-lg font-extrabold text-emerald-700">$0</span>
           </div>
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="block text-[10px] font-bold uppercase text-slate-500">Base Financiación</span>
-            <span id="modalBasePrice" class="text-base sm:text-lg font-bold text-slate-800">$0</span>
+            <span class="block text-[10px] font-bold uppercase text-slate-600">Valor del producto</span>
+            <span id="modalBasePrice" class="text-lg sm:text-xl font-extrabold text-ceveco-dark">$0</span>
           </div>
           <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
             <span class="block text-[10px] font-bold uppercase text-amber-800">Credicontado (÷ 3)</span>
@@ -2086,7 +2086,8 @@
                   ${escapeHtml(product.detalle)}
                 </td>
                 <td class="px-4 py-3 align-top text-right">
-                  <div class="text-xs font-bold text-slate-700">${formatCOP(product.contado)}</div>
+                  <div class="text-sm sm:text-base font-extrabold text-ceveco-dark">${formatCOP(product.contado)}</div>
+                  <div class="text-[10px] font-semibold uppercase text-slate-500">Valor del producto</div>
                   <div class="inline-block mt-1 px-2 py-0.5 rounded bg-amber-50 border border-amber-200 text-[11px] font-extrabold text-amber-900">
                     Credicontado: 3 × ${formatCOP(fin.credicontadoInstallment)}
                   </div>
@@ -2193,9 +2194,9 @@
 
                 <!-- Plan Crédito (Columna 3 con 20% Inicial) -->
                 <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
-                  <div class="flex items-center justify-between text-xs text-slate-500">
-                    <span>Valor Financiación (Lista):</span>
-                    <span class="font-bold text-slate-700">${formatCOP(product.contado)}</span>
+                  <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-200/80">
+                    <span class="text-xs sm:text-sm font-bold text-slate-700">Valor del producto:</span>
+                    <span class="text-base sm:text-lg font-extrabold text-ceveco-dark tracking-tight">${formatCOP(product.contado)}</span>
                   </div>
                   <div class="flex items-center justify-between gap-2 text-xs text-slate-600">
                     <div class="flex items-center gap-1">
@@ -2431,7 +2432,7 @@
         `• *Ref:* ${product.ref}`,
         `• *Producto:* ${product.detalle}`,
         `• *Precio Especial Contado:* ${formatCOP(product.promocion)}`,
-        `• *Valor Financiación:* ${formatCOP(product.contado)}`,
+        `• *Valor del producto:* ${formatCOP(product.contado)}`,
         `• *Credicontado (÷ 3):* 3 cuotas de ${formatCOP(fin.credicontadoInstallment)}`,
         `• *Plan Crédito (${months} meses):*`,
         `   - ${iniLabel}: ${formatCOP(fin.downPayment)}`,
@@ -2678,7 +2679,7 @@
         ``,
         `─────────────────────`,
         `• *Total Especial Contado:* ${formatCOP(totalPromo)}`,
-        `• *Total Valor Financiación:* ${formatCOP(totalContado)}`,
+        `• *Valor del producto:* ${formatCOP(totalContado)}`,
         `• *Credicontado (÷ 3):* 3 cuotas de ${formatCOP(fin.credicontadoInstallment)}`,
         `• *Plan Crédito Consolidado (${selectedMonths} meses):*`,
         `   - ${iniLabel}: ${formatCOP(fin.downPayment)}`,
@@ -2803,7 +2804,7 @@
             // 2. Detectar frontera X entre Columna 1 (Referencia) y Columna 2 (Detalle) en esta hoja
             const leftItems = items.filter(it => it.x < minPriceX);
             let col2MinX = 135;
-            const longDescItems = leftItems.filter(it => it.str.length >= 22 && !/^\d{12,14}$/.test(it.str));
+            const longDescItems = leftItems.filter(it => it.str.length >= 22);
             if (longDescItems.length > 0) {
               const xs = longDescItems.map(it => it.x).sort((a, b) => a - b);
               col2MinX = Math.max(70, xs[Math.floor(xs.length * 0.15)] - 12);
@@ -2822,9 +2823,8 @@
             }
 
             if (priceRows.length > 0) {
-              // 4. Asignar cada texto izquierdo al producto cuya fila de precios esté más cerca verticalmente
+              // 4. Asignar cada texto izquierdo al producto cuya fila de precios esté más cerca verticalmente (conservando TODO el contenido de Col 1)
               for (const it of leftItems) {
-                if (/^\d{12,14}$/.test(it.str)) continue; // Ignorar código EAN
                 let nearestRow = priceRows[0];
                 let bestDist = Math.abs(it.y - nearestRow.y);
                 for (let rIdx = 1; rIdx < priceRows.length; rIdx++) {
@@ -2882,10 +2882,7 @@
     }
 
     function cleanReferenceColumn1(rawCol1) {
-      let ref = (rawCol1 || '').trim();
-      ref = ref.replace(/^\b\d{12,14}\b\s*[-–|]?\s*/, '').trim();
-      ref = ref.replace(/\s*[-–|]?\s*\b\d{12,14}\b$/, '').trim();
-      return ref;
+      return String(rawCol1 || '').replace(/\s+/g, ' ').trim();
     }
 
     function extractRefAndDetailFromText(cleanLeft) {
